@@ -5,9 +5,10 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121109`. Son oyun değişikliği: `f3d09ef`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121110`. Son oyun değişikliği: `d22b927`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
+- Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, %100 yükseltme, normal profile dönüş ve test altını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
 - 60 silah (20'şer), 75 zırh (5 set × 5 parça × 3 sınıf), toplam 135 eşya. Yuvalar: silah, kafalık, göğüslük, pantolon, kolluk, ayaklık. Eşyaların ayrı UID ve + seviyesi var; aynı türden çoklu eşya mümkün. Karakter giydirme/ana karakter animasyonu terk edildi.
 - 6 harita, 24 canavar, level 1–100. Canavara özel bağımsız drop oranları, her kesimde XP ve altın. 135 eşyanın tamamı en az bir drop tablosunda bulunuyor. Diğer sınıfın eşyası da düşebilir.
@@ -28,6 +29,12 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Ayrı geliştirici test profili
+- Kullanıcı yalnız kendi testleri için fazla altın ve garantili + basma istedi. Gerçek kimlik doğrulama olmadığı için normal karakterden ayrı yerel test kopyası seçildi; global ekonomi ve çekirdek başarı oranları değişmedi.
+- `b4d29b7`: Profil > Test modunu aç, kodun SHA-256 özetiyle istemci kontrolü, ayrı test kaydı, 10 milyon altın ve yeniden tamamlama, +10'a kadar %100 test yükseltmesi (maliyetler sürer), normal profile dönüş, test profili sıfırlama kapsamı ayrı. Kodun kendisi depoya konulmadı. Gerçek admin kimliği veya güvenli erişim kontrolü olmadığı açıkça belirtilmeli; ileride sunucu admin rolü ve izole test ortamı gerekir.
+- `d22b927`: test modu banner, build 2026121110, UI cache-bust.
+- Mock test: yanlış kod reddi, test altını, +9/+10 garantili, yeniden açılış, normal profile dönüş, normal oran ve yanma, normal kayıt değişmemesi başarılı. Gerçek iPhone/PWA prompt ve Web Crypto testi yapılmadı.
 
 ## 11 Aralık 2026 — Market düzeni ve toplu işlemler
 - Kullanıcı Market düzeni, toplu satış ve kasaya toplu item koyma istedi. Kasadan envantere toplu alım da eklendi; mevcut tekli işlemler korunur.
