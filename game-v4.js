@@ -35,7 +35,7 @@ function transferSupply(s,k,n,toVault){if(!supplyKeys.includes(k)||!Number.isSaf
 function unequip(s,slot){if(!s.equip[slot]||bagUsed(s)>=bagLimit)return false;delete s.equip[slot];return true}
 function add(s,id){if(!byId[id]||bagUsed(s)>=bagLimit)return;const it={uid:'i'+(++s.seq),id,up:0};s.items.push(it);return it}
 function create(name,c,now=Date.now()){if(!classes[c])throw Error('Geçersiz sınıf');let s={name:String(name).trim().slice(0,24)||'Maceracı',cls:c,level:1,xp:0,gold:100,hp:classes[c].hp,mp:classes[c].mp,pots:{hp:20,mp:20},stone:0,seq:0,items:[],equip:{},vault:[],vaultSupplies:{hp:0,mp:0,stone:0},kills:0,logs:[],farm:null,selectedSkill:[0,1,2],autoHp:40,autoMp:25,history:null};add(s,catalog.find(r=>r.cls===c&&r.slot==='weapon').id);return s}
-function equip(s,uid){let i=entry(s,uid),r=i&&byId[i.id];if(!r||r.cls!==s.cls||s.level<r.level)return false;s.equip[r.slot]=uid;return true}
+function equip(s,uid){let i=entry(s,uid),r=i&&byId[i.id];if(!r||r.cls!==s.cls)return false;s.equip[r.slot]=uid;return true}
 function gainXp(s,n){if(s.level>=100)return;s.xp+=n;while(s.level<100&&s.xp>=xpNeed(s.level)){s.xp-=xpNeed(s.level);s.level++;s.hp=hpMax(s);s.mp=mpMax(s);log(s,'Seviye '+s.level+'!')}if(s.level===100)s.xp=0}
 function stop(s,reason){if(!s.farm)return;s.history={...s.farm.stats,reason};s.farm=null;log(s,reason)}
 function start(s,id,now=Date.now()){let m=mobs[id];if(!m||m.level>s.level||s.farm||s.hp<=0)return false;s.farm={id,next:now+step,end:now+session,ehp:m.hp,round:0,stats:{kills:0,gold:0,xp:0,items:0,stones:0,hp:0,mp:0,missed:0}};log(s,m.name+' avı başladı.');return true}
