@@ -5,7 +5,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121103`. Son oyun değişikliği: `1a47ef8`; yayın durumu henüz doğrulanmadı.
+- Son oyun build: `2026121104`. Son oyun değişikliği: `11fb9b7`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
@@ -16,17 +16,25 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - Sınıf başına 3 skill; 1, 15, 40 seviyelerinde açılır. Normal saldırı mana tüketmez.
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
 - Kadim Örs: item + geliştirme parşömeni → sonuç (başarısızsa item görseli sonuç kutusunda gösterilmez, hata mesajı kalır). Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Mevcut +6 veya üstünde başarısızlık −1 seviye, altındaysa aynı; eşya yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
-- Envanter: üstte 6 kompakt kuşanılan eşya yuvası, pot/parşömen özeti, 5 filtre (Tümü, Sınıfım, Silah, Zırh, Kuşanılı), iki sütunlu eşya kartları; kuşanma/çıkarma/satış korunur.
-- Pazar: NPC pot satışı çalışıyor. Oyuncular arası gerçek pazar ekranı yer tutucu; gerçek kayıt, sunucu, ticaret yok.
+- Envanter: kompakt 6 ekipman yuvası, tüketilebilir özeti, 5 filtre, 5 sütunlu kare item kutuları (yalnız görsel, + seviyesi ve kuşanılı işareti). Dokununca detay penceresi, kuşan/çıkar. Satış Market ekranında.
+- Market: ayrı NPC menüsü; can potu 5, mana potu 4, parşömen 25 altın/adet; 1/10/100 adet alım. Kuşanılmayan itemler düşük fiyata satılabilir: max(1, floor((atk+def)*0.2*(1+up*0.15))). Pazar ayrı, gerçek oyuncular arası ticaret henüz bağlı değil.
 - Görseller: 20 kılıç atlası yayında, yay/asa/zırh/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
 - iPhone ana ekran uygulaması: yakınlaştırma engelleme ve otomatik sürüm kontrolü (açılış, geri dönüş, 60 saniye, Profil butonu). Yeni sürümde kayıt sonrası yenileme. Gerçek iPhone testi henüz doğrulanmadı.
 
 ## Açık işler / kaldığımız yer
 1. Yeni çalışma günlüğü ve AGENTS.md talimatları oluşturuldu; bundan sonraki her değişikliği kaydet.
-2. Kullanıcı Kadim Örs üç kutu düzenini iPhone ekranında gösterdi. Yeni envanter ve başarısız sonuç görünümünü, otomatik güncellemenin yeni build'e geçişini canlı doğrula.
+2. Kullanıcı Kadim Örs üç kutu düzenini iPhone ekranında gösterdi. Kompakt envanter, item detay penceresi, ayrı NPC Market ve otomatik güncellemenin yeni build'e geçişini canlı doğrula.
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Kompakt envanter ve NPC Market
+- Kullanıcı envanterin küçük item kutuları olmasını, kuşan/çıkar butonlarının yalnız iteme dokununca açılmasını ve ayrı Market menüsünü istedi.
+- `e760a2b`: NPC satın alma çekirdeği, fiyatlar (HP 5, MP 4, parşömen 25 altın), 1/10/100 adet, düşük NPC alış fiyatı formülü; kuşanılı eşya satış koruması.
+- `35e2398`: envanter kare görsel/+ seviyesi, dokununca detay ve kuşan/çıkar; Market satın alma ve onaylı eşya satışı; Pazar ayrı ve online yer tutucu.
+- `11fb9b7`: 5 sütunlu mobil envanter, kompakt ekipman yuvaları, alt detay paneli, 7 menü, build `2026121104`, JS cache-bust.
+- Kod testleri: pot/parşömen alımı, yetersiz altın, geçersiz miktar, düşük satış fiyatı, kuşanılı eşya koruması, çift satış; mock DOM'da detay/kuşan/çıkar, Market/Pazar ayrımı ve satış geçti. Fiyatlar başlangıç dengeleme kararıdır. Drop oranı, farm, XP ve kayıt anahtarı değişmedi.
+- Sıradaki: iPhone görünümünü ve Market alışverişini canlı doğrula.
 
 ## 11 Aralık 2026 — Ekipman drop dengesi
 - Kullanıcı fazla item düştüğünü belirtti. `ee494ed`: tüm ekipman ihtimalleri eski değerin onda birine çekildi; örn. %2,5 → %0,25, %3,5 → %0,35, nadir %0,2 → %0,02. Canavar başına farklı tablolar korundu.
