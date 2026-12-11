@@ -5,10 +5,10 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121117`. Son oyun değişikliği: `0fc3b2e`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121118`. Keten seti atomik oyun commit'i; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
-- Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, 10.000 parşömen, 20 farklı +0 kılıç (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
+- Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, 10.000 parşömen, 20 farklı +0 kılıç ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
 - 60 silah (20'şer), 75 zırh (5 set × 5 parça × 3 sınıf), toplam 135 eşya. Yuvalar: silah, kafalık, göğüslük, pantolon, kolluk, ayaklık. Kuşanma seviye şartı şimdilik kaldırıldı; sınıf şartı korunur. Katalog seviyeleri drop dağılımı ve sıralama için korunuyor. Eşyaların ayrı UID ve + seviyesi var; aynı türden çoklu eşya mümkün. Karakter giydirme/ana karakter animasyonu terk edildi.
 - 6 harita, 24 canavar, level 1–100. Canavara özel bağımsız drop oranları, her kesimde XP ve altın. 135 eşyanın tamamı en az bir drop tablosunda bulunuyor. Diğer sınıfın eşyası da düşebilir.
@@ -20,7 +20,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - Envanter: 40 yuva, kuşanılan 6 ekipman ayrı ve kapasiteye dahil değil; 5 sütunlu kare item kutuları, boş yuvalar, 5 filtre. Yalnız can potu, mana potu ve parşömen tür başına tek yuvada miktarlı birikir. Aynı isim/+ seviyesindeki silah ve zırhlar dahil her ekipman ayrı yuva kaplar (kasa da aynı). Dokununca detay, kuşan/çıkar/kasaya koy. Satış Market ekranında.
 - Kasa: 100 yuva, ayrı menü, tekli ve toplu eşya aktarımı iki yönlü, tüketilebilir aktarımı tek tür üzerinden miktarlı; kuşanılan item aktarılamaz. Eski kayıtların fazla eşyaları kasaya taşınır; 100 aşılırsa eskiler korunur, limit altına inene dek ekleme engellenir. Dolu envanterde yeni yuva isteyen drop alınamaz, mevcut stack'e ekleme ve XP/altın devam eder. Rapor kaçırılan ganimet sayısını gösterir.
 - Market: ayrı NPC menüsü, Satın al/Eşya sat sekmeleri, toplu seçim/tümünü seç/temizle, toplam altın ve onaylı toplu satış; can potu 5, mana potu 4, parşömen 25 altın/adet; 1/10/100 adet alım. Kuşanılmayan itemler düşük fiyata satılabilir: max(1, floor((atk+def)*0.2*(1+up*0.15))). Pazar ayrı, gerçek oyuncular arası ticaret henüz bağlı değil.
-- Görseller: 20 kılıç atlası yayında, yay/asa/zırh/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
+- Görseller: 20 kılıç atlası ve savaşçı keten seti (`warrior-linen.webp`, 5×1, 1280×256) gerçek görseller; diğer zırhlar, yay/asa/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
 - iPhone ana ekran uygulaması: yakınlaştırma engelleme ve otomatik sürüm kontrolü (açılış, geri dönüş, 60 saniye, Profil butonu). Yeni sürümde kayıt sonrası yenileme. Gerçek iPhone testi henüz doğrulanmadı.
 
 ## Açık işler / kaldığımız yer
@@ -29,6 +29,12 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Savaşçı keten seti
+- Kullanıcı onayladığı 5 parçalık görselin oyuna eklenmesini ve kendi ayrı test profiline birer +0 verilmesini istedi. Başlangıç savaşçı setinin önceki Deri adı Keten oldu; aynı beş katalog kimliği, savunma, tier, drop ve fiyatlar korundu. Okçu ve sihirbaz setleri değişmedi.
+- Kaynak PNG 2172×724, alfa mevcut; şeffaf aralıklardan parçalar ayrılıp 256×256 hücrelere ortalandı; 1280×256 WebP atlası (91.222 bayt, blob `d96589a`). Sıra kafalık/göğüslük/pantolon/kolluk/ayaklık. Ortak art() üzerinden tüm ekranlarda görsel ve mevcut + parıltısı uygulanır.
+- Çekirdek blob `3562d22`, UI blob `f481ff3`. Test profiline beş eksik +0 parça bir kez eklenir; dolu envanterde diğer itemler kapasite dahilinde kasaya taşınır, silinmez. Profil > 5 parçalık +0 keten setini tamamla. Normal kayıt etkilenmez.
+- Testler: 135 katalog kimliği ve güçler, drop tabloları, diğer sınıf isimleri, 5 parçanın yerleşimi, dolu envanter, tekrar açılışta çift grant olmaması, kuşanma, yükseltme ve normal profil izolasyonu başarılı. Build 2026121118, cache-bust. Gerçek iPhone testi yapılmadı.
 
 ## 11 Aralık 2026 — Kuşanma seviye şartı kaldırıldı
 - Kullanıcı şimdilik item kuşanırken seviye şartı olmamasını istedi. `4814003`: çekirdek kuşanma fonksiyonundan seviye engeli kaldırıldı, sınıf şartı korundu. 135 eşyanın tamamı uygun sınıfın seviye 1 karakterinde test edildi; farklı sınıf reddedildi, canavar seviyesi kuralı korundu.
