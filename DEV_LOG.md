@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Gelişmiş üç sınıf zırh görselleri
+- Yeni şeffaf atlas: advanced-armor.webp, 1280×768, 15 hücre (256×256), 246.576 bayt. Savaşçı Demir, okçu Avcı Derisi, sihirbaz Çırak; her satır kafalık, göğüslük, pantolon, kolluk, ayaklık.
+- Ortak art() fonksiyonuna tier 1 eşlemesi eklendi, tüm item ekranlarında geçerli. Keten, silahlar ve diğer kademeler korunuyor. İstatistik, drop ve kayıt değişmedi.
+- Atlas b70242b, UI blob 2aa48c1, build 2026121142. JS sözdizimi, 15 benzersiz sprite konumu, +10 efekti ve diğer itemlere sızmama testleri geçti. Canlı Pages ve iPhone görsel testi henüz yapılmadı.
+
 ## 11 Aralık 2026 — Savaşçı keten seti görsel yenilemesi
 - Son oluşturulan beş parçalık bej keten seti, `warrior-linen-v2.webp` (1280×256, 74.790 bayt, şeffaf, beş 256px hücre) olarak eklendi. Atlas blob `0091d80`; CSS yalnız savaşçı keten atlasını değiştirir, okçu/sihirbaz override'ları korunur.
 - Eşya kimlikleri, değerleri, yükseltme seviyesi, drop oranı ve yerel kayıtlar değişmedi. WebP başlığı/boyutu ve kaynak bağlantısı doğrulandı. Build 2026121141; iPhone testi yapılmadı.
