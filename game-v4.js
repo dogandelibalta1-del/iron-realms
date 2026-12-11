@@ -22,7 +22,7 @@ const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round(byI
 const atk=s=>cls(s).atk+(s.level-1)*3+rating(entry(s,s.equip.weapon),'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+Object.keys(slots).filter(k=>k!=='weapon').reduce((a,k)=>a+rating(entry(s,s.equip[k]),'def'),0);
 const log=(s,t)=>{s.logs.unshift(t);s.logs=s.logs.slice(0,16)};
 const scrollKeys=['stone','stone1','stone2','stone3','stone4'],scrollNames=['Sıradan','Gelişmiş','Nadir','Destansı','Efsanevi'],supplyNames={hp:'Can potu',mp:'Mana potu',...Object.fromEntries(scrollKeys.map((k,j)=>[k,scrollNames[j]+' Geliştirme Parşömeni']))};
-const bagLimit=40,vaultLimit=100,supplyKeys=['hp','mp',...scrollKeys];
+const bagLimit=40,vaultLimit=400,supplyKeys=['hp','mp',...scrollKeys];
 const supplyCount=(s,k,stored=false)=>stored?(s.vaultSupplies?.[k]||0):scrollKeys.includes(k)?(s[k]||0):(s.pots[k]||0);
 function changeSupply(s,k,n,stored=false){if(stored)s.vaultSupplies[k]=(s.vaultSupplies[k]||0)+n;else if(scrollKeys.includes(k))s[k]=(s[k]||0)+n;else s.pots[k]+=n}
 const bagItems=s=>s.items.filter(i=>!Object.values(s.equip).includes(i.uid));
