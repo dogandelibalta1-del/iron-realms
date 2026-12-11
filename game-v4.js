@@ -14,6 +14,8 @@ const mobs=[];maps.forEach((map,mi)=>{map.ids=[];map.monsters.forEach(([name,ico
 // Ensure every catalogue item is obtainable, including duplicate starter weapons and all armour slots.
 const covered=new Set(mobs.flatMap(m=>m.drops.filter(d=>d.kind==='item').map(d=>d.id)));
 for(const r of catalog){if(covered.has(r.id))continue;const m=mobs.reduce((best,x)=>Math.abs(x.level-r.level)<Math.abs(best.level-r.level)?x:best,mobs[0]);m.drops.push({kind:'item',id:r.id,chance:r.slot==='weapon'?.012:.025});}
+// Equipment scarcity: reduce every equipment drop by 90%, including fallback and rare boss drops. Consumables remain unchanged.
+for(const m of mobs)for(const d of m.drops)if(d.kind==='item')d.chance=Number((d.chance*0.1).toFixed(6));
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth,mpMax=s=>cls(s).mp+(s.level-1)*(s.cls==='mage'?8:4),xpNeed=l=>Math.floor(28*l**1.65+1.15*l*l);
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round(byId[i.id][k]*(1+bonus[i.up]/100)):0;
