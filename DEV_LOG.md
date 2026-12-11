@@ -5,12 +5,12 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121116`. Son oyun değişikliği: `971552b`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121117`. Son oyun değişikliği: `0fc3b2e`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, 10.000 parşömen, 20 farklı +0 kılıç (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
-- 60 silah (20'şer), 75 zırh (5 set × 5 parça × 3 sınıf), toplam 135 eşya. Yuvalar: silah, kafalık, göğüslük, pantolon, kolluk, ayaklık. Eşyaların ayrı UID ve + seviyesi var; aynı türden çoklu eşya mümkün. Karakter giydirme/ana karakter animasyonu terk edildi.
+- 60 silah (20'şer), 75 zırh (5 set × 5 parça × 3 sınıf), toplam 135 eşya. Yuvalar: silah, kafalık, göğüslük, pantolon, kolluk, ayaklık. Kuşanma seviye şartı şimdilik kaldırıldı; sınıf şartı korunur. Katalog seviyeleri drop dağılımı ve sıralama için korunuyor. Eşyaların ayrı UID ve + seviyesi var; aynı türden çoklu eşya mümkün. Karakter giydirme/ana karakter animasyonu terk edildi.
 - 6 harita, 24 canavar, level 1–100. Canavara özel bağımsız drop oranları, her kesimde XP ve altın. 135 eşyanın tamamı en az bir drop tablosunda bulunuyor. Diğer sınıfın eşyası da düşebilir.
 - Ekipman drop oranları tüm 24 canavarda %90 azaltıldı (eski ihtimal ×0,1); normal, nadir boss ve ek drop kayıtlarının tümü dahil. Pot/parşömen, XP, altın değişmedi. 135/135 eşya hâlâ elde edilebilir.
 - Otomatik farm: 2 saniyelik tur, en fazla 2 saatlik oturum; arka planda geçen süre geri dönüşte hesaplanır. Can sıfırlanınca durur; mana biterse normal saldırı. Oturum sonunda oyuncu tekrar başlatmalı. Kadim Örs'e girmek farmı durdurmaz. Item seçmeye çalışırken aktif farm varsa oyun temalı, tarayıcı onayı olmayan durdurma penceresi gerekir; iptal farmı korur, onay farmı durdurup seçim işlemine devam eder. Canavar detayındaki başlatma butonu aktif farmda Durdur olur. Otomatik HP/MP potu eşikleri başlangıçta %40/%25; ayarlanabilir.
@@ -29,6 +29,11 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Kuşanma seviye şartı kaldırıldı
+- Kullanıcı şimdilik item kuşanırken seviye şartı olmamasını istedi. `4814003`: çekirdek kuşanma fonksiyonundan seviye engeli kaldırıldı, sınıf şartı korundu. 135 eşyanın tamamı uygun sınıfın seviye 1 karakterinde test edildi; farklı sınıf reddedildi, canavar seviyesi kuralı korundu.
+- `41088ba`: item detayında seviye şartı yok, kuşanma butonu yalnız sınıfa göre etkin; mock testinde seviye 1 karakter +10 en yüksek kılıcı kuşandı, okçu silahı reddedildi.
+- `0fc3b2e`: build 2026121117 ve cache-bust. Drop, fiyatlar, katalog seviyeleri, yükseltme ve kayıt sistemi değiştirilmedi. Normal/test karakterlerde geçerli. Gerçek iPhone testi yapılmadı.
 
 ## 11 Aralık 2026 — Oyun içi farm uyarısı
 - Kullanıcı iPhone sistem onayının ekran görüntüsünü gönderdi. `2736991`: yalnız Kadim Örs farm uyarısı yerel oyun içi alertdialog ile değiştirildi; Vazgeç/Farmı durdur, bekleyen işlemi onayda sürdürme, arka plan tıklamalarını engelleme. Farm, pencere açıkken devam eder; iptal durdurmaz.
