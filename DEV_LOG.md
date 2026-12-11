@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Nadir setlerin test kasasına teslimi
+- Kullanıcının isteği üzerine V3 işareti mevcut olsa dahi 15 nadir +0 zırh için ayrı tek seferlik teslimat (testVaultRareDeliveryV1). Mevcut +0 parçalar tekrar eklenmez, kapasite doluysa kalanlar sonraki girişte tamamlanır. Yalnız test profili; diğer eşyalar korunur.
+- UI blob 7fda22b, build 2026121145. Teslimat, tekrar, tek sefer ve kapasite testleri ile JS sözdizimi başarılı. Cihaz ve Pages yayını doğrulanmadı.
+
 ## 11 Aralık 2026 — Nadir zırh görselleri ve test kasası
 - Çelik, Gölge ve Rün setleri; toplam 15 parça. Şeffaf `rare-armor.webp` atlası 1280×768, 256px hücre, 252.244 bayt, blob afae0e8. Savaşçı/okçu/sihirbaz sırası, kafalık/göğüslük/pantolon/kolluk/ayaklık. Ortak art() fonksiyonunda tier 2 eşlemesi, önceki görseller ve + efektleri korunur.
 - Test kasasına otomatik 45 farklı +0 zırh tamamlama (V3), Profil düğmesi aynı kapsamda. Eski +0 parçaları tekrar etmez, kapasiteyi aşmaz, mevcut kayıtlar ve item istatistikleri korunur.
@@ -37,7 +41,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121144`. Nadir zırh görselleri ve 45 parçalık test kasası; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121145`. Nadir zırhların ayrı test kasası teslimatı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.

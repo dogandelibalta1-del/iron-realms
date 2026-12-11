@@ -48,12 +48,12 @@ const weapons=G.catalog.filter(r=>r.slot==='weapon'),present=new Set(t.vault.fil
 const used=new Set([...t.items,...t.vault].map(i=>i.uid));let added=0;
 for(const r of weapons){if(present.has(r.id))continue;if(G.vaultUsed(t)>=G.vaultLimit)break;let uid;do{uid='i'+(++t.seq)}while(used.has(uid));t.vault.push({uid,id:r.id,up:0});used.add(uid);present.add(r.id);added++}
 const missing=weapons.filter(r=>!present.has(r.id)).length;if(!missing)t.testVaultWeaponGrantV1=true;return {added,missing}}
-function testVaultArmor(t){
-const ids=[0,1,2].flatMap(tier=>['warrior','archer','mage'].flatMap(cls=>['head','chest','legs','arms','feet'].map(slot=>cls+'-'+tier+'-'+slot)));
+function testVaultArmor(t,tiers=[0,1,2]){
+const ids=tiers.flatMap(tier=>['warrior','archer','mage'].flatMap(cls=>['head','chest','legs','arms','feet'].map(slot=>cls+'-'+tier+'-'+slot)));
 const present=new Set(t.vault.filter(i=>i.up===0).map(i=>i.id)),used=new Set([...t.items,...t.vault].map(i=>i.uid));let added=0;
 for(const id of ids){if(present.has(id))continue;if(!G.byId[id])throw Error('Unknown armor '+id);if(G.vaultUsed(t)>=G.vaultLimit)break;let uid;do{uid='i'+(++t.seq)}while(used.has(uid));t.vault.push({uid,id,up:0});used.add(uid);present.add(id);added++}
-const missing=ids.filter(id=>!present.has(id)).length;if(!missing){t.testVaultArmorGrantV3=true;t.testVaultLinenGrantV1=true}return {added,missing}}
-function initTestVaultWeapons(t){if(t&&!t.testVaultWeaponGrantV1)testVaultWeapons(t);if(t&&!t.testVaultArmorGrantV3)testVaultArmor(t)}
+const missing=ids.filter(id=>!present.has(id)).length;if(!missing&&tiers.length===3){t.testVaultArmorGrantV3=true;t.testVaultLinenGrantV1=true}return {added,missing}}
+function initTestVaultWeapons(t){if(!t)return;if(!t.testVaultRareDeliveryV1){const r=testVaultArmor(t,[2]);if(!r.missing)t.testVaultRareDeliveryV1=true}if(!t.testVaultWeaponGrantV1)testVaultWeapons(t);if(!t.testVaultArmorGrantV3)testVaultArmor(t)}
 if(testMode&&s){initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}
 let testSwitchBusy=false;
 async function enterTest(){if(testMode||testSwitchBusy||!s)return;let code=prompt('Geliştirici test kodunu gir:');if(!code)return;testSwitchBusy=true;try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim().toUpperCase()));const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='5cc719fe69106e975458280d8c02db5163b1bcf1eef9fcbb3cf9a6bcaf1c23be'){toast('Test kodu geçersiz.');return}G.advance(s);if(!save())throw Error('normal save');let copy=loadState(TEST_KEY);if(!copy){copy=testGrant(JSON.parse(JSON.stringify(s)));copy.farm=null;copy.history=null;localStorage.setItem(TEST_KEY,JSON.stringify(copy))}initTestScrolls(copy);initTestSwords(copy);initTestLinen(copy);initTestBows(copy);initTestVaultWeapons(copy);localStorage.setItem(TEST_KEY,JSON.stringify(copy));localStorage.setItem(MODE_KEY,'1');testMode=true;s=copy;resetView();render();toast('Geliştirici test profili açıldı.')}catch{toast('Test profili açılamadı.')}finally{testSwitchBusy=false}}
