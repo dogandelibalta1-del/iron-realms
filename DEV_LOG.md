@@ -5,7 +5,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121124`. Son oyun değişikliği: `7bc83e1`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121125`. Son oyun değişikliği: `9839dc5`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
@@ -14,6 +14,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - 60 silah (20'şer), 75 zırh (5 set × 5 parça × 3 sınıf), toplam 135 eşya. Yuvalar: silah, kafalık, göğüslük, pantolon, kolluk, ayaklık. Kuşanma seviye şartı şimdilik kaldırıldı; sınıf şartı korunur. Katalog seviyeleri drop dağılımı ve sıralama için korunuyor. Eşyaların ayrı UID ve + seviyesi var; aynı türden çoklu eşya mümkün. Karakter giydirme/ana karakter animasyonu terk edildi.
 - 6 harita, 24 canavar, level 1–100. Canavara özel bağımsız drop oranları, her kesimde XP ve altın. 135 eşyanın tamamı en az bir drop tablosunda bulunuyor. Diğer sınıfın eşyası da düşebilir.
 - Ekipman drop oranları tüm 24 canavarda %90 azaltıldı (eski ihtimal ×0,1); normal, nadir boss ve ek drop kayıtlarının tümü dahil. Pot, XP, altın değişmedi; parşömenler item kademelerine göre yeniden dağıtıldı. 135/135 eşya hâlâ elde edilebilir.
+- Canavar detayında Ganimetler · Drop oranları açılır butonu; kapalı başlangıç, beş sütunlu gerçek item/sarf görselleri veya geçici ikonlar, miktar ve kesin oran; garantili altın/XP ayrı. Aktif seçili canavarın altında karakterin canlı HP/MP barları ve oturum zafer sayısı. Can, mana ve üst karakter XP barları DOM yeniden kurulmadan geçiş yapar; öldürmede canavar barı görsel olarak sıfıra inip yenilenir. Oyun kuralları değişmez.
 - Otomatik farm: 2 saniyelik tur, en fazla 2 saatlik oturum; arka planda geçen süre geri dönüşte hesaplanır. Can sıfırlanınca durur; mana biterse normal saldırı. Oturum sonunda oyuncu tekrar başlatmalı. Kadim Örs'e girmek farmı durdurmaz. Item seçmeye çalışırken aktif farm varsa oyun temalı, tarayıcı onayı olmayan durdurma penceresi gerekir; iptal farmı korur, onay farmı durdurup seçim işlemine devam eder. Canavar detayındaki başlatma butonu aktif farmda Durdur olur. Otomatik HP/MP potu eşikleri başlangıçta %40/%25; ayarlanabilir.
 - Sınıf başına 3 skill; 1, 15, 40 seviyelerinde açılır. Normal saldırı mana tüketmez.
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
@@ -30,6 +31,11 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 asa, 70 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Canavar ekranı ve canlı savaş barları
+- Kullanıcı drop listesini canavar altında açılır butonla, envanter gibi görsellerle; farm sırasında karakter can/mana göstergelerini canavarın hemen altında ve akıcı barlarla istedi.
+- `da2f44a`: Ganimetler · Drop oranları varsayılan kapalı; açıldığında 5 sütun item/sarf görselleri, isimler, miktarlar, oranlar, garantili altın/XP. Aktif seçili canavarın altında karakter seviyesi, HP/MP, zafer; pot ve başlat/durdur butonları korunur. Canavar değişiminde/açık sekmeden ayrılınca drop kapanır. Canavar ve üst karakter barları aynı DOM düğümünde güncellenir; öldürme sayısı arttığında gerçek yeni HP'ye 620ms görsel boşalma/dolma (hareket azaltma tercihinde yok). Simülasyon/gerçek sayılar değişmedi. Mock testler: aç/kapa, görsel ve oran, farm başlayınca oyuncu paneli, sabit DOM, hasar, potla dolum, öldürme animasyonu, durdurma, canavar değişimi geçti.
+- `9839dc5`: savaş ekranı CSS, 380ms bar geçişleri ve build 2026121125. Gerçek iPhone animasyon ve görünüm testi henüz yapılmadı; eksik item görselleri mevcut geçici ikonları kullanır.
 
 ## 11 Aralık 2026 — Dinlenme hizmeti kaldırıldı
 - Kullanıcı Market'teki Dinlen bölümünün oyundan tamamen kaldırılmasını istedi. `0d983d7`: görünüm ve 10 altına HP/MP dolduran rest işlemi kaldırıldı. Potlar, seviye atlama ve farm kuralları korunur. Mock test: 7 market ürünü, satın alma, pot kullanımı ve eski rest işleminin etkisizliği geçti.
