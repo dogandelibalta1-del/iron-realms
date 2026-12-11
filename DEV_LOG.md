@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Kompakt Kadim Örs
+- Sabit 126px eşya/parşömen/sonuç kutuları; sabit bilgi alanı, yan yana başarı/maliyet, kısa durum metinleri. Yükseltme mekanikleri değişmedi.
+- UI 6f4a809, build 2026121140. JS sözdizimi doğrulandı; iPhone ve Pages yayını doğrulanmadı.
+
 ## 11 Aralık 2026 — Pot/parşömen satışı ve test keten setleri
 - NPC alış fiyatı satış fiyatının %20'si (aşağı yuvarlanır, en az 1 altın). Adetli satış, stok kontrolü, mevcut satın alma kartı kullanılır. Toplu ekipman satışı değişmedi.
 - Test kasasına savaşçı, okçu, sihirbaz sırasıyla 15 farklı +0 keten parça, mevcut olanlar tekrar eklenmez; kapasite kontrolü ve tek seferlik işaret. Normal kayıt etkilenmez.
