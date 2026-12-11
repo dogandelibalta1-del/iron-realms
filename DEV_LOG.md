@@ -2,6 +2,12 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Başlangıç Ovası 10 canavar ve görseller
+- Şeffaf plains-monsters.webp (1600×640, 320px hücre, 303.050 bayt, blob 6638022), 10 ayrı canavar. Harita listesinde ve savaş ekranında sprite; elit/boss etiketleri ve dinamik canavar sayısı.
+- 6 yeni canavar ID 24–29, eski 24 ID korunur. Başlangıç Ovası 7 normal, 2 elit, 1 boss; toplam 30 canavar, diğer haritalar değişmedi. Mevcut seviyeler korunur. Yeni drop oranları geçici dengeleme; tüm 135 ekipman erişilebilir.
+- Orman Trollü HP 6500, ATK 44, DEF 11, XP 648, altın 600. Elitler normal formüle göre 4× HP, 1.3× ATK, 1.2× DEF. Eski aktif Troll farmında kalan HP oranı bir kez göç eder. Test (Sv10, uygun +5 ekipman, iksir stoğu, sabit RNG): warrior 210 sn, archer 198 sn, mage 180 sn. Diğer bosslar henüz dengelenmedi.
+- Core blob c2fd43f, UI blob e63a5ea, build 2026121148. JS sözdizimi, ID/harita/ganimet/sprite/göç ve üç sınıf boss simülasyonu başarılı. Canlı Pages ve cihaz doğrulanmadı.
+
 ## 11 Aralık 2026 — Efsanevi zırh görselleri ve test kasası
 - Kadim Muhafız, Kadim Avcı, Kadim Bilge: 15 yeni parça. Şeffaf legendary-armor.webp, 1280×768, 256px hücre, 296.154 bayt, blob 967e058. Tier 4 ortak art() eşlemesi; diğer 60 zırh ve item istatistikleri korunur.
 - Test kasasına ayrı tek seferlik 15 efsanevi +0 teslimatı, toplam 75 farklı +0 zırh tamamlama (V5). Profil düğmesi 75 zırh; mevcut yükseltmeler, silahlar ve normal kayıt korunur. Kapasite kontrolü, eksikler yeniden açılışta tamamlanır.
@@ -51,7 +57,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121147`. 75 zırh görseli ve test kasası teslimatı; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121148`. Başlangıç Ovası 10 canavar ve 6.500 HP boss; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
