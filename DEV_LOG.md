@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Efsanevi zırh görselleri ve test kasası
+- Kadim Muhafız, Kadim Avcı, Kadim Bilge: 15 yeni parça. Şeffaf legendary-armor.webp, 1280×768, 256px hücre, 296.154 bayt, blob 967e058. Tier 4 ortak art() eşlemesi; diğer 60 zırh ve item istatistikleri korunur.
+- Test kasasına ayrı tek seferlik 15 efsanevi +0 teslimatı, toplam 75 farklı +0 zırh tamamlama (V5). Profil düğmesi 75 zırh; mevcut yükseltmeler, silahlar ve normal kayıt korunur. Kapasite kontrolü, eksikler yeniden açılışta tamamlanır.
+- UI blob d8fec2d, build 2026121147. WebP boyutu/başlığı, JS sözdizimi, 15 benzersiz sprite, +10 efekti, eski/yeni/tekrar/dolu kasa testleri başarılı. Pages ve iPhone doğrulanmadı.
+
 ## 11 Aralık 2026 — Destansı zırh görselleri ve test kasası
 - Ejderha, Fırtına ve Kristal setleri için 15 yeni görsel. Şeffaf epic-armor.webp, 1280×768, 256px hücre, 249.560 bayt, blob 499a7fd. Tier 3 ortak art() eşlemesi ve + efektleri; önceki zırhlar ve item istatistikleri korunur.
 - Test kasasına 15 destansı +0 ayrı teslimat ve toplam 60 farklı +0 zırh tamamlama (V4). Profil düğmesi 60 zırh; normal kayıt, eski itemler ve yükseltmeler korunur. Kapasite sınırı geçilmez.
@@ -46,7 +51,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121146`. Destansı setler ve 60 zırhlık test kasası; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121147`. 75 zırh görseli ve test kasası teslimatı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
