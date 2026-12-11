@@ -5,7 +5,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121101`. Son oyun değişikliği: `6938027`; Pages yayını başarılı olarak doğrulandı.
+- Son oyun build: `2026121102`. Son oyun değişikliği: `7baa066`; yayın durumu henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
@@ -14,17 +14,25 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - Otomatik farm: 2 saniyelik tur, en fazla 2 saatlik oturum; arka planda geçen süre geri dönüşte hesaplanır. Can sıfırlanınca durur; mana biterse normal saldırı. Oturum sonunda oyuncu tekrar başlatmalı. Otomatik HP/MP potu eşikleri başlangıçta %40/%25; ayarlanabilir.
 - Sınıf başına 3 skill; 1, 15, 40 seviyelerinde açılır. Normal saldırı mana tüketmez.
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
-- Kadim Örs: item + geliştirme parşömeni → sonuç. Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Mevcut +6 veya üstünde başarısızlık −1 seviye, altındaysa aynı; eşya yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
+- Kadim Örs: item + geliştirme parşömeni → sonuç (başarısızsa item görseli sonuç kutusunda gösterilmez, hata mesajı kalır). Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Mevcut +6 veya üstünde başarısızlık −1 seviye, altındaysa aynı; eşya yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
+- Envanter: üstte 6 kompakt kuşanılan eşya yuvası, pot/parşömen özeti, 5 filtre (Tümü, Sınıfım, Silah, Zırh, Kuşanılı), iki sütunlu eşya kartları; kuşanma/çıkarma/satış korunur.
 - Pazar: NPC pot satışı çalışıyor. Oyuncular arası gerçek pazar ekranı yer tutucu; gerçek kayıt, sunucu, ticaret yok.
 - Görseller: 20 kılıç atlası yayında, yay/asa/zırh/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
 - iPhone ana ekran uygulaması: yakınlaştırma engelleme ve otomatik sürüm kontrolü (açılış, geri dönüş, 60 saniye, Profil butonu). Yeni sürümde kayıt sonrası yenileme. Gerçek iPhone testi henüz doğrulanmadı.
 
 ## Açık işler / kaldığımız yer
 1. Yeni çalışma günlüğü ve AGENTS.md talimatları oluşturuldu; bundan sonraki her değişikliği kaydet.
-2. iPhone ana ekranında otomatik güncelleme ve Kadim Örs üç kutu düzenini kullanıcıyla canlı doğrula.
+2. Kullanıcı Kadim Örs üç kutu düzenini iPhone ekranında gösterdi. Yeni envanter ve başarısız sonuç görünümünü, otomatik güncellemenin yeni build'e geçişini canlı doğrula.
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Kadim Örs sonucu ve envanter düzeni
+- `16644a8`: başarısız yükseltmede sonuç kutusu item göstermiyor; yalnız boş durum ve hata mesajı. Başarılı sonuç görseli korunuyor. Yükseltme oranları, maliyetler, başarısızlık kuralları değişmedi.
+- `16644a8`: envanter 6 kompakt ekipman yuvası, 3 tüketilebilir özeti, 5 filtre, iki sütunlu eşya kartları; kuşanılı olanlar önce, sonra + ve gerekli seviye azalan sırada. Sınıf/seviye kilitleri ve kuşanılan eşyayı satamama korunuyor.
+- `7baa066`: mobil CSS, build `2026121102`, UI cache-bust. Kayıt anahtarı ve oyun çekirdeği değişmedi.
+- Mock DOM/oyun testi: başarısız sonuçta görsel yok, başarılı +3 görseli var; sınıf/kuşanılı filtreleri, kuşanma, çıkarma ve NPC satış geçti. Gerçek iPhone görünümü henüz test edilmedi.
+- Sıradaki: kullanıcıyla mobil görünümü doğrula; diğer açık işler kullanıcı önceliğine göre.
 
 ## 11 Aralık 2026 — Çalışma günlüğü ve sohbet devamlılığı
 - Kullanıcı istedi: bütün düzenlemeler GitHub'da kaydedilsin, yeni sohbette kaldığımız yer bilinsin.
