@@ -5,7 +5,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121105`. Son oyun değişikliği: `125edc6`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121106`. Son oyun değişikliği: `77ae3c9`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
@@ -15,7 +15,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - Otomatik farm: 2 saniyelik tur, en fazla 2 saatlik oturum; arka planda geçen süre geri dönüşte hesaplanır. Can sıfırlanınca durur; mana biterse normal saldırı. Oturum sonunda oyuncu tekrar başlatmalı. Otomatik HP/MP potu eşikleri başlangıçta %40/%25; ayarlanabilir.
 - Sınıf başına 3 skill; 1, 15, 40 seviyelerinde açılır. Normal saldırı mana tüketmez.
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
-- Kadim Örs: item + geliştirme parşömeni → sonuç (başarısızsa item görseli sonuç kutusunda gösterilmez, hata mesajı kalır). Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Her başarısız yükseltmede seçilen eşya tamamen yanar, envanterden ve kuşanılmışsa ilgili yuvadan silinir. Aynı türden diğer eşyalar korunur. +0 → +1 %100 başarı olduğu için normalde yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
+- Kadim Örs: 5 sütunlu kompakt item seçim envanteri (görsel ve + seviyesi, seçili eşya vurgulu, +10 kilitli); item + geliştirme parşömeni → sonuç (başarısızsa item görseli sonuç kutusunda gösterilmez, hata mesajı kalır). Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Her başarısız yükseltmede seçilen eşya tamamen yanar, envanterden ve kuşanılmışsa ilgili yuvadan silinir. Aynı türden diğer eşyalar korunur. +0 → +1 %100 başarı olduğu için normalde yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
 - Envanter: kompakt 6 ekipman yuvası, tüketilebilir özeti, 5 filtre, 5 sütunlu kare item kutuları (yalnız görsel, + seviyesi ve kuşanılı işareti). Dokununca detay penceresi, kuşan/çıkar. Satış Market ekranında.
 - Market: ayrı NPC menüsü; can potu 5, mana potu 4, parşömen 25 altın/adet; 1/10/100 adet alım. Kuşanılmayan itemler düşük fiyata satılabilir: max(1, floor((atk+def)*0.2*(1+up*0.15))). Pazar ayrı, gerçek oyuncular arası ticaret henüz bağlı değil.
 - Görseller: 20 kılıç atlası yayında, yay/asa/zırh/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
@@ -27,6 +27,12 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Kadim Örs kompakt envanteri
+- Kullanıcı Kadim Örs içindeki eşya seçimini de normal envanter gibi istedi.
+- `4331bc5`: mevcut ortak item kutusu ve 5 sütunlu grid Kadim Örs'e uygulandı; görsel/+ seviyesi, kuşanılı işareti, seçili eşya vurgusu; +10 eşya seçilemez. Dokunma doğrudan yükseltme yuvasına yerleştirir. Sınıf kataloğu ve oyun kuralları değişmedi.
+- `77ae3c9`: seçili item CSS, build 2026121106, UI cache-bust.
+- Mock DOM testleri: kompakt grid, seçim vurgusu, +10 kilidi, başarılı yükseltme, başarısız item silinmesi, normal envanter işlevi geçti. Gerçek iPhone testi açık.
 
 ## 11 Aralık 2026 — Başarısız yükseltmede item yanması
 - Kullanıcı başarısız + basmada itemin envanterden silinmesini istedi; önceki seviye düşürme/koruma kuralı kaldırıldı.
