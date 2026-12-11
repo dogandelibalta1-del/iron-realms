@@ -5,7 +5,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121106`. Son oyun değişikliği: `77ae3c9`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121107`. Son oyun değişikliği: `01cd356`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
@@ -16,7 +16,8 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - Sınıf başına 3 skill; 1, 15, 40 seviyelerinde açılır. Normal saldırı mana tüketmez.
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
 - Kadim Örs: 5 sütunlu kompakt item seçim envanteri (görsel ve + seviyesi, seçili eşya vurgulu, +10 kilitli); item + geliştirme parşömeni → sonuç (başarısızsa item görseli sonuç kutusunda gösterilmez, hata mesajı kalır). Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Her başarısız yükseltmede seçilen eşya tamamen yanar, envanterden ve kuşanılmışsa ilgili yuvadan silinir. Aynı türden diğer eşyalar korunur. +0 → +1 %100 başarı olduğu için normalde yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
-- Envanter: kompakt 6 ekipman yuvası, tüketilebilir özeti, 5 filtre, 5 sütunlu kare item kutuları (yalnız görsel, + seviyesi ve kuşanılı işareti). Dokununca detay penceresi, kuşan/çıkar. Satış Market ekranında.
+- Envanter: 40 yuva, kuşanılan 6 ekipman ayrı ve kapasiteye dahil değil; 5 sütunlu kare item kutuları, boş yuvalar, 5 filtre. Can/mana potu ve parşömen tür başına tek yuvada miktarlı birikir. Dokununca detay, kuşan/çıkar/kasaya koy. Satış Market ekranında.
+- Kasa: 100 yuva, ayrı menü, eşya ve tüketilebilir aktarımı; kuşanılan item aktarılamaz. Eski kayıtların fazla eşyaları kasaya taşınır; 100 aşılırsa eskiler korunur, limit altına inene dek ekleme engellenir. Dolu envanterde yeni yuva isteyen drop alınamaz, mevcut stack'e ekleme ve XP/altın devam eder. Rapor kaçırılan ganimet sayısını gösterir.
 - Market: ayrı NPC menüsü; can potu 5, mana potu 4, parşömen 25 altın/adet; 1/10/100 adet alım. Kuşanılmayan itemler düşük fiyata satılabilir: max(1, floor((atk+def)*0.2*(1+up*0.15))). Pazar ayrı, gerçek oyuncular arası ticaret henüz bağlı değil.
 - Görseller: 20 kılıç atlası yayında, yay/asa/zırh/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
 - iPhone ana ekran uygulaması: yakınlaştırma engelleme ve otomatik sürüm kontrolü (açılış, geri dönüş, 60 saniye, Profil butonu). Yeni sürümde kayıt sonrası yenileme. Gerçek iPhone testi henüz doğrulanmadı.
@@ -27,6 +28,13 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Envanter kapasitesi ve Kasa
+- Kullanıcı sınırlı envanter, tüketilebilirlerin item kutularında görünmesi ve kasa istedi. Başlangıç kararları: 40 envanter, 100 kasa; kuşanılanlar ayrı, tüketilebilir tür başına tek yuva (miktar sınırı yok).
+- `e7d3271`: kapasite kuralları, kasa transferleri, tüketilebilir stack, dolu envanterde yeni yuva isteyen drop engeli ve kaçırılan ganimet sayacı, market satın alma kapasite kontrolü, eski kayıtları kayıpsız taşıma. Eski kasa taşması korunur; yeni ekleme limit altında mümkün.
+- `3226119`: 40 yuvalı envanter, pot/parşömen kutuları, Kasa menüsü, iki yönlü item ve 1/10/100/tümü tüketilebilir aktarımı, dolu envanter uyarısı ve farm raporu.
+- `01cd356`: mobil 8 menü ve boş kutu CSS, build 2026121107, cache-bust. Kayıt anahtarı aynı.
+- Testler: 160 eski item kayıpsız göç, 40/100 limit, dolu çantada yeni stack engeli ve mevcut stack alımı, full farm, kuşanılı item koruması, kasa item/pot/parşömen iki yönlü transferi, kapasiteye göre kuşan/çıkar, mock DOM kontrolleri geçti. iPhone canlı testi açık.
 
 ## 11 Aralık 2026 — Kadim Örs kompakt envanteri
 - Kullanıcı Kadim Örs içindeki eşya seçimini de normal envanter gibi istedi.
