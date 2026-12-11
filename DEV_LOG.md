@@ -2,10 +2,15 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Sihirbaz keten seti
+- Kullanıcının seçtiği füme-mavi beş parça, 1280×256 şeffaf WebP atlasına yerleştirildi. Her hücre 256×256. `mage-linen.webp` blob 30890d48c1f1707a71d16f11d89c74961340ae40.
+- Ortak art fonksiyonu ve CSS ile mage tier 0 kafalık/göğüslük/pantolon/kolluk/ayaklık görselleri bağlandı. İsimler, özellikler, drop, kayıt ve test hesabı değişmedi.
+- 165 sınıf/yuva/yükseltme görsel kontrolü ve JS sözdizimi başarılı. Gerçek cihaz testi ve Pages doğrulaması bekliyor. Sırada üst kademe zırhlar.
+
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121137`. Okçu keten seti görselleri; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121138`. Sihirbaz keten seti görselleri; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
