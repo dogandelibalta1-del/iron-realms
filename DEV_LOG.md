@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Test kasasında 30 zırh
+- Sıradan ve gelişmiş üç sınıfın toplam 30 farklı +0 zırhı, yalnız geliştirici test kasasına otomatik tamamlanır. Mevcut +0 kasa parçaları tekrarlanmaz; kapasite doluysa eksikler sonraki açılışta tamamlanabilir. Profilde manuel tamamlama düğmesi eklendi. Silahlar, yükseltilmiş eşyalar ve normal kayıt korunur.
+- UI blob df95718, build 2026121143. Yeni/tekrar/eski kayıt ve dolu kasa senaryoları ile JS sözdizimi testleri başarılı. Gerçek cihaz ve Pages yayını henüz doğrulanmadı.
+
 ## 11 Aralık 2026 — Gelişmiş üç sınıf zırh görselleri
 - Yeni şeffaf atlas: advanced-armor.webp, 1280×768, 15 hücre (256×256), 246.576 bayt. Savaşçı Demir, okçu Avcı Derisi, sihirbaz Çırak; her satır kafalık, göğüslük, pantolon, kolluk, ayaklık.
 - Ortak art() fonksiyonuna tier 1 eşlemesi eklendi, tüm item ekranlarında geçerli. Keten, silahlar ve diğer kademeler korunuyor. İstatistik, drop ve kayıt değişmedi.
@@ -28,7 +32,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121141`. Savaşçı keten seti yeni görsellerle değiştirildi; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121143`. Test kasasında 30 zırh; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
