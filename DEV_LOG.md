@@ -5,12 +5,13 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121102`. Son oyun değişikliği: `7baa066`; yayın durumu henüz doğrulanmadı.
+- Son oyun build: `2026121103`. Son oyun değişikliği: `1a47ef8`; yayın durumu henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
 - 60 silah (20'şer), 75 zırh (5 set × 5 parça × 3 sınıf), toplam 135 eşya. Yuvalar: silah, kafalık, göğüslük, pantolon, kolluk, ayaklık. Eşyaların ayrı UID ve + seviyesi var; aynı türden çoklu eşya mümkün. Karakter giydirme/ana karakter animasyonu terk edildi.
 - 6 harita, 24 canavar, level 1–100. Canavara özel bağımsız drop oranları, her kesimde XP ve altın. 135 eşyanın tamamı en az bir drop tablosunda bulunuyor. Diğer sınıfın eşyası da düşebilir.
+- Ekipman drop oranları tüm 24 canavarda %90 azaltıldı (eski ihtimal ×0,1); normal, nadir boss ve ek drop kayıtlarının tümü dahil. Pot/parşömen, XP, altın değişmedi. 135/135 eşya hâlâ elde edilebilir.
 - Otomatik farm: 2 saniyelik tur, en fazla 2 saatlik oturum; arka planda geçen süre geri dönüşte hesaplanır. Can sıfırlanınca durur; mana biterse normal saldırı. Oturum sonunda oyuncu tekrar başlatmalı. Otomatik HP/MP potu eşikleri başlangıçta %40/%25; ayarlanabilir.
 - Sınıf başına 3 skill; 1, 15, 40 seviyelerinde açılır. Normal saldırı mana tüketmez.
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
@@ -26,6 +27,12 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Ekipman drop dengesi
+- Kullanıcı fazla item düştüğünü belirtti. `ee494ed`: tüm ekipman ihtimalleri eski değerin onda birine çekildi; örn. %2,5 → %0,25, %3,5 → %0,35, nadir %0,2 → %0,02. Canavar başına farklı tablolar korundu.
+- 100 kesim başına beklenen toplam ekipman: Orman Sıçanı 29,1 → 2,91; Vahşi Kurt 12,9 → 1,29; Goblin 9 → 0,9. Bağımsız drop denemeleri, garanti değil.
+- Kod testi: 24/24 canavarın ekipman oranları ×0,1; diğer drop, altın ve XP değişmedi; 135/135 katalog kapsamı korundu. Mevcut item ve kayıtlar değişmedi.
+- `1a47ef8`: build 2026121103 ve çekirdek cache-bust. Sıradaki: gerçek farm sonuçlarıyla dengeleme.
 
 ## 11 Aralık 2026 — Kadim Örs sonucu ve envanter düzeni
 - `16644a8`: başarısız yükseltmede sonuç kutusu item göstermiyor; yalnız boş durum ve hata mesajı. Başarılı sonuç görseli korunuyor. Yükseltme oranları, maliyetler, başarısızlık kuralları değişmedi.
