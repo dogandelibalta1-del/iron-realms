@@ -34,6 +34,9 @@ let hit=Math.max(1,m.atk-def(s));s.hp=Math.max(0,s.hp-hit);log(s,m.name+': −'+
 function advance(s,now=Date.now(),rng=Math.random){if(!s.farm)return;const end=Math.min(now,s.farm.end);let n=0;while(s.farm&&s.farm.next<=end&&n++<3600){s.farm.next+=step;turn(s,rng)}if(s.farm&&now>=s.farm.end)stop(s,'2 saatlik farm süresi doldu. Tekrar başlatmalısın.')}
 function cost(i){let r=byId[i.id],base=r.atk||r.def;return {gold:Math.ceil((base*2+20)*(i.up+1)**1.6),stone:1+Math.floor(i.up/2)+r.tier}}
 function upgrade(s,uid,rng=Math.random){let i=entry(s,uid);if(!i||i.up>=10)return null;let p=cost(i);if(s.gold<p.gold||s.stone<p.stone)return null;s.gold-=p.gold;s.stone-=p.stone;let ok=rng()*100<chances[i.up];i.up=ok?i.up+1:i.up>=6?i.up-1:i.up;log(s,byId[i.id].name+' +'+i.up+(ok?' · Başarılı':' · Başarısız'));return ok}
-function sell(s,uid){let i=entry(s,uid);if(!i||Object.values(s.equip).includes(uid))return false;let r=byId[i.id];s.gold+=Math.max(2,Math.floor((r.atk+r.def)*(1+i.up*.15)));s.items=s.items.filter(x=>x.uid!==uid);return true}
-return {classes,slots,slotIcons,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,mpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,log};
+const shopPrices={hp:5,mp:4,stone:25};
+function sellPrice(i){const r=i&&byId[i.id];return r?Math.max(1,Math.floor((r.atk+r.def)*.2*(1+i.up*.15))):0}
+function sell(s,uid){let i=entry(s,uid);if(!i||!byId[i.id]||Object.values(s.equip).includes(uid))return false;s.gold+=sellPrice(i);s.items=s.items.filter(x=>x.uid!==uid);return true}
+function buySupply(s,k,n){if(!Object.prototype.hasOwnProperty.call(shopPrices,k)||![1,10,100].includes(n))return false;const price=shopPrices[k]*n;if(s.gold<price)return false;s.gold-=price;if(k==='stone')s.stone+=n;else s.pots[k]+=n;return true}
+return {classes,slots,slotIcons,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,mpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,buySupply,shopPrices,log};
 })();
