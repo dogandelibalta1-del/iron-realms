@@ -5,7 +5,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121108`. Son oyun değişikliği: `363297e`; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121109`. Son oyun değişikliği: `f3d09ef`; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Karakter: Savaşçı (kılıç), Okçu (yay), Sihirbaz (asa). İlk girişte isim/sınıf, sınıfa özel en basit silah envantere ücretsiz. Gerçek çevrim içi hesap henüz yok.
@@ -17,8 +17,8 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 - XP eşiği: floor(28 × level^1.65 + 1.15 × level²). Denge henüz test amaçlı.
 - Kadim Örs: 5 sütunlu kompakt item seçim envanteri (görsel ve + seviyesi, seçili eşya vurgulu, +10 kilitli); item + geliştirme parşömeni → sonuç (başarısızsa item görseli sonuç kutusunda gösterilmez, hata mesajı kalır). Altın ve parşömen maliyeti; başarı oranları sırasıyla %100,95,85,75,65,50,35,25,15,10. Her başarısız yükseltmede seçilen eşya tamamen yanar, envanterden ve kuşanılmışsa ilgili yuvadan silinir. Aynı türden diğer eşyalar korunur. +0 → +1 %100 başarı olduğu için normalde yanmaz. Eski taş adedi `s.stone` olarak korunuyor, arayüzde parşömen.
 - Envanter: 40 yuva, kuşanılan 6 ekipman ayrı ve kapasiteye dahil değil; 5 sütunlu kare item kutuları, boş yuvalar, 5 filtre. Yalnız can potu, mana potu ve parşömen tür başına tek yuvada miktarlı birikir. Aynı isim/+ seviyesindeki silah ve zırhlar dahil her ekipman ayrı yuva kaplar (kasa da aynı). Dokununca detay, kuşan/çıkar/kasaya koy. Satış Market ekranında.
-- Kasa: 100 yuva, ayrı menü, eşya ve tüketilebilir aktarımı; kuşanılan item aktarılamaz. Eski kayıtların fazla eşyaları kasaya taşınır; 100 aşılırsa eskiler korunur, limit altına inene dek ekleme engellenir. Dolu envanterde yeni yuva isteyen drop alınamaz, mevcut stack'e ekleme ve XP/altın devam eder. Rapor kaçırılan ganimet sayısını gösterir.
-- Market: ayrı NPC menüsü; can potu 5, mana potu 4, parşömen 25 altın/adet; 1/10/100 adet alım. Kuşanılmayan itemler düşük fiyata satılabilir: max(1, floor((atk+def)*0.2*(1+up*0.15))). Pazar ayrı, gerçek oyuncular arası ticaret henüz bağlı değil.
+- Kasa: 100 yuva, ayrı menü, tekli ve toplu eşya aktarımı iki yönlü, tüketilebilir aktarımı tek tür üzerinden miktarlı; kuşanılan item aktarılamaz. Eski kayıtların fazla eşyaları kasaya taşınır; 100 aşılırsa eskiler korunur, limit altına inene dek ekleme engellenir. Dolu envanterde yeni yuva isteyen drop alınamaz, mevcut stack'e ekleme ve XP/altın devam eder. Rapor kaçırılan ganimet sayısını gösterir.
+- Market: ayrı NPC menüsü, Satın al/Eşya sat sekmeleri, toplu seçim/tümünü seç/temizle, toplam altın ve onaylı toplu satış; can potu 5, mana potu 4, parşömen 25 altın/adet; 1/10/100 adet alım. Kuşanılmayan itemler düşük fiyata satılabilir: max(1, floor((atk+def)*0.2*(1+up*0.15))). Pazar ayrı, gerçek oyuncular arası ticaret henüz bağlı değil.
 - Görseller: 20 kılıç atlası yayında, yay/asa/zırh/harita/canavarlar geçici ikon. `atelier.html` ve `character-assets.js` eski giydirme denemelerinden kalma; aktif oyun bunları kullanmıyor.
 - iPhone ana ekran uygulaması: yakınlaştırma engelleme ve otomatik sürüm kontrolü (açılış, geri dönüş, 60 saniye, Profil butonu). Yeni sürümde kayıt sonrası yenileme. Gerçek iPhone testi henüz doğrulanmadı.
 
@@ -28,6 +28,13 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 3. Online pazar hedefi: Cloudflare Workers + D1 veya eşdeğer güvenli backend. Hesap/oturum, sunucuda otoriter envanter ve altın, XP/farm/drop/upgrade işlemleri, pazar ilanı/alım/satım/iptal için atomik işlemler. Yerel test kayıtları güvenilir sunucu varlığı sayılmaz; geçiş planı gerekiyor. Henüz kurulmuş değil.
 4. Eksik görseller: 20 yay, 20 asa, 75 zırh parçası ve harita/canavar görselleri. Üretim sırası kullanıcıyla netleştirilecek.
 5. Ekonomi ve uzun farm dengesi, XP eğrisi, drop yüzdeleri, pot maliyeti ve sınıf dengesi test edilecek. Yeni özellikleri kullanıcı talebine göre sırala.
+
+## 11 Aralık 2026 — Market düzeni ve toplu işlemler
+- Kullanıcı Market düzeni, toplu satış ve kasaya toplu item koyma istedi. Kasadan envantere toplu alım da eklendi; mevcut tekli işlemler korunur.
+- `a1b888f`: toplu satış ve iki yönlü toplu transfer çekirdeği; geçersiz/kuşanılı item koruması, tekrar eden UID tek işlem, kapasite yetersizse hiçbir item taşınmaz.
+- `01eb515`: Market Satın al/Eşya sat sekmeleri, cüzdan, fiyatlar ve miktarlar; Market/Kasa toplu seçim, tümünü seç, temizle, seçili sayısı, toplam fiyat/boş kapasite, satış onayı; tüketilebilirler önceki miktarlı aktarım sisteminde kalır.
+- `f3d09ef`: mobil CSS, seçili item vurgusu, build 2026121109 ve JS cache-bust.
+- Testler: çekirdek toplu satış, UID tekilleştirme, kuşanılı item ve geçersiz seçim reddi, kapasite yetersizliğinde kısmi aktarım olmaması; mock DOM satın alma, satış onayı/iptali, tümünü seç, temizle, toplu kasa giriş/çıkışı ve tekli işlem geçti. Fiyatlar, farm ve kayıt anahtarı değişmedi. Gerçek iPhone testi açık.
 
 ## 11 Aralık 2026 — Ayrı item yuvaları ve kişisel sıfırlama
 - Kullanıcı yalnız HP/MP potları ve parşömenlerin yığınlanmasını, aynı ekipmanların ayrı yuva kaplamasını istedi. Mevcut çekirdek zaten böyle çalışıyordu; testle doğrulandı, çekirdek değiştirilmedi.
