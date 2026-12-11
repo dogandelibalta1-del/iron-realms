@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 11 Aralık 2026 — Savaşçı keten seti görsel yenilemesi
+- Son oluşturulan beş parçalık bej keten seti, `warrior-linen-v2.webp` (1280×256, 74.790 bayt, şeffaf, beş 256px hücre) olarak eklendi. Atlas blob `0091d80`; CSS yalnız savaşçı keten atlasını değiştirir, okçu/sihirbaz override'ları korunur.
+- Eşya kimlikleri, değerleri, yükseltme seviyesi, drop oranı ve yerel kayıtlar değişmedi. WebP başlığı/boyutu ve kaynak bağlantısı doğrulandı. Build 2026121141; iPhone testi yapılmadı.
+
 ## 11 Aralık 2026 — Kompakt Kadim Örs
 - Sabit 126px eşya/parşömen/sonuç kutuları; sabit bilgi alanı, yan yana başarı/maliyet, kısa durum metinleri. Yükseltme mekanikleri değişmedi.
 - UI 6f4a809, build 2026121140. JS sözdizimi doğrulandı; iPhone ve Pages yayını doğrulanmadı.
@@ -19,7 +23,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121139`. Pot/parşömen NPC satışı ve test kasasında 15 keten parça; yayın doğrulanmadı.
+- Son oyun build: `2026121141`. Savaşçı keten seti yeni görsellerle değiştirildi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
