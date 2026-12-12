@@ -34,6 +34,23 @@ for(const d of mobs[3].drops){if(d.kind==='item')d.chance=Math.min(.03,d.chance*
 maps[0].ids=[0,24,25,1,2,26,27,28,29,3];
 maps[0].monsters=maps[0].ids.map(id=>{const m=mobs[id];return [m.name,m.icon,m.level]});
 
+// Dark Forest expansion: append IDs to preserve existing saved farms.
+const forestExtra=[['Dev Yarasa','🦇',14,1,false],['Lanetli Ağaç','🌳',18,4,false],['Ork Savaşçısı','👹',21,5,false],['Karanlık Şaman','🧙',22,6,false],['Örümcek Kraliçesi','🕷️',23,7,true],['Orman İblisi','👿',24,8,true]];
+for(const [name,icon,level,sprite,elite] of forestExtra){
+ const idx=Math.max(0,levels.findLastIndex(l=>l<=level)),arm=Math.max(0,armorLevels.findLastIndex(l=>l<=level)),id=mobs.length,pt=level>=15?1:0;
+ const drops=[{kind:'hp'+(pt||''),chance:elite?.32:.24,qty:2},{kind:'mp'+(pt||''),chance:elite?.28:.18,qty:2},{kind:arm?'stone1':'stone',chance:elite?.25:.14,qty:1}];
+ for(const [ci,c] of Object.keys(classes).entries()){
+ const weapons=catalog.filter(x=>x.cls===c&&x.slot==='weapon'),armor=catalog.filter(x=>x.cls===c&&x.slot!=='weapon'&&x.tier===arm);
+ drops.push({kind:'item',id:weapons[idx].id,chance:elite?.003:.0018},{kind:'item',id:armor[(sprite+ci)%5].id,chance:elite?.004:.0025});
+ }
+ mobs.push({id,map:1,name,icon,level,sprite,elite,boss:false,hp:Math.round((14+level*6+level*level*.35)*(elite?4:1)),atk:Math.round((3+level*1.7+level*level*.022)*(elite?1.3:1)),def:Math.round((level*.65+level*level*.009)*(elite?1.2:1)),xp:Math.round((8+level*3+level*level*.16)*(elite?3:1)),gold:Math.round((4+level*1.5+level*level*.045)*(elite?3:1)),drops});
+}
+for(const [id,sprite] of [[4,0],[5,2],[6,3],[7,9]])mobs[id].sprite=sprite;
+Object.assign(mobs[7],{hp:38000,atk:118,def:33,xp:2196,gold:1750});
+for(const d of mobs[7].drops){if(d.kind==='item')d.chance=Math.min(.03,d.chance*10);else if(d.kind==='hp1'||d.kind==='mp1')d.qty=12;}
+maps[1].ids=[4,30,5,31,6,32,33,34,35,7];
+maps[1].monsters=maps[1].ids.map(id=>{const m=mobs[id];return [m.name,m.icon,m.level]});
+
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth,mpMax=s=>cls(s).mp+(s.level-1)*(s.cls==='mage'?8:4),xpNeed=l=>Math.floor(28*l**1.65+1.15*l*l);
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round(byId[i.id][k]*(1+bonus[i.up]/100)):0;
@@ -46,7 +63,7 @@ function changeSupply(s,k,n,stored=false){if(stored)s.vaultSupplies[k]=(s.vaultS
 const bagItems=s=>s.items.filter(i=>!Object.values(s.equip).includes(i.uid));
 const bagUsed=s=>bagItems(s).length+supplyKeys.filter(k=>supplyCount(s,k)>0).length;
 const vaultUsed=s=>(s.vault||[]).length+supplyKeys.filter(k=>supplyCount(s,k,true)>0).length;
-function migrate(s){if(s.farm?.id===3&&!s.farm.plainsBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[3].hp,Math.round(s.farm.ehp/109*mobs[3].hp)));s.farm.plainsBossV1=true;}if(!s.pots||typeof s.pots!=='object')s.pots={};for(const k of potionKeys)if(!Number.isFinite(s.pots[k]))s.pots[k]=0;if(s.autoHpPotion!==null&&potions[s.autoHpPotion]?.stat!=='hp')s.autoHpPotion='hp';if(s.autoMpPotion!==null&&potions[s.autoMpPotion]?.stat!=='mp')s.autoMpPotion='mp';if(!Array.isArray(s.vault))s.vault=[];if(!s.vaultSupplies)s.vaultSupplies={hp:0,mp:0,stone:0};for(const k of supplyKeys)if(!Number.isFinite(s.vaultSupplies[k]))s.vaultSupplies[k]=0;for(const k of scrollKeys)if(!Number.isFinite(s[k]))s[k]=0;for(const i of bagItems(s).slice(Math.max(0,bagLimit-supplyKeys.filter(k=>supplyCount(s,k)>0).length))){s.vault.push(i);s.items=s.items.filter(x=>x.uid!==i.uid)}return s}
+function migrate(s){if(s.farm?.id===7&&!s.farm.forestBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[7].hp,Math.round(s.farm.ehp/383*mobs[7].hp)));s.farm.forestBossV1=true;}if(s.farm?.id===3&&!s.farm.plainsBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[3].hp,Math.round(s.farm.ehp/109*mobs[3].hp)));s.farm.plainsBossV1=true;}if(!s.pots||typeof s.pots!=='object')s.pots={};for(const k of potionKeys)if(!Number.isFinite(s.pots[k]))s.pots[k]=0;if(s.autoHpPotion!==null&&potions[s.autoHpPotion]?.stat!=='hp')s.autoHpPotion='hp';if(s.autoMpPotion!==null&&potions[s.autoMpPotion]?.stat!=='mp')s.autoMpPotion='mp';if(!Array.isArray(s.vault))s.vault=[];if(!s.vaultSupplies)s.vaultSupplies={hp:0,mp:0,stone:0};for(const k of supplyKeys)if(!Number.isFinite(s.vaultSupplies[k]))s.vaultSupplies[k]=0;for(const k of scrollKeys)if(!Number.isFinite(s[k]))s[k]=0;for(const i of bagItems(s).slice(Math.max(0,bagLimit-supplyKeys.filter(k=>supplyCount(s,k)>0).length))){s.vault.push(i);s.items=s.items.filter(x=>x.uid!==i.uid)}return s}
 function canAddSupply(s,k,stored=false){return supplyKeys.includes(k)&&(supplyCount(s,k,stored)>0||(stored?vaultUsed(s)<vaultLimit:bagUsed(s)<bagLimit))}
 function addSupply(s,k,n){if(!canAddSupply(s,k))return false;changeSupply(s,k,n);return true}
 function transferItem(s,uid,toVault){if(toVault){const i=entry(s,uid);if(!i||Object.values(s.equip).includes(uid)||vaultUsed(s)>=vaultLimit)return false;s.items=s.items.filter(x=>x.uid!==uid);s.vault.push(i)}else{const i=s.vault.find(x=>x.uid===uid);if(!i||bagUsed(s)>=bagLimit)return false;s.vault=s.vault.filter(x=>x.uid!==uid);s.items.push(i)}return true}
