@@ -8,12 +8,28 @@ const catalog=[];
 for(const [c,names] of Object.entries(weaponNames)){names.forEach((name,i)=>catalog.push({id:(c==='warrior'?'sword':c==='archer'?'bow':'staff')+String(i+1).padStart(2,'0'),name,cls:c,slot:'weapon',level:levels[i],atk:powers[i],def:0,tier:Math.floor(i/4),sprite:i,icon:classes[c].icon}));}
 const armorLevels=[1,15,35,60,85],armorNames={warrior:['Keten','Demir','Çelik','Ejderha','Kadim Muhafız'],archer:['Bez','Avcı Derisi','Gölge','Fırtına','Kadim Avcı'],mage:['Keten','Çırak','Rün','Kristal','Kadim Bilge']};
 for(const c of Object.keys(classes))for(let t=0;t<5;t++)for(const [slot,name] of Object.entries(slots)){if(slot==='weapon')continue;catalog.push({id:c+'-'+t+'-'+slot,name:armorNames[c][t]+' '+name,cls:c,slot,level:armorLevels[t],atk:0,def:Math.max(1,Math.round([2,8,20,45,90][t]*({warrior:1.2,archer:1,mage:.8}[c])*({chest:1.5,legs:1.2,head:1,arms:.7,feet:.6}[slot]))),tier:t,icon:slotIcons[slot]});}
+// Shared accessories: catalogue type is separate from the actual equipped position.
+const jewelrySlots={ring:['ring1','ring2'],necklace:['necklace'],belt:['belt'],earring:['earring1','earring2']};
+const jewelryNames={ring:['Demir Halka','Savaşçı Yüzüğü','Kan Taşı Yüzüğü','Lanetli Mühür','Kıyamet Yüzüğü'],necklace:['Kurt Dişi Kolyesi','Yaşam Kolyesi','Kristal Kalp Kolyesi','Ejderha Kalbi','Ebediyet Kolyesi'],belt:['Avcı Kemeri','Muhafız Kemeri','Runik Kemer','Kara Demir Kemeri','Hükümdar Kemeri'],earring:['Bronz Küpe','Mercan Küpe','Gece Küpesi','Hayalet Küpesi','Kadim Ruh Küpesi']};
+const jewelryLabels={ring:'Yüzük',necklace:'Kolye',belt:'Kemer',earring:'Küpe'};
+const jewelryIcons={ring:'💍',necklace:'📿',belt:'🟫',earring:'💎'};
+Object.assign(slots,{ring1:'Yüzük 1',ring2:'Yüzük 2',necklace:'Kolye',belt:'Kemer',earring1:'Küpe 1',earring2:'Küpe 2'});
+for(const [type,names] of Object.entries(jewelryNames))for(const [tier,name] of names.entries()){
+ const atk=type==='ring'?[3,10,25,55,100][tier]:type==='earring'?[2,8,20,45,80][tier]:tier===4?(type==='necklace'?45:35):0;
+ const def=type==='belt'?[2,7,16,35,65][tier]:type==='necklace'&&tier===4?35:0;
+ const hp=type==='necklace'?[25,75,180,400,800][tier]:type==='belt'&&tier===4?300:0;
+ catalog.push({id:'jewel-'+type+'-'+tier,name,cls:'all',slot:type,level:armorLevels[tier],atk,def,hp,tier,icon:jewelryIcons[type]});
+}
+const isJewelry=r=>r?.cls==='all'&&Object.prototype.hasOwnProperty.call(jewelrySlots,r.slot);
+const canWear=(s,r)=>!!r&&(r.cls===s.cls||isJewelry(r));
+const equipPositions=r=>isJewelry(r)?jewelrySlots[r.slot]:[r.slot];
+const slotLabel=r=>isJewelry(r)?jewelryLabels[r.slot]:slots[r.slot];
 const byId=Object.fromEntries(catalog.map(r=>[r.id,r]));
 const maps=[{name:'Başlangıç Ovası',icon:'🌿',level:1,monsters:[['Orman Sıçanı','🐀',1],['Vahşi Kurt','🐺',3],['Goblin','👺',6],['Orman Trollü','👹',10]]},{name:'Karanlık Orman',icon:'🌲',level:12,monsters:[['Zehirli Örümcek','🕷️',12],['Haydut','🗡️',16],['Gölge Kurt','🐺',20],['Ork Muhafızı','👹',25]]},{name:'Terk Edilmiş Mağara',icon:'⛰️',level:25,monsters:[['Mağara Golemi','🗿',30],['Kristal Akrep','🦂',35],['Demir Muhafız','⚙️',40],['Taş Titanı','🗿',45]]},{name:'Donmuş Vadi',icon:'❄️',level:50,monsters:[['Buz Kurdu','🐺',50],['Don İskeleti','💀',55],['Buz Devi','🧊',60],['Buz Ejderi','🐉',65]]},{name:'Ateş Diyarı',icon:'🌋',level:70,monsters:[['Lav Golemi','🔥',70],['Kızıl Akrep','🦂',75],['Alev Şövalyesi','⚔️',80],['Kara Ejder','🐉',85]]},{name:'Lanetli Krallık',icon:'🏰',level:90,monsters:[['Ruh Avcısı','👻',90],['Lanetli Kral','👑',95],['Kıyamet Bekçisi','💀',98],['Kadim Hükümdar','🐲',100]]}];
 const mobs=[];maps.forEach((map,mi)=>{map.ids=[];map.monsters.forEach(([name,icon,level],j)=>{let id=mobs.length;map.ids.push(id);let idx=Math.max(1,levels.findLastIndex(l=>l<=level));let arm=Math.max(0,armorLevels.findLastIndex(l=>l<=level));let pt=level>=85?4:level>=60?3:level>=35?2:level>=15?1:0;let drops=[{kind:'hp'+(pt||''),chance:[.22,.16,.27,.19][j],qty:2},{kind:['stone','stone1','stone2','stone3','stone4'][Math.floor(idx/4)],chance:[.12,.18,.23,.32][j]*[1,.65,.4,.22,.1][Math.floor(idx/4)],qty:1}];for(const [ci,c] of Object.keys(classes).entries()){let weapons=catalog.filter(x=>x.cls===c&&x.slot==='weapon');drops.push({kind:'item',id:weapons[idx].id,chance:[.025,.018,.012,.009][j]});let armor=catalog.filter(x=>x.cls===c&&x.slot!=='weapon'&&x.tier===arm);drops.push({kind:'item',id:armor[(j+ci+mi)%5].id,chance:[.035,.025,.018,.012][j]});if(j===3&&idx<19)drops.push({kind:'item',id:weapons[idx+1].id,chance:.002});}mobs.push({id,map:mi,name,icon,level,hp:Math.round(14+level*6+level*level*.35),atk:Math.round(3+level*1.7+level*level*.022),def:Math.round(level*.65+level*level*.009),xp:Math.round(8+level*3+level*level*.16),gold:Math.round(4+level*1.5+level*level*.045),boss:j===3,drops});});});
 // Ensure every catalogue item is obtainable, including duplicate starter weapons and all armour slots.
 const covered=new Set(mobs.flatMap(m=>m.drops.filter(d=>d.kind==='item').map(d=>d.id)));
-for(const r of catalog){if(covered.has(r.id))continue;const m=mobs.reduce((best,x)=>Math.abs(x.level-r.level)<Math.abs(best.level-r.level)?x:best,mobs[0]);m.drops.push({kind:'item',id:r.id,chance:r.slot==='weapon'?.012:.025});}
+for(const r of catalog){if(isJewelry(r)||covered.has(r.id))continue;const m=mobs.reduce((best,x)=>Math.abs(x.level-r.level)<Math.abs(best.level-r.level)?x:best,mobs[0]);m.drops.push({kind:'item',id:r.id,chance:r.slot==='weapon'?.012:.025});}
 // Equipment scarcity: reduce every equipment drop by 90%, including fallback and rare boss drops. Consumables remain unchanged.
 for(const m of mobs)for(const d of m.drops)if(d.kind==='item')d.chance=Number((d.chance*0.1).toFixed(6));
 
@@ -72,10 +88,17 @@ maps[2].monsters=caveMonsters;
 const activeCovered=new Set(mobs.filter(m=>!m.legacy).flatMap(m=>m.drops.filter(d=>d.kind==='item').map(d=>d.id)));
 for(const id of caveLegacy)for(const drop of mobs[id].drops){if(drop.kind!=='item'||activeCovered.has(drop.id))continue;const r=byId[drop.id],m=maps[2].ids.map(id=>mobs[id]).reduce((best,x)=>Math.abs(x.level-r.level)<Math.abs(best.level-r.level)?x:best);m.drops.push({...drop});activeCovered.add(drop.id);}
 
+// Accessory drops are additional independent rolls; keep all existing equipment odds unchanged.
+for(const r of catalog.filter(isJewelry)){
+ const eligible=mobs.filter(m=>!m.legacy&&m.level>=r.level&&(r.tier===4||m.level<armorLevels[r.tier+1])).sort((a,b)=>a.level-b.level);
+ for(const m of eligible)m.drops.push({kind:'item',id:r.id,chance:m.boss?.003:m.elite?.0015:.0008});
+}
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
-const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth,xpNeed=l=>Math.floor(28*l**1.65+1.15*l*l);
-const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round(byId[i.id][k]*(1+bonus[i.up]/100)):0;
-const atk=s=>cls(s).atk+(s.level-1)*3+rating(entry(s,s.equip.weapon),'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+Object.keys(slots).filter(k=>k!=='weapon').reduce((a,k)=>a+rating(entry(s,s.equip[k]),'def'),0);
+const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(28*l**1.65+1.15*l*l);
+const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round((byId[i.id][k]||0)*(1+bonus[i.up]/100)):0;
+const equippedRating=(s,k)=>[...new Set(Object.values(s.equip))].reduce((a,uid)=>a+rating(entry(s,uid),k),0);
+const atk=s=>cls(s).atk+(s.level-1)*3+equippedRating(s,'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+equippedRating(s,'def');
+const clampHp=s=>{s.hp=Math.min(s.hp,hpMax(s))};
 const log=(s,t)=>{s.logs.unshift(t);s.logs=s.logs.slice(0,16)};
 const scrollKeys=['stone','stone1','stone2','stone3','stone4'],scrollNames=['Sıradan','Gelişmiş','Nadir','Destansı','Efsanevi'],potionKeys=['hp','hp1','hp2','hp3','hp4'],potionSuffix=['Damlası','Özü','İksiri','Nektarı','Eliksiri'],potionAmount=[50,150,350,750,1500],potionPrices=[5,15,35,75,150],potions=Object.fromEntries(potionKeys.map((k,j)=>[k,{name:'Yaşam '+potionSuffix[j],stat:'hp',amount:potionAmount[j],price:potionPrices[j],sprite:j}])),supplyNames={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].name])),...Object.fromEntries(scrollKeys.map((k,j)=>[k,scrollNames[j]+' Geliştirme Parşömeni']))};
 const ores=[
@@ -107,10 +130,19 @@ function canAddSupply(s,k,stored=false){return supplyKeys.includes(k)&&(supplyCo
 function addSupply(s,k,n){if(!canAddSupply(s,k))return false;changeSupply(s,k,n);return true}
 function transferItem(s,uid,toVault){if(toVault){const i=entry(s,uid);if(!i||Object.values(s.equip).includes(uid)||vaultUsed(s)>=vaultLimit)return false;s.items=s.items.filter(x=>x.uid!==uid);s.vault.push(i)}else{const i=s.vault.find(x=>x.uid===uid);if(!i||bagUsed(s)>=bagLimit)return false;s.vault=s.vault.filter(x=>x.uid!==uid);s.items.push(i)}return true}
 function transferSupply(s,k,n,toVault){if((k===pickaxeKey&&s.mining)||!supplyKeys.includes(k)||!Number.isSafeInteger(n)||n<=0||supplyCount(s,k,!toVault)<n||!canAddSupply(s,k,toVault))return false;changeSupply(s,k,-n,!toVault);changeSupply(s,k,n,toVault);return true}
-function unequip(s,slot){if(slot==='weapon'&&s.pickaxeEquipped)return unequipPickaxe(s);if(!s.equip[slot]||bagUsed(s)>=bagLimit)return false;delete s.equip[slot];return true}
+function unequip(s,slot){if(slot==='weapon'&&s.pickaxeEquipped)return unequipPickaxe(s);if(!s.equip[slot]||bagUsed(s)>=bagLimit)return false;delete s.equip[slot];clampHp(s);return true}
 function add(s,id){if(!byId[id]||bagUsed(s)>=bagLimit)return;const it={uid:'i'+(++s.seq),id,up:0};s.items.push(it);return it}
 function create(name,c,now=Date.now()){if(!classes[c])throw Error('Geçersiz sınıf');let s={name:String(name).trim().slice(0,24)||'Maceracı',cls:c,level:1,xp:0,gold:100,hp:classes[c].hp,pots:Object.fromEntries(potionKeys.map(k=>[k,k==='hp'?20:0])),stone:0,stone1:0,stone2:0,stone3:0,stone4:0,seq:0,items:[],equip:{},vault:[],vaultSupplies:{hp:0,stone:0,stone1:0,stone2:0,stone3:0,stone4:0},kills:0,logs:[],farm:null,autoHp:40,autoHpPotion:'hp',history:null,mining:null,miningHistory:null};add(s,catalog.find(r=>r.cls===c&&r.slot==='weapon').id);return s}
-function equip(s,uid){let i=entry(s,uid),r=i&&byId[i.id];if(!r||r.cls!==s.cls)return false;if(r.slot==='weapon'&&s.pickaxeEquipped){if(s.mining)return false;s.pickaxeEquipped=false;changeSupply(s,pickaxeKey,1);}s.equip[r.slot]=uid;return true}
+function equip(s,uid,target){
+ const it=entry(s,uid),r=it&&byId[it.id];if(!canWear(s,r))return false;
+ const allowed=equipPositions(r),current=Object.keys(s.equip).find(k=>s.equip[k]===uid);
+ const slot=target||current||allowed.find(k=>!s.equip[k])||allowed[0];
+ if(!allowed.includes(slot))return false;
+ if(current===slot)return true;
+ if(r.slot==='weapon'&&s.pickaxeEquipped){if(s.mining)return false;s.pickaxeEquipped=false;changeSupply(s,pickaxeKey,1);}
+ if(current&&s.equip[slot]&&bagUsed(s)>=bagLimit)return false;
+ if(current)delete s.equip[current];s.equip[slot]=uid;clampHp(s);return true
+}
 function gainXp(s,n){if(s.level>=100)return;s.xp+=n;while(s.level<100&&s.xp>=xpNeed(s.level)){s.xp-=xpNeed(s.level);s.level++;s.hp=hpMax(s);log(s,'Seviye '+s.level+'!')}if(s.level===100)s.xp=0}
 function stop(s,reason){if(!s.farm)return;s.history={...s.farm.stats,reason};s.farm=null;log(s,reason)}
 function start(s,id,now=Date.now()){let m=mobs[id];if(!m||m.legacy||m.level>s.level||s.farm||s.mining||s.pickaxeEquipped||s.hp<=0)return false;s.farm={id,plainsBossV1:id===3,next:now+step,end:now+session,ehp:m.hp,round:0,stats:{kills:0,gold:0,xp:0,items:0,stones:0,hp:0,missed:0}};log(s,m.name+' avı başladı.');return true}
@@ -131,10 +163,10 @@ changeSupply(s,key,-1);
 s.pendingOreReward={...reward,ore:key,readyAt:now+5000};return {ok:true}}
 function collectOre(s,now=Date.now()){const r=s.pendingOreReward;if(!r||now<r.readyAt)return {error:'Ödül henüz hazır değil.'};if(r.kind==='item'){if(!add(s,r.id))return {error:'Envanter dolu. Yer açıp tekrar dene.'}}else if(r.kind==='supply'){if(!addSupply(s,r.key,r.qty))return {error:'Envanter dolu. Yer açıp tekrar dene.'}}else if(r.kind==='gold')s.gold+=r.qty;else return {error:'Geçersiz ödül.'};s.lastOreReward={...r};delete s.pendingOreReward;return r}
 function advance(s,now=Date.now(),rng=Math.random){advanceMining(s,now,rng);if(s.farm&&s.pickaxeEquipped)stop(s,'Kazma ile savaş yapılamaz.');if(!s.farm)return;const end=Math.min(now,s.farm.end);let n=0;while(s.farm&&s.farm.next<=end&&n++<3600){s.farm.next+=step;turn(s,rng)}if(s.farm&&now>=s.farm.end)stop(s,'2 saatlik farm süresi doldu. Tekrar başlatmalısın.')}
-function cost(i){let r=byId[i.id],base=r.atk||r.def;return {gold:Math.ceil((base*2+20)*(i.up+1)**1.6),stone:1,scroll:scrollKeys[r.tier]}}
-function upgrade(s,uid,rng=Math.random){let i=entry(s,uid);if(!i||i.up>=10)return null;let p=cost(i);if(s.gold<p.gold||supplyCount(s,p.scroll)<1)return null;s.gold-=p.gold;changeSupply(s,p.scroll,-1);let ok=rng()*100<chances[i.up];if(ok){i.up++;log(s,byId[i.id].name+' +'+i.up+' · Başarılı')}else{for(const slot of Object.keys(s.equip))if(s.equip[slot]===uid)delete s.equip[slot];s.items=s.items.filter(x=>x.uid!==uid);log(s,byId[i.id].name+' +'+i.up+' · Yükseltme başarısız, eşya yandı!')}return ok}
+function cost(i){let r=byId[i.id],base=isJewelry(r)?r.atk+r.def+Math.ceil(r.hp/10):r.atk||r.def;return {gold:Math.ceil((base*2+20)*(i.up+1)**1.6),stone:1,scroll:scrollKeys[r.tier]}}
+function upgrade(s,uid,rng=Math.random){let i=entry(s,uid);if(!i||i.up>=10)return null;let p=cost(i);if(s.gold<p.gold||supplyCount(s,p.scroll)<1)return null;s.gold-=p.gold;changeSupply(s,p.scroll,-1);let ok=rng()*100<chances[i.up];if(ok){i.up++;log(s,byId[i.id].name+' +'+i.up+' · Başarılı')}else{for(const slot of Object.keys(s.equip))if(s.equip[slot]===uid)delete s.equip[slot];s.items=s.items.filter(x=>x.uid!==uid);log(s,byId[i.id].name+' +'+i.up+' · Yükseltme başarısız, eşya yandı!')}clampHp(s);return ok}
 const shopPrices={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].price])),stone:25,stone1:100,stone2:500,stone3:2500,stone4:10000,ore0:1,ore1:2,ore2:3,ore3:4,ore4:5,ore5:10};
-function sellPrice(i){const r=i&&byId[i.id];return r?Math.max(1,Math.floor((r.atk+r.def)*.2*(1+i.up*.15))):0}
+function sellPrice(i){const r=i&&byId[i.id];return r?Math.max(1,Math.floor((r.atk+r.def+(isJewelry(r)?Math.ceil(r.hp/10):0))*.2*(1+i.up*.15))):0}
 function sell(s,uid){let i=entry(s,uid);if(!i||!byId[i.id]||Object.values(s.equip).includes(uid))return false;s.gold+=sellPrice(i);s.items=s.items.filter(x=>x.uid!==uid);return true}
 function batchItems(s,uids,stored=false){if(!Array.isArray(uids)||!uids.length)return null;const ids=[...new Set(uids)],source=stored?s.vault:bagItems(s),items=ids.map(uid=>source.find(i=>i.uid===uid));return items.every(i=>i&&byId[i.id])?items:null}
 function sellMany(s,uids){const items=batchItems(s,uids);if(!items)return null;const total=items.reduce((sum,i)=>sum+sellPrice(i),0),ids=new Set(items.map(i=>i.uid));s.items=s.items.filter(i=>!ids.has(i.uid));s.gold+=total;return {count:items.length,total}}
@@ -142,5 +174,5 @@ function transferMany(s,uids,toVault){const items=batchItems(s,uids,!toVault);if
 function supplySellPrice(k){return merchantKeys.includes(k)?Math.max(1,Math.floor(shopPrices[k]*0.2)):0}
 function sellSupply(s,k,n){const price=supplySellPrice(k),total=price*n;if(!price||!Number.isSafeInteger(n)||n<=0||supplyCount(s,k)<n||!Number.isSafeInteger(total)||!Number.isSafeInteger(s.gold+total))return false;changeSupply(s,k,-n);s.gold+=total;return true}
 function buySupply(s,k,n){if(!Object.prototype.hasOwnProperty.call(shopPrices,k)||!Number.isSafeInteger(n)||n<=0)return false;const price=shopPrices[k]*n;if(!Number.isSafeInteger(price)||!Number.isSafeInteger(supplyCount(s,k)+n)||!Number.isFinite(s.gold)||s.gold<price||!canAddSupply(s,k))return false;if(!addSupply(s,k,n))return false;s.gold-=price;return true}
-return {ores,oreKeys,merchantKeys,merchantBuyKeys,pickaxeKey,miningStep,miningChance,claimPickaxe,equipPickaxe,unequipPickaxe,startMining,stopMining,advanceMining,breakOre,collectOre,classes,slots,slotIcons,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,sellMany,supplySellPrice,sellSupply,transferMany,buySupply,shopPrices,bagLimit,vaultLimit,supplyKeys,potionKeys,potions,scrollKeys,scrollNames,supplyNames,supplyCount,bagItems,bagUsed,vaultUsed,migrate,canAddSupply,transferItem,transferSupply,unequip,log};
+return {ores,oreKeys,merchantKeys,merchantBuyKeys,pickaxeKey,miningStep,miningChance,claimPickaxe,equipPickaxe,unequipPickaxe,startMining,stopMining,advanceMining,breakOre,collectOre,classes,slots,slotIcons,isJewelry,canWear,equipPositions,slotLabel,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,sellMany,supplySellPrice,sellSupply,transferMany,buySupply,shopPrices,bagLimit,vaultLimit,supplyKeys,potionKeys,potions,scrollKeys,scrollNames,supplyNames,supplyCount,bagItems,bagUsed,vaultUsed,migrate,canAddSupply,transferItem,transferSupply,unequip,log};
 })();
