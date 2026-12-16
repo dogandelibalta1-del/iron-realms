@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — İkinci altın ödülü artışı
+- Kullanıcı altınları biraz daha artırmak istedi. 60 görünür canavarın mevcut 2026121704 altın ödüllerine ek %25 artış uygulandı (en yakın tam sayı, en az +1). Önceki bölgesel artışlar korunur; normal/elit/boss farkı aynı oranda büyür. Dört eski liste dışı mağara canavarı, XP, droplar, savaş gücü, market fiyatları, ekipman ve farm süresi değişmedi. Eski altın bakiyesi/raporlar korunur. Ek %25 başlangıç denge tercihi, gerçek farm ekonomisi henüz ölçülmedi.
+- Build 2026121705. JS çalışma, 60 canavar kesim ödülü ve farm sayacı, diğer stat/drop/katalog/market/XP eşitliği, eski kayıt ve aktif farm kontrolü başarılı. Canlı Pages ve cihaz doğrulanmadı.
+
 ## 17 Aralık 2026 — Canavar altın ödülleri artırıldı
 - Kullanıcının isteğiyle 60 görünür canavarın garantili kesim altını bölge sırasına göre %15/20/20/25/30/35 artırıldı (en yakın tam sayı, en az +1). Elit ve bossların mevcut yüksek ödülleri de aynı bölge katsayısıyla artar. Dört eski liste dışı mağara canavarı değişmez. XP, drop oranları, canavar savaş güçleri, market fiyatları, ekipman ve farm süresi aynen korunur; eski altın ve farm raporları geriye dönük değiştirilmez. Katsayılar başlangıç ekonomisi için seçildi; gerçek net farm gelirleri henüz ölçülmedi.
 - Build 2026121704. JS çalışma, tüm 60 görünür canavarın gerçek kesim ödülü ve farm sayacı, diğer stat/drop/katalog/market/XP eşitliği ve mevcut kayıt/aktif farm kontrolü başarılı. Canlı Pages ve cihaz doğrulanmadı.
@@ -158,7 +162,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121704`. Canavar altın ödülleri artırıldı; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121705`. İkinci altın ödülü artışı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.

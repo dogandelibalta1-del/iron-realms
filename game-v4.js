@@ -215,6 +215,8 @@ for(const map of maps){
 // Increase gold rewards gradually with region difficulty; existing elite/boss premiums remain.
 const goldIncrease=[15,20,20,25,30,35];
 for(const m of mobs)if(!m.legacy)m.gold=Math.max(m.gold+1,Math.round(m.gold*(100+goldIncrease[m.map])/100));
+// Second gold increase: +25% on the existing region-adjusted rewards.
+for(const m of mobs)if(!m.legacy)m.gold=Math.max(m.gold+1,Math.round(m.gold*125/100));
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round((byId[i.id][k]||0)*(1+bonus[i.up]/100)):0;
