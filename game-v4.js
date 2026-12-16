@@ -119,6 +119,79 @@ for(const r of catalog.filter(isJewelry)){
  const eligible=mobs.filter(m=>!m.legacy&&m.level>=r.level&&(r.tier===4||m.level<armorLevels[r.tier+1])).sort((a,b)=>a.level-b.level);
  for(const m of eligible)m.drops.push({kind:'item',id:r.id,chance:m.boss?.003:m.elite?.0015:.0008});
 }
+// Explicit equipment loot sources (stable monster and catalogue IDs).
+// Every item has one or two visible sources. Consumables retain the previous rates.
+const equipmentLoot={
+ 0:["archer-0-head","mage-0-chest","warrior-0-feet","archer-0-chest","bow01","mage-0-legs","staff01","sword01","warrior-0-head"], // Orman Sıçanı
+ 24:["bow01","staff01","sword01","archer-0-legs","warrior-0-chest","jewel-ring-0"], // Yabani Tavşan
+ 25:["archer-0-arms","bow02","mage-0-feet","staff02","sword02"], // Yaban Domuzu
+ 1:["bow02","staff02","sword02","archer-0-legs","jewel-belt-0"], // Vahşi Kurt
+ 2:["archer-0-arms","bow03","staff03","sword03","warrior-0-legs"], // Goblin
+ 26:["archer-0-chest","mage-0-legs","warrior-0-head","jewel-belt-0","jewel-earring-0"], // Goblin Okçusu
+ 27:["bow03","staff03","sword03","mage-0-arms","jewel-earring-0"], // İskelet Asker
+ 28:["bow04","mage-0-feet","staff04","sword04","warrior-0-legs"], // Alfa Kurt
+ 29:["archer-0-feet","mage-0-head","warrior-0-arms","bow04","sword04"], // Goblin Şefi
+ 3:["archer-0-feet","mage-0-head","warrior-0-arms","staff04","jewel-necklace-0"], // Orman Trollü
+ 4:["bow05","staff05","sword05","mage-0-arms","jewel-necklace-0"], // Zehirli Örümcek
+ 30:["bow05","staff05","sword05","warrior-0-chest","jewel-ring-0"], // Dev Yarasa
+ 5:["bow06","staff06","sword06","warrior-1-head","jewel-earring-1"], // Haydut
+ 31:["bow06","staff06","sword06","jewel-belt-1","jewel-necklace-1"], // Lanetli Ağaç
+ 6:["archer-1-feet","mage-1-head","bow07","staff07","jewel-necklace-1"], // Gölge Kurt
+ 32:["archer-1-chest","mage-1-legs","warrior-1-head","staff07","jewel-ring-1"], // Ork Savaşçısı
+ 33:["archer-1-legs","mage-1-arms","warrior-1-chest","sword07","jewel-ring-1"], // Karanlık Şaman
+ 34:["archer-1-arms","mage-1-feet","warrior-1-legs","sword07"], // Örümcek Kraliçesi
+ 35:["archer-1-feet","warrior-1-arms","bow07","jewel-belt-1"], // Orman İblisi
+ 7:["archer-1-head","mage-1-chest","warrior-1-feet","bow08","sword08"], // Ork Muhafızı
+ 36:["archer-1-chest","bow08","mage-1-legs","staff08"], // Mağara Yarasa Sürüsü
+ 37:["archer-1-legs","mage-1-arms","warrior-1-chest","staff08"], // Çürümüş Madenci
+ 38:["archer-1-arms","mage-1-feet","warrior-1-legs","sword08"], // Zehirli Kaya Örümceği
+ 39:["mage-1-head","warrior-1-arms","bow09","staff09"], // Taşkabuk Böceği
+ 40:["archer-1-head","mage-1-chest","warrior-1-feet","sword09"], // Karanlık Tünel Kurdu
+ 41:["bow09","staff09","sword09","jewel-earring-1"], // Kristal Parazit
+ 42:["archer-2-chest","mage-2-legs","warrior-2-head","archer-2-legs","mage-2-arms","warrior-2-chest","jewel-ring-2"], // Kör Pençe
+ 43:["archer-2-arms","mage-2-feet","warrior-2-legs","bow10","staff10","sword10","jewel-ring-2"], // Lanetli Kazmacı
+ 44:["archer-2-feet","bow10","mage-2-head","staff10","sword10","jewel-belt-2"], // Göçük Golemi
+ 45:["bow11","bow12","staff11","staff12","sword11","sword12","archer-2-head","mage-2-chest","warrior-2-feet"], // Mağara Gölgesi
+ 12:["bow13","staff13","sword13","archer-2-feet","warrior-2-arms","jewel-earring-2"], // Buz Kurdu
+ 46:["archer-2-legs","mage-2-arms","warrior-2-chest","bow13","sword13","jewel-earring-2"], // Donmuş Yarasa
+ 47:["archer-2-arms","mage-2-feet","warrior-2-legs","staff13","jewel-belt-2","jewel-necklace-2"], // Buzpençe Örümceği
+ 13:["bow14","staff14","sword14","archer-2-head","mage-2-chest","warrior-2-feet"], // Don İskeleti
+ 48:["bow14","staff14","sword14","mage-2-head","warrior-2-arms","jewel-necklace-2"], // Kar Trolü
+ 14:["archer-3-feet","mage-3-head","warrior-3-arms","sword15"], // Buz Devi
+ 49:["archer-3-head","mage-3-chest","bow15","sword15"], // Kırağı Cadısı
+ 50:["archer-3-chest","mage-3-legs","bow15","jewel-belt-3"], // Buzul Muhafızı
+ 51:["archer-3-legs","warrior-3-chest","staff15","jewel-belt-3"], // Donmuş Dev Golem
+ 15:["archer-3-legs","warrior-3-chest","staff15","jewel-earring-3"], // Buz Ejderi
+ 16:["archer-3-head","warrior-3-feet","bow16","staff16"], // Lav Golemi
+ 52:["archer-3-arms","mage-3-feet","warrior-3-legs","sword16"], // Kül Kurdu
+ 53:["archer-3-feet","mage-3-head","warrior-3-arms","sword16"], // Kor Yılanı
+ 17:["archer-3-chest","warrior-3-head","bow16","jewel-earring-3"], // Kızıl Akrep
+ 54:["mage-3-chest","warrior-3-feet","staff16","jewel-necklace-3"], // Magma Böceği
+ 18:["mage-3-arms","bow17","staff17","sword17"], // Alev Şövalyesi
+ 55:["mage-3-legs","warrior-3-head","staff17","jewel-necklace-3"], // Ateş İblisi
+ 56:["mage-3-arms","bow17","sword17","jewel-ring-3"], // Cehennem Muhafızı
+ 57:["archer-3-arms","mage-3-feet","warrior-3-legs","jewel-ring-3"], // Volkan Titanı
+ 19:["archer-4-head","mage-4-chest","warrior-4-feet","sword18","jewel-belt-4"], // Kara Ejder
+ 20:["archer-4-chest","mage-4-legs","warrior-4-head","bow18","jewel-earring-4"], // Ruh Avcısı
+ 58:["archer-4-feet","mage-4-head","warrior-4-arms","bow18","jewel-earring-4"], // Lanetli İskelet
+ 59:["archer-4-head","mage-4-chest","warrior-4-feet","staff18","jewel-necklace-4"], // Mezar Örümceği
+ 60:["archer-4-chest","mage-4-legs","warrior-4-head","staff18","jewel-necklace-4"], // Gölge Şövalyesi
+ 61:["archer-4-legs","mage-4-arms","warrior-4-chest","sword18","jewel-ring-4"], // Kara Ruh
+ 21:["archer-4-legs","mage-4-arms","warrior-4-chest","bow19","sword19"], // Lanetli Kral
+ 62:["archer-4-arms","mage-4-feet","warrior-4-legs","bow19","sword19"], // Ölüm Büyücüsü
+ 63:["archer-4-feet","mage-4-head","warrior-4-arms","staff19","jewel-ring-4"], // Ruh Yiyen
+ 22:["archer-4-arms","mage-4-feet","warrior-4-legs","staff19"], // Kıyamet Bekçisi
+ 23:["bow20","staff20","sword20","jewel-belt-4"], // Kadim Hükümdar
+};
+const equipmentDropBasis={weapon:[25,20,16,12,10],armor:[35,28,22,18,14],jewelry:[12,10,8,6,4]};
+for(const [id,ids] of Object.entries(equipmentLoot)){
+ const m=mobs[Number(id)],mult=m.boss?8:m.elite?2:1;
+ m.drops=m.drops.filter(d=>d.kind!=='item');
+ for(const itemId of ids){
+  const r=byId[itemId],type=isJewelry(r)?'jewelry':r.slot==='weapon'?'weapon':'armor';
+  m.drops.push({kind:'item',id:itemId,chance:equipmentDropBasis[type][r.tier]*mult/10000});
+ }
+}
 // Post-level-30 progression: modest monster reward increase, steeper character XP curve.
 for(const m of mobs)if(m.level>30)m.xp=Math.round(m.xp*1.15);
 // Increase combat stats gradually across regions. Keep rewards and level labels intact.
