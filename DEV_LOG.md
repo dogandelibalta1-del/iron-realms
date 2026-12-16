@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Madenler ve Taş Kırma Makinesi
+- Dünya dışında iki bağımsız menü, 10 menüyü iki satırda gösteren mobil nav. Demir Kazma ücretsiz ve tek; envanterde bulunması şart, aktif madencilikte kasaya taşınamaz. Kazma ve 6 taş mevcut envanter/kasa yığın sistemine bağlı, NPC market dışı. Basit vektör ikonları; özel boyalı görseller henüz yok.
+- Kuvars/Zümrüt/Safir/Ametist/Yakut/Kadim Altın Taş, seviye 1/15/30/50/70/90. Seçili damar 2 saat, 60 sn'de %30 çıkarma. Savaş ve madencilik eşzamanlı değil. Offline ilerleme, dolu envanter kayıp sayacı. Taş kırmada 1 taş tüketilir, %8–12 mevcut +0 ekipman (en üst taşta %3 efsanevi), %15 uygun parşömen, kalan altın. Tüm sınıflar eşit havuzda, oranlar geçici; altın 5/20/50/120/300/750. Kırma öncesi ödül alanı kontrolü.
+- Core 7437671, UI 6071656, build 2026121651. JS sözdizimi, kazma/level/çift farm koşulu, 120 offline deneme, ganimet, kasa kilidi, envanter kapasitesi, eski kayıt, UI menü/market testleri başarılı. Cihaz ve Pages doğrulanmadı. Sunucu otoritesi henüz yok.
+
 ## 12 Aralık 2026 — Karanlık Orman 10 canavar
 - Şeffaf forest-monsters.webp, 1600×640, 320px hücre, 331.790 bayt, blob f373222. 10 canavar seçme ve savaş ekranında; 6 yeni ID 30–35, mevcut 30 ID korunur. Haritada 7 normal, 2 elit, 1 boss; toplam 36 canavar. Diğer bölgeler değişmedi.
 - Ork Muhafızı HP 38000, ATK 118, DEF 33, XP 2196, altın 1750. Elitler normal formülün 4× HP, 1.3× ATK, 1.2× DEF değerlerinde; geçici ganimet oranları. Eski aktif boss farmının HP oranı bir kez göç eder; yeni farmlarda göç işareti baştan konur.
@@ -66,7 +71,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121150`. Karanlık Orman 10 canavar; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121651`. Madenler ve Taş Kırma Makinesi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
