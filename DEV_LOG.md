@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Pot ve parşömen drop oranları azaltıldı
+- Kullanıcının isteğiyle tüm canavarların can potu düşme ihtimali eski oranın %10'una (%90 azalma), geliştirme parşömeni eski oranın %5'ine (%95 azalma) indirildi. 60 görünür ve 4 eski aktif farm canavarı kapsanır. Düşen adetler (normal/elit 2 pot, bossların mevcut 12 potu, 1 parşömen), kaynaklar, ekipman drop oranları, market fiyatları, oyuncu stokları, taş kırma, altın/XP ve savaş kuralları korunur. Seçilen azaltma katsayıları ilk ekonomi dengelemesi; pot temini için NPC marketin önemi artabilir, gerçek farm ekonomisi henüz ölçülmedi.
+- Build 2026121703. JS çalışma, 64 pot ve 64 parşömen oranı, diğer tüm ganimet ve canavar statlarının eşitliği, katalog/market/XP/farm süresi, 60 görünür canavarda zorunlu ve başarısız RNG ile kesim/ganimet testleri başarılı. Pages/cihaz doğrulanmadı.
+
 ## 17 Aralık 2026 — Canavara özel ekipman ganimetleri
 - Kullanıcı her itemin her canavardan çıkmamasını istedi. 60 görünür canavar için açık ID bazlı equipmentLoot tablosu oluşturuldu: 155 ekipmanın 15 tanesi tek, 140 tanesi iki canavardan düşer. Önceki 639 ekipman-canavar eşleşmesi 295 oldu. Her canavarda 4–9 farklı ekipman; önceki kaynaklar içinden dengeli dağıtım yapıldı, yeni rastgele kaynak eklenmedi. Dört eski liste dışı canavarın dropları korunur.
 - Kalite sırasıyla normal canavarda silah %0,25/0,20/0,16/0,12/0,10; zırh %0,35/0,28/0,22/0,18/0,14; takı %0,12/0,10/0,08/0,06/0,04. Elit ×2, boss ×8. Bağımsız item başına düşme oranı; tüm oranlar geçici ekonomi dengelemesi. Pot ve parşömen oranları/miktarları, canavar gücü, altın/XP, taş kırma, katalog, açık bölgeler ve kayıtlar değişmez. Mevcut ganimet ekranı yeni tabloyu otomatik gösterir. Maden taşlarının geçici market fiyatları ve taş kırma yolu aynı olduğundan ekipman kıtlığı henüz bütün ekonomiye yansımayabilir.
@@ -150,7 +154,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121702`. Canavara özel ekipman ganimetleri; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121703`. Pot ve parşömen drop oranları azaltıldı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.

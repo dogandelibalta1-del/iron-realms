@@ -192,6 +192,11 @@ for(const [id,ids] of Object.entries(equipmentLoot)){
   m.drops.push({kind:'item',id:itemId,chance:equipmentDropBasis[type][r.tier]*mult/10000});
  }
 }
+// Consumable scarcity: preserve sources and stack sizes, reduce only per-kill chances.
+for(const m of mobs)for(const drop of m.drops){
+ if(/^hp[1-4]?$/.test(drop.kind))drop.chance=Number((drop.chance*.10).toFixed(8));
+ else if(/^stone[1-4]?$/.test(drop.kind))drop.chance=Number((drop.chance*.05).toFixed(8));
+}
 // Post-level-30 progression: modest monster reward increase, steeper character XP curve.
 for(const m of mobs)if(m.level>30)m.xp=Math.round(m.xp*1.15);
 // Increase combat stats gradually across regions. Keep rewards and level labels intact.
