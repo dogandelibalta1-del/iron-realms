@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Terk Edilmiş Mağara 10 canavar
+- Dünya bölgesi Terk Edilmiş Mağara, Sv.25–40. Kullanıcının onayladığı 10 canavar sırasıyla 25,26,28,30,32,34,35,36,38,40; son üçü Lanetli Kazmacı (elit), Göçük Golemi (elit), Mağara Gölgesi (boss). Onaylı görselden 1280×512 şeffaf WebP atlası, 249.648 bayt; 5×2 hücre, `cave-monsters.webp`. Dünya ve savaş ekranına bağlandı.
+- Yeni canavarlar yeni ID'lerle eklenir. Eski 4 mağara canavarı liste dışı, yalnız eski aktif farmı tamamlamak için korunur. Diğer bölgeler değişmedi; 42 görünür canavar; tüm 135 ekipman erişilebilir. Yeni normal/elit statları önceki bölge formülüyle, boss 90.000 HP/165 saldırı/52 savunma/4500 XP/3300 altın geçici denge. Drop oranları önceki kıtlık yaklaşımıyla. Madencilik ve taş kırma aynı.
+- Build 2026121658. Atlas aktarım kontrolü, JS sözdizimi, 10 seviye ve rol, eski ID/stat koruması, seviye kilidi, farm başlatma, ganimet geçerliliği ve tüm ekipman erişimi testleri geçti. Pages/cihaz ve savaş dengesi doğrulanmadı.
+
 ## 16 Aralık 2026 — Demir Kazma ve altı maden taşı görselleri
 - Kullanıcının onayladığı tek görselden 7 varlık ayrıldı, şeffaf 1792×256 WebP atlası `mining-items.webp` (146.366 bayt), 7 eşit 256px hücre. Sıra kazma, kuvars, zümrüt, safir, ametist, yakut, kadim altın. Ortak supplyArt() üzerinden envanter, kuşanılı silah yuvası, kasa, NPC Market, Madenler, Taş Kırma ve sürükleme görselleri bağlandı. Oyun kuralları, fiyatlar, drop ve kayıtlar değişmedi.
 - Build 2026121657. Atlas aktarım bütünlüğü (195.156 base64 karakteri ve FNV-1a), yedi farklı sprite konumu, pot/parşömen ikonlarının korunması ve UI JS sözdizimi doğrulandı. Pages ve iPhone testi doğrulanmadı.
@@ -96,7 +101,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121657`. Demir Kazma ve altı maden taşı görselleri; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121658`. Terk Edilmiş Mağara 10 canavar; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
