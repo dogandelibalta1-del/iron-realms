@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Silah yuvasında kazma ve animasyonlu taş kırma
+- Demir Kazma silah yuvasını kullanır, tüm sınıflar kuşanabilir; normal silah envantere döner. Kazma kuşanılmadan maden ve kazmayla savaş başlatılamaz. Aktif farmda ilgili silah değişimi engellenir; eski aktif maden oturumu varsa mevcut kazma otomatik kuşanılır ve sayaçlar korunur. Kazma yükseltilemez/satılamaz. Maden drop oranları aynı.
+- Taş kırma: tek kare yuva, 40 yuvalı yalnız taşları gösteren envanter, tıklama veya pointer sürükleme, 5 sn ödül önizlemesi. Kırmada bir taş tüketilir ve sonuç/zaman kayda işlenir; ödül 5 sn sonra elle alınır, dolu envanterde bekler, tekrar alınamaz. Sayfa yenilense de bekleyen sonuç korunur. Mevcut kırma oranları değişmedi.
+- Build 2026121653. JS sözdizimi, kazma/silah takası, çift farm ve kuşanma koşulları, offline 120 kazı, eski aktif oturum göçü, ödül süresi, tekrar alma, yeniden yükleme, altın/eşya/parşömen ve dolu envanterde bekleme çekirdek testleri geçti. Gerçek cihaz sürükleme/animasyon ve Pages yayını doğrulanmadı.
+
 ## 16 Aralık 2026 — Tek maden ve ortak taş ganimeti
 - Kullanıcının isteği: ayrı maden damarları ve seviye kilitleri kaldırıldı. Kadim Maden tek başlatma düğmesi; altı taş ortak ganimet tablosunda, karakter seviyesi şartı yok. Her 60 sn tek kazı: Kuvars %18, Zümrüt %7, Safir %3, Ametist %1,3, Yakut %0,55, Kadim Altın Taş %0,15, boş %70. Toplam %30; başlangıç dengeleme oranları. 2 saat, kazma şartı, savaşla eşzamanlı olmama ve kırma ödülleri değişmedi.
 - Eski aktif damar kaydı tek madene çevrilir; zaman/sayaç/taş stokları korunur. Aktif farm kartı ve maden menüsü yenilendi. Build 2026121652. Çekirdek/arayüz JS sözdizimi, altı taş ve boş kazı sınırları, Sv1 erişim, kazma şartı/kasa kilidi, çift farm, 120 offline deneme ve eski aktif kayıt göçü testleri başarılı. Canlı Pages ve cihaz testi doğrulanmadı.
@@ -75,7 +80,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121652`. Tek maden ve ortak taş ganimeti; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121653`. Silah yuvasında kazma ve animasyonlu taş kırma; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
