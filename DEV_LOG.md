@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Yetenek ve mana sisteminin kaldırılması
+- Kullanıcının isteği: Skill menüsü, sınıf yetenekleri, otomatik yetenek seçimi ve mana tüketimi kaldırıldı. Mana başka mekanikte kullanılmadığından MP göstergeleri, 5 mana potu, pot ayarları ve mana ganimetleri de kaldırıldı. Üç sınıf, normal saldırı, mevcut kritik ihtimalleri, ekipman istatistikleri, can potları ve 2 saat farm korunur. 9 menü, tek can göstergesi ve tek otomatik pot yuvası. Diğer canavar drop oranları aynı.
+- Eski kayıt açılırken çanta ve kasadaki mana potları eski NPC alış fiyatları 4/12/28/60/120 altın üzerinden bir kez iade edilir; stok ve artık kullanılmayan alanlar temizlenir. Karakter, aktif farm, ekipman, diğer stoklar korunur. Eski skill hasar satırları savaş günlüğünden çıkarılır. Savaş hızı artık normal saldırıya bağlı; gerçek denge testi yapılmadı.
+- Build 2026121660. JS sözdizimi, tüm canavarların mana dışı drop/stat eşitliği, üç sınıfta kayıt göçü/iade tekrarsızlığı, aktif farm korunması, normal saldırı, can potu ve eski mana potu engeli testleri başarılı. Canlı Pages ve cihaz doğrulanmadı.
+
 ## 16 Aralık 2026 — Mağara canavarları yüksek çözünürlük
 - Kullanıcı atlas görsellerinin kalitesini yetersiz buldu. On ayrı yeni üretilmiş görselden 640×640 şeffaf WebP dosyaları `cave-hd/cave-0.webp`–`cave-9.webp` hazırlandı; toplam 1.642.436 bayt. Onaylı isim/sprite sırası korundu. Ortak monsterArt() mağara listesinde ve savaşta artık bağımsız dosyayı gösteriyor; diğer bölge atlasları aynı. Oyun çekirdeği, kayıtlar, statlar ve drop oranları değişmedi. Eski atlas kullanılmıyor, depoda geriye dönük kaynak olarak duruyor.
 - Build 2026121659. Görsel önizleme sırası, 10 dosyanın aktarım bütünlüğü, sprite/ID eşleşmesi, eski iki bölge görselleri ve JS sözdizimi doğrulandı. Pages ve gerçek cihaz görünümü henüz doğrulanmadı.
@@ -105,7 +110,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121659`. Mağara canavarları yüksek çözünürlük; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121660`. Yetenek ve mana sisteminin kaldırılması; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
