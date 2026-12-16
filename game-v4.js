@@ -96,7 +96,7 @@ for(const r of catalog.filter(isJewelry)){
 // Post-level-30 progression: modest monster reward increase, steeper character XP curve.
 for(const m of mobs)if(m.level>30)m.xp=Math.round(m.xp*1.15);
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
-const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?100:150+15*(l-31))/100);
+const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round((byId[i.id][k]||0)*(1+bonus[i.up]/100)):0;
 const equippedRating=(s,k)=>[...new Set(Object.values(s.equip))].reduce((a,uid)=>a+rating(entry(s,uid),k),0);
 const atk=s=>cls(s).atk+(s.level-1)*3+equippedRating(s,'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+equippedRating(s,'def');

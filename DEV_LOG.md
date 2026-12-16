@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Uzun vadeli seviye gelişimi
+- Kullanıcı önceki yaklaşık 23,2 saatlik +5 ekipman senaryosunu çok hızlı buldu. Sv.1–30 XP ihtiyacı korunur; Sv.31–99 için ilk tam sayı XP ihtiyacı × ((150 + 15 × (seviye−31))/100)², aşağı yuvarlama. Önceki eğrinin ileri seviye katsayısı yeniden uygulanır. Toplam Sv.1→100 170296570 XP. Canavar XP ödülü, diğer drop/statlar, ekipman, 2 saniye tur ve 2 saat farm aynı. Eski karakter seviyesi ve ham XP korunur.
+- Savaş formülüne dayalı teorik farm hesabı: seviyeye uygun hazır tam +5 ekipman/takı ve en yüksek XP/tur canavarı, yeterli pot, anında hedef değişimi; 176.53 saat (günde 4 saat yaklaşık 44.1 gün). +0 takılı 215.37 saat; +10 takılı 118.31 saat. Ekipman edinme, pot temini, kesinti ve diğer işler dahil değil. Gerçek oyuncu deneyimi ve denge henüz ölçülmedi.
+- Build 2026121664. XP eşikleri 1–100, altı level geçişi, tüm canavar/katalog eşitliği, eski kayıt ve aktif farm XP testi geçti. Pages ve cihaz doğrulanmadı.
+
 ## 16 Aralık 2026 — İleri seviye XP ihtiyacı ikinci artış
 - Kullanıcı 30 sonrası seviye XP hedeflerinin daha fazla artmasını istedi. Sv.1–30 geçişleri aynen korunur. Sv.31–99 için ilk (önceki artışlardan önceki) tam sayı XP ihtiyacı × (150 + 15 × (seviye−31))/100, aşağı yuvarlama. Sv.31→32 ilk değerin 1,5 katı, Sv.60→61 5,85 katı, Sv.99→100 11,7 katı. 2026121662 sürümündeki canavar XP ödülleri (Sv.30 üzeri %15 artış) ve diğer tüm canavar/ekipman değerleri aynen korunur. Eski karakter seviyesi ve birikmiş ham XP korunur; hedef arttığı için ilerleme yüzdesi düşebilir. Yeni katsayı başlangıç dengesi, gerçek oynanış süresi ölçülmedi.
 - Build 2026121663. JS çalışma, 1–100 XP eşiği, altı geçiş sınırı, bütün canavar ve katalog değerlerinin eşitliği, 2 saat farm, eski kayıt ve aktif farm XP ödülü testleri geçti. Canlı Pages/cihaz doğrulanmadı.
@@ -123,7 +128,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121663`. İleri seviye XP ihtiyacı ikinci artış; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121664`. Uzun vadeli seviye gelişimi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
