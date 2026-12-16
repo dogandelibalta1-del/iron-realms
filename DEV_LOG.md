@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — İleri seviye XP ihtiyacı ikinci artış
+- Kullanıcı 30 sonrası seviye XP hedeflerinin daha fazla artmasını istedi. Sv.1–30 geçişleri aynen korunur. Sv.31–99 için ilk (önceki artışlardan önceki) tam sayı XP ihtiyacı × (150 + 15 × (seviye−31))/100, aşağı yuvarlama. Sv.31→32 ilk değerin 1,5 katı, Sv.60→61 5,85 katı, Sv.99→100 11,7 katı. 2026121662 sürümündeki canavar XP ödülleri (Sv.30 üzeri %15 artış) ve diğer tüm canavar/ekipman değerleri aynen korunur. Eski karakter seviyesi ve birikmiş ham XP korunur; hedef arttığı için ilerleme yüzdesi düşebilir. Yeni katsayı başlangıç dengesi, gerçek oynanış süresi ölçülmedi.
+- Build 2026121663. JS çalışma, 1–100 XP eşiği, altı geçiş sınırı, bütün canavar ve katalog değerlerinin eşitliği, 2 saat farm, eski kayıt ve aktif farm XP ödülü testleri geçti. Canlı Pages/cihaz doğrulanmadı.
+
 ## 16 Aralık 2026 — 30 sonrası XP dengesi
 - Karakterin Sv.1–30 geçiş XP ihtiyacı birebir aynı. Sv.31–99 için eski tam sayı XP ihtiyacı (1,20 + 0,035 × (seviye−31)) katsayısı ile artırıldı ve aşağı yuvarlandı. Sv.31→32 +%20, Sv.40→41 +%51,5, Sv.60→61 +%121,5, Sv.99→100 +%258. Sv.30 üzerindeki tüm canavarların kesim XP ödülü %15 arttı (en yakın tam sayı); altın, HP, saldırı, savunma, droplar, farm süresi aynı. Mevcut seviyeler ve birikmiş ham XP korunur, yeni hedefe göre ilerleme yüzdesi azalabilir. Sayısal artışlar başlangıç denge önerisi, gerçek farm süresi ölçülmedi.
 - Build 2026121662. JS çalıştırma, 1–100 XP eşikleri/artış, tüm canavarların XP dışındaki değerlerinin eşitliği, 6 sınır level atlama, eski kayıt ve aktif farmda yeni XP ödülü testleri geçti. Canlı Pages/cihaz doğrulanmadı.
@@ -119,7 +123,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121662`. 30 sonrası XP dengesi; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121663`. İleri seviye XP ihtiyacı ikinci artış; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
