@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Tüm canavarların güçlendirilmesi
+- 60 görünür canavarın atak/defans ve HP değerleri yükseltildi. Bölge sırasıyla atak/defans +%10/12/15/18/20/25, HP +%15/18/20/25/30/35; en yakın tam sayı, her özellik en az +1. Boss atak/defans ayrıca en güçlü elitin en az %105'i olacak şekilde yükseltilir. Eski liste dışı 4 mağara canavarı değiştirilmez. Canavar XP/altın/drop, karakter XP tablosu, ekipman, açık seviye erişimi ve farm süreleri aynı. Artışlar başlangıç denge seçimi, gerçek oynanış/farm süresi yeniden ölçülmedi.
+- Aktif farmın düşman HP oranı bir kez yeni maksimuma taşınır; eski boss göçleri önce güçlendirme öncesi maksimuma uygulanır. Güncel Ork Muhafızı farmı eski kayıt sanılıp yeniden ölçeklenmez (lateRosterV1 işareti); yeni farmda gerekli işaretler hazır. Oyuncu seviyesi/XP ve ganimet sayaçları korunur.
+- Build 2026121667. JS çalışma, 60 canavarın üç stat artışı, diğer özellik eşitliği, boss üstünlüğü, 60 aktif farm göçü/tekrarsızlığı/yeni farm HP'si, 6 eski boss/elit kayıt göçü, 4 legacy canavar ve XP/katalog/süre eşitliği testleri başarılı. Pages/cihaz doğrulanmadı.
+
 ## 16 Aralık 2026 — Canavar seviye kilitlerinin kaldırılması
 - Kullanıcı istediği seviyede istediği canavara saldırabilmek istiyor. Altı bölge ve 60 görünür canavarın seviye engeli oyun motorundan ve arayüzden kaldırıldı. Seviye etiketleri bilgi amaçlı kalır; dünya/bölge kartlarında kilit yok, savaş düğmesi seviyeden bağımsız etkin. Kazma, aktif farm/madencilik, can sıfır ve eski liste dışı canavar engelleri korunur. Canavar HP/atak/defans/XP/altın/drop, ekipman ve 2 saat farm aynı. Düşük seviyede güçlü düşmana saldırmak ölümle sonuçlanabilir; erken yüksek kademe farmın ilerleme dengesine etkisi henüz ölçülmedi.
 - Build 2026121666. JS çalışma, tüm üç sınıfta Sv.1 karakterle 60 canavara farm başlatma ve bir tur (180 test), yanlış ID/eski canavar/çift farm/kazma/maden/can engeli, savaş düğmesi ve değişmeyen stat/XP/katalog testleri geçti. Canlı Pages/cihaz doğrulanmadı.
@@ -136,7 +141,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121666`. Canavar seviye kilitleri kaldırıldı; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121667`. Tüm canavarlar güçlendirildi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
