@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — NPC Market deneme taşları
+- Altı maden taşı geçici düşük fiyatlarla NPC Market'in satın alma kataloğuna eklendi: Kuvars 1, Zümrüt 2, Safir 3, Ametist 4, Yakut 5, Kadim Altın 10 altın/adet. Normal adetli satın alma ve çanta yığınları kullanılır. Taşların NPC'ye satışı eklenmedi. Bu fiyatlar sadece test dengesi, gerçek ekonomi açılmadan kaldırılmalı veya yeniden dengelenmeli. Maden ve kırma oranları değişmedi.
+- Build 2026121655. JS sözdizimi, altı taş adetli alım/altın düşümü, yetersiz bakiye, geçersiz adet, eski ürün ve taş kırma çekirdek testleri geçti. Canlı Pages ve cihaz doğrulanmadı.
+
 ## 16 Aralık 2026 — Taş kırmada ortak eşya çantası
 - Alt 40 yuva artık normal çantanın aynı kalıcı konumlarını, silah/zırh + değerlerini, pot/parşömen/kazma/taş adetlerini gösterir. Taş dışı eşyalar soluk ve etkileşimsiz; yalnızca taşlar tıklanabilir/sürüklenebilir. Seçili taşın bir adedi geçici olarak üst yuvada gösterilir. Kırma ve ödül mekanikleri değişmedi.
 - Build 2026121654. JS sözdizimi, 40 yuva, diğer eşyaların görünmesi, yalnız taş seçimi, seçili miktar ve bekleyen ödülde kilitli seçim testleri geçti. Pages ve gerçek cihaz doğrulanmadı.
@@ -84,7 +88,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121654`. Taş kırmada ortak eşya çantası; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121655`. NPC Market deneme taşları; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
