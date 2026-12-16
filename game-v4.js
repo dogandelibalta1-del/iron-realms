@@ -88,6 +88,32 @@ maps[2].monsters=caveMonsters;
 const activeCovered=new Set(mobs.filter(m=>!m.legacy).flatMap(m=>m.drops.filter(d=>d.kind==='item').map(d=>d.id)));
 for(const id of caveLegacy)for(const drop of mobs[id].drops){if(drop.kind!=='item'||activeCovered.has(drop.id))continue;const r=byId[drop.id],m=maps[2].ids.map(id=>mobs[id]).reduce((best,x)=>Math.abs(x.level-r.level)<Math.abs(best.level-r.level)?x:best);m.drops.push({...drop});activeCovered.add(drop.id);}
 
+// Late regions: keep original IDs and add six encounters per region.
+const lateRegions=[
+ {map:3,extra:[['Donmuş Yarasa','🦇',51],['Buzpençe Örümceği','🕷️',53],['Kar Trolü','👹',57],['Kırağı Cadısı','🧙',61],['Buzul Muhafızı','🛡️',62,true],['Donmuş Dev Golem','🗿',64,true]],boss:15,bossStats:{hp:160000,atk:250,def:100,xp:8000,gold:6000}},
+ {map:4,extra:[['Kül Kurdu','🐺',71],['Kor Yılanı','🐍',73],['Magma Böceği','🪲',77],['Ateş İblisi','👿',81],['Cehennem Muhafızı','⚔️',82,true],['Volkan Titanı','🗿',84,true]],boss:19,bossStats:{hp:270000,atk:365,def:150,xp:13000,gold:10000}},
+ {map:5,extra:[['Lanetli İskelet','💀',91],['Mezar Örümceği','🕷️',92],['Gölge Şövalyesi','⚔️',93],['Kara Ruh','👻',94],['Ölüm Büyücüsü','🧙',96],['Ruh Yiyen','👹',97,true]],boss:23,bossStats:{hp:420000,atk:480,def:210,xp:20000,gold:18000}}
+];
+const lateOldHp={};
+for(const {map,extra,boss,bossStats} of lateRegions){
+ for(const [name,icon,level,elite=false] of extra){
+  const id=mobs.length,idx=Math.max(0,levels.findLastIndex(l=>l<=level)),arm=Math.max(0,armorLevels.findLastIndex(l=>l<=level)),pt=level>=85?4:level>=60?3:2,st=Math.floor(idx/4);
+  const drops=[{kind:'hp'+pt,chance:elite?.32:.24,qty:2},{kind:['stone','stone1','stone2','stone3','stone4'][st],chance:(elite?.25:.18)*[1,.65,.4,.22,.1][st],qty:1}];
+  for(const [ci,c] of Object.keys(classes).entries()){
+   const weapons=catalog.filter(x=>x.cls===c&&x.slot==='weapon'),armor=catalog.filter(x=>x.cls===c&&x.slot!=='weapon'&&x.tier===arm);
+   drops.push({kind:'item',id:weapons[idx].id,chance:elite?.003:.0018},{kind:'item',id:armor[(id+ci)%5].id,chance:elite?.004:.0025});
+  }
+  mobs.push({id,map,name,icon,level,elite,boss:false,hp:Math.round((14+level*6+level*level*.35)*(elite?4:1)),atk:Math.round((3+level*1.7+level*level*.022)*(elite?1.3:1)),def:Math.round((level*.65+level*level*.009)*(elite?1.2:1)),xp:Math.round((8+level*3+level*level*.16)*(elite?3:1)),gold:Math.round((4+level*1.5+level*level*.045)*(elite?3:1)),drops});
+  maps[map].ids.push(id);
+ }
+ if(map===5){const m=mobs[22];lateOldHp[m.id]=m.hp;Object.assign(m,{elite:true,hp:m.hp*4,atk:Math.round(m.atk*1.3),def:Math.round(m.def*1.2),xp:m.xp*3,gold:m.gold*3});}
+ const b=mobs[boss];lateOldHp[b.id]=b.hp;Object.assign(b,bossStats);
+ for(const drop of b.drops){if(drop.kind==='item')drop.chance=Math.min(.03,drop.chance*10);else if(drop.kind.startsWith('hp')){drop.qty=12;drop.chance=.38;}}
+ maps[map].ids.sort((a,b)=>mobs[a].level-mobs[b].level);
+ maps[map].ids.forEach((id,j)=>mobs[id].sprite=j);
+ maps[map].monsters=maps[map].ids.map(id=>{const m=mobs[id];return [m.name,m.icon,m.level]});
+}
+
 // Accessory drops are additional independent rolls; keep all existing equipment odds unchanged.
 for(const r of catalog.filter(isJewelry)){
  const eligible=mobs.filter(m=>!m.legacy&&m.level>=r.level&&(r.tier===4||m.level<armorLevels[r.tier+1])).sort((a,b)=>a.level-b.level);
@@ -127,7 +153,7 @@ function removeRetiredCombatData(s){
  for(const stats of [s.farm?.stats,s.history])if(stats)delete stats.mp;
  if(Array.isArray(s.logs))s.logs=s.logs.filter(l=>! /^(Güçlü Darbe|Çifte Vuruş|Yıkıcı Darbe|Keskin Ok|Çoklu Atış|Delici Ok|Ateş Topu|Buz Patlaması|Meteor):/.test(l));
 }
-function migrate(s){if(!s.mining||!(s.mining.key==='mine'||oreKeys.includes(s.mining.key))||!Number.isFinite(s.mining.next)||!Number.isFinite(s.mining.end)||s.farm)s.mining=null;if(s.mining&&s.mining.key!=='mine'){s.mining.key='mine';}if(s.farm?.id===7&&!s.farm.forestBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[7].hp,Math.round(s.farm.ehp/383*mobs[7].hp)));s.farm.forestBossV1=true;}if(s.farm?.id===3&&!s.farm.plainsBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[3].hp,Math.round(s.farm.ehp/109*mobs[3].hp)));s.farm.plainsBossV1=true;}if(!s.pots||typeof s.pots!=='object')s.pots={};for(const k of [...potionKeys,pickaxeKey,...oreKeys])if(!Number.isSafeInteger(s.pots[k])||s.pots[k]<0)s.pots[k]=0;if(s.pickaxeEquipped!==true){s.pickaxeEquipped=false;if(s.mining&&supplyCount(s,pickaxeKey)===1){changeSupply(s,pickaxeKey,-1);delete s.equip.weapon;s.pickaxeEquipped=true;}}if(s.mining&&!s.pickaxeEquipped)s.mining=null;if(s.pickaxeEquipped&&s.farm)stop(s,'Kazma ile savaş yapılamaz.');if(s.autoHpPotion!==null&&potions[s.autoHpPotion]?.stat!=='hp')s.autoHpPotion='hp';if(!Array.isArray(s.vault))s.vault=[];if(!s.vaultSupplies)s.vaultSupplies={hp:0,stone:0};removeRetiredCombatData(s);for(const k of supplyKeys)if(!Number.isFinite(s.vaultSupplies[k]))s.vaultSupplies[k]=0;for(const k of scrollKeys)if(!Number.isFinite(s[k]))s[k]=0;for(const i of bagItems(s).slice(Math.max(0,bagLimit-supplyKeys.filter(k=>supplyCount(s,k)>0).length))){s.vault.push(i);s.items=s.items.filter(x=>x.uid!==i.uid)}return s}
+function migrate(s){if(s.farm&&lateOldHp[s.farm.id]&&!s.farm.lateRosterV1){s.farm.ehp=Math.max(1,Math.min(mobs[s.farm.id].hp,Math.round(s.farm.ehp/lateOldHp[s.farm.id]*mobs[s.farm.id].hp)));s.farm.lateRosterV1=true;}if(!s.mining||!(s.mining.key==='mine'||oreKeys.includes(s.mining.key))||!Number.isFinite(s.mining.next)||!Number.isFinite(s.mining.end)||s.farm)s.mining=null;if(s.mining&&s.mining.key!=='mine'){s.mining.key='mine';}if(s.farm?.id===7&&!s.farm.forestBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[7].hp,Math.round(s.farm.ehp/383*mobs[7].hp)));s.farm.forestBossV1=true;}if(s.farm?.id===3&&!s.farm.plainsBossV1){s.farm.ehp=Math.max(1,Math.min(mobs[3].hp,Math.round(s.farm.ehp/109*mobs[3].hp)));s.farm.plainsBossV1=true;}if(!s.pots||typeof s.pots!=='object')s.pots={};for(const k of [...potionKeys,pickaxeKey,...oreKeys])if(!Number.isSafeInteger(s.pots[k])||s.pots[k]<0)s.pots[k]=0;if(s.pickaxeEquipped!==true){s.pickaxeEquipped=false;if(s.mining&&supplyCount(s,pickaxeKey)===1){changeSupply(s,pickaxeKey,-1);delete s.equip.weapon;s.pickaxeEquipped=true;}}if(s.mining&&!s.pickaxeEquipped)s.mining=null;if(s.pickaxeEquipped&&s.farm)stop(s,'Kazma ile savaş yapılamaz.');if(s.autoHpPotion!==null&&potions[s.autoHpPotion]?.stat!=='hp')s.autoHpPotion='hp';if(!Array.isArray(s.vault))s.vault=[];if(!s.vaultSupplies)s.vaultSupplies={hp:0,stone:0};removeRetiredCombatData(s);for(const k of supplyKeys)if(!Number.isFinite(s.vaultSupplies[k]))s.vaultSupplies[k]=0;for(const k of scrollKeys)if(!Number.isFinite(s[k]))s[k]=0;for(const i of bagItems(s).slice(Math.max(0,bagLimit-supplyKeys.filter(k=>supplyCount(s,k)>0).length))){s.vault.push(i);s.items=s.items.filter(x=>x.uid!==i.uid)}return s}
 function canAddSupply(s,k,stored=false){return supplyKeys.includes(k)&&(supplyCount(s,k,stored)>0||(stored?vaultUsed(s)<vaultLimit:bagUsed(s)<bagLimit))}
 function addSupply(s,k,n){if(!canAddSupply(s,k))return false;changeSupply(s,k,n);return true}
 function transferItem(s,uid,toVault){if(toVault){const i=entry(s,uid);if(!i||Object.values(s.equip).includes(uid)||vaultUsed(s)>=vaultLimit)return false;s.items=s.items.filter(x=>x.uid!==uid);s.vault.push(i)}else{const i=s.vault.find(x=>x.uid===uid);if(!i||bagUsed(s)>=bagLimit)return false;s.vault=s.vault.filter(x=>x.uid!==uid);s.items.push(i)}return true}
@@ -147,7 +173,7 @@ function equip(s,uid,target){
 }
 function gainXp(s,n){if(s.level>=100)return;s.xp+=n;while(s.level<100&&s.xp>=xpNeed(s.level)){s.xp-=xpNeed(s.level);s.level++;s.hp=hpMax(s);log(s,'Seviye '+s.level+'!')}if(s.level===100)s.xp=0}
 function stop(s,reason){if(!s.farm)return;s.history={...s.farm.stats,reason};s.farm=null;log(s,reason)}
-function start(s,id,now=Date.now()){let m=mobs[id];if(!m||m.legacy||m.level>s.level||s.farm||s.mining||s.pickaxeEquipped||s.hp<=0)return false;s.farm={id,plainsBossV1:id===3,next:now+step,end:now+session,ehp:m.hp,round:0,stats:{kills:0,gold:0,xp:0,items:0,stones:0,hp:0,missed:0}};log(s,m.name+' avı başladı.');return true}
+function start(s,id,now=Date.now()){let m=mobs[id];if(!m||m.legacy||m.level>s.level||s.farm||s.mining||s.pickaxeEquipped||s.hp<=0)return false;s.farm={id,lateRosterV1:true,plainsBossV1:id===3,next:now+step,end:now+session,ehp:m.hp,round:0,stats:{kills:0,gold:0,xp:0,items:0,stones:0,hp:0,missed:0}};log(s,m.name+' avı başladı.');return true}
 function potion(s,k){const p=potions[k];if(!p||supplyCount(s,k)<=0)return false;const max=hpMax(s);if(s.hp>=max)return false;changeSupply(s,k,-1);s.hp=Math.min(max,s.hp+p.amount);if(s.farm)s.farm.stats.hp++;return true}
 function turn(s,rng=Math.random){let f=s.farm,m=mobs[f.id];f.round++;if(s.hp<=hpMax(s)*s.autoHp/100)potion(s,s.autoHpPotion);let crit=rng()<(s.cls==='archer'?.14:.08);let damage=Math.max(1,Math.round(atk(s)*(crit?1.6:1)-m.def));f.ehp-=damage;log(s,'Normal saldırı: '+damage+' hasar'+(crit?' · KRİTİK':''));
 if(f.ehp<=0){s.kills++;f.stats.kills++;f.stats.gold+=m.gold;f.stats.xp+=m.xp;s.gold+=m.gold;gainXp(s,m.xp);for(const d of m.drops){if(rng()>=d.chance)continue;if(d.kind==='item'){if(add(s,d.id)){f.stats.items++;log(s,'Ganimet: '+byId[d.id].name)}else{f.stats.missed=(f.stats.missed||0)+1;log(s,'Envanter dolu: '+byId[d.id].name+' alınamadı.')}}else if(addSupply(s,d.kind,d.qty)){if(scrollKeys.includes(d.kind)){f.stats.stones+=d.qty;log(s,'Ganimet: '+supplyNames[d.kind])}}else{f.stats.missed=(f.stats.missed||0)+1;log(s,'Envanter dolu: tüketilebilir alınamadı.');}}f.ehp=m.hp;return}

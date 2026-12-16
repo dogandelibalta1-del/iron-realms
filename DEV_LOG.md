@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — Son üç bölgenin 10 canavara tamamlanması
+- Donmuş Vadi (Sv.50–65), Ateş Diyarı (Sv.70–85), Lanetli Krallık (Sv.90–100) artık 7 normal, 2 elit, 1 boss; toplam 18 yeni canavar, 60 görünür canavar. Mevcut isimler ve ID'ler korunur. Kıyamet Bekçisi elit oldu. Yeni normal/elit statları mevcut formüller, ganimet oranları mağara yaklaşımına göre; ortak takılar mevcut kuralla düşer. Boss HP 160.000/270.000/420.000; kesim XP 9.200/14.950/23.000 (mevcut %15 artış dahil); boss altın 6.000/10.000/18.000. Boss item oranları eski oranların 10 katı, en fazla %3; can potu 12 adet, %38. Yeni değerler başlangıç dengesi. İlk üç bölge, XP seviye eşiği, madencilik ve ekipman kataloğu değişmedi. Son üç bölgenin görselleri kullanıcı isteğiyle sonraya bırakıldı; geçici ikonlar, gelecekteki görseller için sıralı sprite indeksleri.
+- Eski aktif boss ve Kıyamet Bekçisi farmında kalan düşman HP oranı bir kez yeni maksimuma ölçeklenir, ID/süre/ganimet sayacı ve karakter kaydı korunur. Build 2026121665. JS çalıştırma, altı bölge/60 canavar, 7+2+1 dağılımı, seviye sırası ve kilidi, tüm katalog erişimi, geçerli droplar, ilk üç bölgenin birebir eşitliği, eski aktif farm göçü ve 30 yeni bölge karşılaşmasının XP ödülü testleri geçti. Pages/cihaz ve gerçek savaş dengesi doğrulanmadı.
+
 ## 16 Aralık 2026 — Uzun vadeli seviye gelişimi
 - Kullanıcı önceki yaklaşık 23,2 saatlik +5 ekipman senaryosunu çok hızlı buldu. Sv.1–30 XP ihtiyacı korunur; Sv.31–99 için ilk tam sayı XP ihtiyacı × ((150 + 15 × (seviye−31))/100)², aşağı yuvarlama. Önceki eğrinin ileri seviye katsayısı yeniden uygulanır. Toplam Sv.1→100 170296570 XP. Canavar XP ödülü, diğer drop/statlar, ekipman, 2 saniye tur ve 2 saat farm aynı. Eski karakter seviyesi ve ham XP korunur.
 - Savaş formülüne dayalı teorik farm hesabı: seviyeye uygun hazır tam +5 ekipman/takı ve en yüksek XP/tur canavarı, yeterli pot, anında hedef değişimi; 176.53 saat (günde 4 saat yaklaşık 44.1 gün). +0 takılı 215.37 saat; +10 takılı 118.31 saat. Ekipman edinme, pot temini, kesinti ve diğer işler dahil değil. Gerçek oyuncu deneyimi ve denge henüz ölçülmedi.
@@ -128,7 +132,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121664`. Uzun vadeli seviye gelişimi; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121665`. Son üç bölge 10 canavara tamamlandı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
