@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 16 Aralık 2026 — 30 sonrası XP dengesi
+- Karakterin Sv.1–30 geçiş XP ihtiyacı birebir aynı. Sv.31–99 için eski tam sayı XP ihtiyacı (1,20 + 0,035 × (seviye−31)) katsayısı ile artırıldı ve aşağı yuvarlandı. Sv.31→32 +%20, Sv.40→41 +%51,5, Sv.60→61 +%121,5, Sv.99→100 +%258. Sv.30 üzerindeki tüm canavarların kesim XP ödülü %15 arttı (en yakın tam sayı); altın, HP, saldırı, savunma, droplar, farm süresi aynı. Mevcut seviyeler ve birikmiş ham XP korunur, yeni hedefe göre ilerleme yüzdesi azalabilir. Sayısal artışlar başlangıç denge önerisi, gerçek farm süresi ölçülmedi.
+- Build 2026121662. JS çalıştırma, 1–100 XP eşikleri/artış, tüm canavarların XP dışındaki değerlerinin eşitliği, 6 sınır level atlama, eski kayıt ve aktif farmda yeni XP ödülü testleri geçti. Canlı Pages/cihaz doğrulanmadı.
+
 ## 16 Aralık 2026 — Ortak takı sistemi
 - Altı yeni kuşanma yuvası (iki yüzük, iki küpe, kolye, kemer), 20 ortak takı, 5 kalite. İsimler kullanıcı onaylı. Tüm sınıflar takabilir; her fiziksel item yalnız tek yuvada, ikili yuvalar açıkça seçilebilir. Toplam 155 ekipman, 12 kuşanma yuvası. Seviye etiketleri 1/15/35/60/85, mevcut ekipman kuşanma kuralları gibi ek seviye kilidi yok.
 - +0 yüzük saldırı 3/10/25/55/100, küpe 2/8/20/45/80, kolye HP 25/75/180/400/800, kemer savunma 2/7/16/35/65. Ebediyet Kolyesi ayrıca 45 saldırı ve 35 savunma, Hükümdar Kemeri ayrıca 35 saldırı ve 300 HP. Sayısal değerler ilk denge taslağı. Mevcut cana ücretsiz dolum yok; maksimum düşerse can sınırlandırılır. +10 geliştirme ve yanma mevcut sistem; maliyet/satış için HP/10 eşdeğeri. Canavarların mevcut drop oranları aynı; kademe uyumlu her takı bağımsız normal %0,08, elit %0,15, boss %0,3. Taş kırmada kalite oranları aynı, havuza takı da eklenir. Geçici vektör ikonlar; özel görseller sonra.
@@ -115,7 +119,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121661`. Ortak takı sistemi; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121662`. 30 sonrası XP dengesi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
