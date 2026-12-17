@@ -240,7 +240,7 @@ for(const m of mobs)if(!m.legacy&&m.level<=30){
  m.atk=Math.round(m.atk*150/100);
  m.def*=2;
 }
-const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,extendedSession=18000000,step=2000;
+const chances=[100,95,85,75,65,50,25,15,8,5],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,extendedSession=18000000,step=2000;
 // Apply each band to the level reached: 2–30, 31–50, 51–70, 71–90, 91–100.
 const levelPower=l=>Math.max(0,Math.min(l,30)-1)*5+Math.max(0,Math.min(l,50)-30)*7+Math.max(0,Math.min(l,70)-50)*9+Math.max(0,Math.min(l,90)-70)*11+Math.max(0,Math.min(l,100)-90)*13;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+levelPower(s.level)+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
