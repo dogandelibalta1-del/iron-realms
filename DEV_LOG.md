@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — NPC market sadeleştirme ve maden taşı satışını kapatma
+- Kullanıcının işaretlediği NPC Tüccarı bakiye kartı iki sekmeden, satın alma K/M açıklaması ve satış envanter sırası açıklaması kaldırıldı. Sağ üstteki global bakiye, kategori başlıkları, adetli alış/satış pencereleri, gerekli işlem uyarıları, toplu seçim ve 40 yuvalı satış düzeni korunur.
+- Deneme amaçlı 6 maden taşı NPC satın alma kataloğundan, shopPrices ve merchantBuyKeys listesinden kaldırıldı; buySupply motoru da izin listesiyle kontrol eder. Market artık 5 can potu ve 5 geliştirme parşömeni sunar. Taşlar NPC'ye satılamaz; mevcut envanter/kasa taşları, maden drop oranları ve taş kırma korunur. Önceden alınmış taşlar silinmez. Yeni normal oynanışta taş kaynağı madendir.
+- Build 2026121719. JS sözdizimi, 10 üründe fiyat/alış/satış, 6 taşta market alım/satım engeli ve değişmeyen bakiye, her taşın maden drop ve kırma/ödül testi, eski stok göçü, iki market sekmesinde temiz HTML ve 40 yuva testi başarılı. Canlı Pages ve cihaz görünümü doğrulanmadı.
+
 ## 17 Aralık 2026 — Destansı ve efsanevi ekipman sabit geliştirme artışları
 - Kullanıcı destansı ve efsanevi itemlerin nadir ile aynı geliştirme artışlarını kullanmasını istedi. Her iki kalitedeki toplam 62 ekipmanda +1–+4 her aşama +6, +5–+6 +12, +7–+8 +24, +9–+10 +48; toplam [0,6,12,18,24,36,48,72,96,144,192]. Pozitif atak/defans/HP özelliklerine ayrı ayrı uygulanır; efsanevi çok özellikli takılarda her mevcut stat gelişir, olmayan stat eklenmez. Böylece tüm 155 ekipman sabit artış sistemine geçti. Üç sınıfın eşdeğer ekipman güçleri, +0 değerleri, diğer üç kalite, başarı oranları, maliyet, NPC fiyatları, canavarlar ve kayıtlar korunur. Önceki yüzdelik sistemden geçen bazı yüksek taban güçlü itemlerin mevcut + seviyelerindeki gücü azalabilir; örneğin efsanevi 600 atak silah +10'da 1320 yerine 792 olur. Kayıt yüklenirken mevcut HP yeni maksimuma sınırlandırılır; ücretsiz iyileştirme yok.
 - Build 2026121718. 5115 stat ve sınıf eşitliği kontrolü, 62 ekipmanda 620 başarılı yükseltme ve kuşanılmış karakter gücü, +10 sınırı, katalog ve ekonomi eşitliği, aktif kayıt ve maksimum HP göçü başarılı. Canlı Pages/cihaz ve savaş dengesi doğrulanmadı.
@@ -216,7 +221,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121718`. Destansı ve efsanevi ekipman sabit geliştirme artışları; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121719`. NPC market sadeleştirme ve maden taşı satışını kapatma; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
