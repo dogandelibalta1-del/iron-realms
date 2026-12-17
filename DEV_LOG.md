@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Yüksek seviye yükseltme dengesi
+- Kullanıcı +6 sonrasındaki başarı ihtimallerini düşürmek istedi. +0→+6 aynı; +6→+7 %35→%25, +7→+8 %25→%15, +8→+9 %15→%8, +9→+10 %10→%5. Kadim Örs mevcut motor oranlarını gösterir. Eşyanın yanması, maliyetler, mevcut eşya seviyeleri ve test modu değişmedi. Kutsama Taşı henüz eklenmedi.
+- Build 2026121801. Sözdizimi ve her yükseltme seviyesinin başarı/başarısızlık sınırı test edildi.
+
 ## 17 Aralık 2026 — Ürün bilgisi kaydırma düzeltmesi
 - Aktif farm/premium zamanlayıcısı saniyede bir ekran HTML'ini yeniden oluşturduğu için ürün bilgi penceresi kaydırması sıfırlanıyordu. Aynı ürün açıkken mevcut DOM korunur, sadece durum/kalan süre metni gerektiğinde güncellenir; farm ve kayıt devam eder.
 - Ürün bilgi penceresinde iOS dikey kaydırma, dinamik ekran yüksekliği, güvenli alt boşluk ve kaydırma sınırı ayarları. Dört elmas ürünü için geçerli.
