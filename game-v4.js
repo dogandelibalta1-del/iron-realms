@@ -1,6 +1,6 @@
 /* IRON REALMS game rules v0.4 */
 const IR=(function core(){
-const classes={warrior:{name:'Savaşçı',icon:'⚔️',hp:100,atk:8,def:4,growth:12},archer:{name:'Okçu',icon:'🏹',hp:80,atk:9,def:2,growth:10},mage:{name:'Sihirbaz',icon:'🔮',hp:70,atk:11,def:1,growth:8}};
+const classes={warrior:{name:'Savaşçı',icon:'⚔️',hp:100,atk:8,def:4},archer:{name:'Okçu',icon:'🏹',hp:100,atk:8,def:4},mage:{name:'Sihirbaz',icon:'🔮',hp:100,atk:8,def:4}};
 const levels=[1,3,5,8,12,16,20,25,30,35,40,45,50,55,60,70,80,90,95,100],powers=[5,8,12,18,25,34,45,60,75,95,120,150,180,220,270,340,400,480,550,600];
 const weaponNames={warrior:['Paslı Kılıç','Köylü Kılıcı','Demir Kılıç','Keskin Demir','Çelik Kılıç','Asker Kılıcı','Muhafız Kılıcı','Şövalye Kılıcı','Kara Çelik','Kurtdişi','Gecekesen','Ruhkesen','Kan Yeminlisi','Fırtına Kılıcı','Ejder Dişi','Cehennem Ağzı','Geceyarısı','Kıyamet','Tanrıkıran','Sonsuz Hüküm'],archer:['Eski Yay','Avcı Yayı','Meşe Yay','Uzun Yay','Sert Ağaç Yayı','Asker Yayı','Muhafız Yayı','Şahin Yayı','Kara Yay','Kurt Gözü','Gölge Oku','Ruh Avcısı','Kan Yayı','Fırtına Yayı','Ejder Kanadı','Cehennem Yayı','Ay Işığı','Kıyamet Yayı','Gökyaran','Sonsuz Nişan'],mage:['Eski Asa','Çırak Asası','Meşe Asa','Bakır Asa','Kristal Asa','Bilge Asası','Muhafız Asası','Rün Asası','Kara Asa','Ay Taşı','Gölge Asası','Ruh Asası','Kan Kristali','Fırtına Asası','Ejder Ruhu','Cehennem Asası','Gece Yıldızı','Kıyamet Asası','Tanrı Gözü','Sonsuz Işık']};
 const slots={weapon:'Silah',head:'Kafalık',chest:'Göğüslük',legs:'Pantolon',arms:'Kolluk',feet:'Ayaklık'},slotIcons={head:'⛑️',chest:'🛡️',legs:'👖',arms:'🧤',feet:'🥾'};
@@ -241,12 +241,14 @@ for(const m of mobs)if(!m.legacy&&m.level<=30){
  m.def*=2;
 }
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
-const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
+// Apply each band to the level reached: 2–30, 31–50, 51–70, 71–90, 91–100.
+const levelPower=l=>Math.max(0,Math.min(l,30)-1)*5+Math.max(0,Math.min(l,50)-30)*7+Math.max(0,Math.min(l,70)-50)*9+Math.max(0,Math.min(l,90)-70)*11+Math.max(0,Math.min(l,100)-90)*13;
+const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+levelPower(s.level)+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
 // All equipment gets fixed cumulative points on each existing positive stat; rare, epic and legendary share the same increments.
 const commonUpgradeBonus=[0,2,4,6,8,12,16,22,28,38,48],advancedUpgradeBonus=[0,4,8,12,16,24,32,48,64,96,128],rareUpgradeBonus=[0,6,12,18,24,36,48,72,96,144,192];
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>{const r=i&&byId[i.id],base=r?.[k]||0;if(!base)return 0;return r.tier===0?base+commonUpgradeBonus[i.up]:r.tier===1?base+advancedUpgradeBonus[i.up]:base+rareUpgradeBonus[i.up]};
 const equippedRating=(s,k)=>[...new Set(Object.values(s.equip))].reduce((a,uid)=>a+rating(entry(s,uid),k),0);
-const atk=s=>cls(s).atk+(s.level-1)*3+equippedRating(s,'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+equippedRating(s,'def');
+const atk=s=>cls(s).atk+levelPower(s.level)+equippedRating(s,'atk'),def=s=>cls(s).def+levelPower(s.level)+equippedRating(s,'def');
 const clampHp=s=>{s.hp=Math.min(s.hp,hpMax(s))};
 const log=(s,t)=>{s.logs.unshift(t);s.logs=s.logs.slice(0,16)};
 const scrollKeys=['stone','stone1','stone2','stone3','stone4'],scrollNames=['Sıradan','Gelişmiş','Nadir','Destansı','Efsanevi'],potionKeys=['hp','hp1','hp2','hp3','hp4'],potionSuffix=['Damlası','Özü','İksiri','Nektarı','Eliksiri'],potionAmount=[50,150,350,750,1500],potionPrices=[300,600,1500,3000,7000],potions=Object.fromEntries(potionKeys.map((k,j)=>[k,{name:'Yaşam '+potionSuffix[j],stat:'hp',amount:potionAmount[j],price:potionPrices[j],sprite:j}])),supplyNames={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].name])),...Object.fromEntries(scrollKeys.map((k,j)=>[k,scrollNames[j]+' Geliştirme Parşömeni']))};
@@ -296,7 +298,7 @@ function gainXp(s,n){if(s.level>=100)return;s.xp+=n;while(s.level<100&&s.xp>=xpN
 function stop(s,reason){if(!s.farm)return;s.history={...s.farm.stats,reason};s.farm=null;log(s,reason)}
 function start(s,id,now=Date.now()){let m=mobs[id];if(!m||m.legacy||s.farm||s.mining||s.pickaxeEquipped||s.hp<=0)return false;s.farm={id,monsterBalanceV1:true,lateRosterV1:true,forestBossV1:id===7,plainsBossV1:id===3,next:now+step,end:now+session,ehp:m.hp,round:0,stats:{kills:0,gold:0,xp:0,items:0,stones:0,hp:0,missed:0}};log(s,m.name+' avı başladı.');return true}
 function potion(s,k){const p=potions[k];if(!p||supplyCount(s,k)<=0)return false;const max=hpMax(s);if(s.hp>=max)return false;changeSupply(s,k,-1);s.hp=Math.min(max,s.hp+p.amount);if(s.farm)s.farm.stats.hp++;return true}
-function turn(s,rng=Math.random){let f=s.farm,m=mobs[f.id];f.round++;if(s.hp<=hpMax(s)*s.autoHp/100)potion(s,s.autoHpPotion);let crit=rng()<(s.cls==='archer'?.14:.08);let damage=Math.max(1,Math.round(atk(s)*(crit?1.6:1)-m.def));f.ehp-=damage;log(s,'Normal saldırı: '+damage+' hasar'+(crit?' · KRİTİK':''));
+function turn(s,rng=Math.random){let f=s.farm,m=mobs[f.id];f.round++;if(s.hp<=hpMax(s)*s.autoHp/100)potion(s,s.autoHpPotion);let crit=rng()<.08;let damage=Math.max(1,Math.round(atk(s)*(crit?1.6:1)-m.def));f.ehp-=damage;log(s,'Normal saldırı: '+damage+' hasar'+(crit?' · KRİTİK':''));
 if(f.ehp<=0){s.kills++;f.stats.kills++;f.stats.gold+=m.gold;f.stats.xp+=m.xp;s.gold+=m.gold;gainXp(s,m.xp);for(const d of m.drops){if(rng()>=d.chance)continue;if(d.kind==='item'){if(add(s,d.id)){f.stats.items++;log(s,'Ganimet: '+byId[d.id].name)}else{f.stats.missed=(f.stats.missed||0)+1;log(s,'Envanter dolu: '+byId[d.id].name+' alınamadı.')}}else if(addSupply(s,d.kind,d.qty)){if(scrollKeys.includes(d.kind)){f.stats.stones+=d.qty;log(s,'Ganimet: '+supplyNames[d.kind])}}else{f.stats.missed=(f.stats.missed||0)+1;log(s,'Envanter dolu: tüketilebilir alınamadı.');}}f.ehp=m.hp;return}
 let hit=Math.max(1,m.atk-def(s));s.hp=Math.max(0,s.hp-hit);log(s,m.name+': −'+hit+' HP');if(s.hp===0)stop(s,'Canın tükendi. Farm durdu.');else if(s.hp<=hpMax(s)*s.autoHp/100)potion(s,s.autoHpPotion);}
 function claimPickaxe(s){if(s.pickaxeEquipped||supplyCount(s,pickaxeKey)||supplyCount(s,pickaxeKey,true)||!canAddSupply(s,pickaxeKey))return false;return addSupply(s,pickaxeKey,1)}

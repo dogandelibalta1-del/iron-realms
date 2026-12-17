@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Üç sınıfta eşit karakter gücü ve kademeli seviye artışı
+- Kullanıcının tüm job güçlerini eşitleme ve seviye aralıklarına göre +5/+7/+9/+11/+13 artış isteği, üç statın (atak, defans, maksimum HP) her birine aynı sabit puan olarak uygulandı. Başlangıçta savaşçının 8 atak/4 defans/100 HP değerleri tüm sınıflara verildi; 2–30 seviyesine geçişte +5, 31–50 +7, 51–70 +9, 71–90 +11, 91–100 +13. Sv.100 ekipmansız 823 atak, 819 defans, 915 HP. Eşit savaş gücü için kritik ihtimali de üç sınıfta eski savaşçı değeri %8, çarpan 1,6 korunur. Sınıf seçim açıklamaları güncellendi; sınıfa özel ekipman ve görseller korunur. Ekipman, XP, pot, fiyat, canavarlar ve kayıtlar değişmez. Eski kayıt yüklenince HP yeni maksimumu aşarsa sınırlandırılır; mevcut can kendiliğinden yükselmez. Bazı yüksek seviyeli karakterlerin ekipmansız maksimum HP'si eski sisteme göre azalır.
+- Build 2026121721. 100 seviye × 3 sınıf temel stat/XP eşitliği, 5115 ekipman stat kontrolü, altı seviyede eşdeğer ekipmanla savaş sonuçları, seviye sınırları ve aktif kayıt göçü testleri başarılı. Gerçek cihaz/Pages ve yeni savaş dengesi doğrulanmadı.
+
 ## 17 Aralık 2026 — Kadim Örs açıklamalarını sadeleştirme
 - Kullanıcının işaretlediği “Basılı tutup sürükleyerek kutuların yerini değiştir.” ve “Başarısız olursa eşya yanar.” statik açıklamaları kaldırıldı. Sürükle-bırak, gerçek başarısızlık sonuç mesajı, başarı yüzdesi, maliyet, güç önizlemesi, test modu bilgisi ve eşyanın yanma kuralı korunur. Motor ve kayıtlar değişmedi.
 - Build 2026121720. UI sözdizimi, iki yazının yokluğu, 40 yuva, güç önizlemesi ve başarılı/başarısız yükseltme motor testleri geçti. Gerçek iPhone/Pages görünümü doğrulanmadı.
@@ -225,7 +229,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121720`. Kadim Örs açıklamalarını sadeleştirme; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121721`. Üç sınıfta eşit karakter gücü ve kademeli seviye artışı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
