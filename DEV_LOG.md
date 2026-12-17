@@ -2,6 +2,12 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Kasa toplu tüm eşyalar ve aktif eşya kilidi
+- Kasa toplu seçimi artık ekipman, pot, parşömen, taş, kutu, kullanılmamış premium ürün ve diğer envanter yığınlarını kapsar. Yığınlar bütün olarak, ayrı premium kopyalar tek tek aktarılır; kasadan toplu alım da desteklenir. Satış seçimi değişmedi.
+- Aktif kazma/tılsım kasaya konulamaz (tekli ve toplu motor kilidi), tümünü seç bunları atlar; kuşanılmış ekipman zaten envanter aktarımına dahil değildir. Tüketilmiş Yedek Çanta/Kadim Kum Saati etkisi taşınamaz; kullanılmamış stokları aktarılabilir.
+- Önceden kasaya konmuş aktif ürün, süre dolmadan envanterde yer varsa sonraki oyun ilerlemesinde geri alınır; yer yoksa korunur, bonus kasada kapalı kalır. Geçmiş çevrim dışı ödülleri geriye dönük değiştirilmez.
+- Kapasite kontrolü hedefte gereken gerçek yuva sayısını hesaplar; mevcut yığınlar boş yuva istemez, ayrı kopyalar birer yuva ister. Toplu işlem yetersiz yer varsa başlamaz. Build 2026121807; motor ve UI sözdizimi testleri.
+
 ## 18 Aralık 2026 — Bilgelik ve Bereket Tılsımları
 - Elmas mağazasında Bilgelik (mavi kitap sembollü) ve Bereket (altın sikke sembollü) tılsımları: her biri 500 elmas, aktifleştirmeden itibaren 30 gün. Ayrı envanter/kasa yuvası, aynı türden tek aktif kopya, diğer türlerle birlikte çalışır. Kasada bonus kapalı, süre ilerler; yalnızca süresi dolan aktif kopya silinir.
 - Bilgelik canavar kesim XP'sini, Bereket canavar kesim altınını ×2 yapar. Farm istatistikleri ve gerçek bakiye/XP aynı hesaplamayı kullanır; çevrim dışı farmda süre sınırı uygulanır. Satış, madencilik ve eşya düşme şansı değişmez. Ganimet ekranında gerçek kesim ödülleri, ürün bilgisinde örnek normal/aktif ödüller. Mağaza 7 ürün, 4 sütun.
