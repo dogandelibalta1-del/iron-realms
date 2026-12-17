@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Donmuş Vadi HD canavar görselleri
+- Kullanıcının ürettiği dokuz görsel ayrı şeffaf 640×640 WebP dosyası olarak frozen-hd/frozen-0.webp–frozen-8.webp içine eklendi (toplam 1.468.632 bayt). Buz Kurdu, Donmuş Yarasa, Buzpençe Örümceği, Don İskeleti, Kar Trolü, Buz Devi, Kırağı Cadısı, Buzul Muhafızı, Donmuş Dev Golem ile mevcut sıralı sprite indeksleri eşleştirildi. Buz Ejderi görseli önceki üretimde çıkmadığından geçici mevcut ikon korunur; sonraki adım boss görseli. Liste ve savaş ekranı aynı monsterArt() işlevini kullanır. Diğer bölgeler, oyun motoru ve kayıtlar değişmez.
+- Build 2026121711. Dokuz görselin yerel görsel kontrolü, şeffaflık, Git blob SHA doğrulaması, JS sözdizimi, dokuz doğru eşleşme ve diğer canavar görünümünün değişmemesi testleri başarılı. Pages/gerçek cihaz görünümü doğrulanmadı.
+
 ## 17 Aralık 2026 — Ganimet item ayrıntıları
 - Kullanıcı canavar drop listesinde iteme dokunarak detayını görmek istedi. Her ganimet kartı tıklanabilir düğme; mevcut eşya paneli tarzında salt okunur alt pencere. Ekipmanda +0 görsel, ad, kalite, sınıf, slot, bilgi amaçlı seviye ve gerçek temel atak/defans/HP bonusları; potlarda iyileştirme miktarı, parşömende kalite/kullanım bilgisi; tümünde canavar, gerçek drop yüzdesi ve adet. Çantada item bulunması gerekmez. Kuşanma/kullanma/satın alma yok. Kapatma, arka plana dokunma, Escape ve sayfa değişiminde kapanma; savaşın canlı yenilemesi açık pencereyi yeniden çizmez. Oyun motoru ve kayıtlar değişmez.
 - Build 2026121710. JS sözdizimi, 60 canavarın 415 drop kartı ve ayrıntısı, doğru oran/ad, geçersiz seçim, kapatma, navigasyon, yenileme ve oyuncu kaydı değişmemesi mock testleri başarılı. Gerçek iPhone görünümü ve Pages yayını doğrulanmadı.
@@ -182,7 +186,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121710`. Ganimet item ayrıntıları; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121711`. Donmuş Vadi dokuz HD canavar görseli; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
