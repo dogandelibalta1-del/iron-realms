@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Karakter menüsü
+- Alt navigasyonda Kasa ile Profil arasına Karakter sekmesi eklendi; iki satırda 5+5 menü. Mevcut karakter paneli (isim, sınıf, seviye, XP, saldırı, savunma, toplam zafer, HP) yalnızca bu sekmede görünür ve canlı güncellenir. Kazma kuşanılıysa panelde kazma simgesi görünür.
+- Dünya ve Eşya ekranlarının üst karakter güç paneli kaldırıldı. Savaş ekranındaki gerekli can ve seviye göstergeleri, kuşanılan ekipman, aktif farm paneli ve Profil ayarları korunur. Oyun değerleri değişmedi.
+- Build 2026121810. JS sözdizimi, sekme yönlendirme ve görünürlük/canlı güncelleme mock testi.
+
 ## 18 Aralık 2026 — Envanter toparlama
 - Envanterin Tümü, Sınıfım, Silah, Zırh, Takı ve Kuşanılı filtreleri kaldırıldı; tek "Envanteri toparla" butonu. Tüm eşyalar sayfalı normal envanterde görünür.
 - Toparlama, mevcut eşya sırasını koruyarak boşlukları kapatır; tüm sayfalarda ilk yuvalardan itibaren doldurur, ilk sayfaya döner. Ayrı premium kopyalar, aktif süreler, yığın adetleri, ekipman ve kasa değişmez. Süresi dolmuş ek sayfadaki eşyalar silinmez; boş açık yuvalara öncelik verilir.
