@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Üç renkli hazine kutusu
+- Kullanıcı düşük kırmızı, orta yeşil, yüksek mavi kutu istedi; her kutu iki ayrı canavarda, toplam altı kaynak. Kırmızı: İskelet Asker (7), Ork Savaşçısı (21), her kesimde %0,2. Yeşil: Kör Pençe (35), Buz Devi (60), %0,15. Mavi: Alev Şövalyesi (80), Lanetli Kral (95), %0,1. İlk oranlar ve kaynaklar geliştirici seçimi; diğer tüm mevcut drop oranları ve canavarlar değişmedi.
+- Kutular stack, 40 yuvaya dahil, kasaya aktarılabilir, NPC'den alınıp satılamaz. Envanterde Kutuyu aç düğmesi ile bir adet +0 sınıfına uygun/ortak ekipman direkt çantaya gelir; ödül ayrıntısı açılır. İlk ödül tablosu: kırmızı %80 sıradan/%20 gelişmiş; yeşil %20 gelişmiş/%65 nadir/%15 destansı; mavi %25 nadir/%60 destansı/%15 efsanevi. Envanter dolu ve kutu yığını birden fazlaysa kutu tüketilmez, son kutu kendi yuvasını boşaltabilir. Drop detayında ödül oranları görünür. İlk renkli sandık ikonları özgün SVG; HD çizimler ileride değiştirilebilir. Online sunucu yok.
+- Build 2026121724. 6 kaynak ve diğer tüm eski drop'ların aynılığı, gerçek savaşta kutu düşmesi, sınıf/kalite ödülleri, tam çanta, kasa, market engeli, eski kayıt, UI ve JS testleri başarılı. Gerçek iPhone/Pages ve uzun vadeli ekonomi dengesi doğrulanmadı.
+
 ## 17 Aralık 2026 — 20 takının özgün görselleri
 - Kullanıcının onayladığı şeffaf 20 takı görseli, kaynakta tür sırasıyla dizilmiş 4×5 yerleşimden ayrı ayrı kırpılıp türler satırda, kalite sütunda olacak biçimde 5×4 atlas (1280×1024, hücre 256×256) olarak yeniden düzenlendi. iron-jewelry.webp (463050 bayt), görsel blob SHA 90ea51d5a0fb6b270891e0c375e24776f999b7d5. Dört satır yüzük/kolye/kemer/küpe; beş sütun sıradan→efsanevi. Ortak art() fonksiyonu üzerinden envanter, kuşanılan ekipman, eşya detay, drop, örs, katalog, kasa, market ve taş kırma ödülünde yeni görsel kullanılır. Diğer ekipmanın +5/+7/+9/+10 parıltısı takılara da uygulanır. Motor, item ID'leri, özellikler, kayıtlar ve ekonomi değişmedi.
 - Build 2026121723. Görsel atlası elle kontrol edildi; SHA doğrulandı. UI sözdizimi, 220 takı/seviye eşleştirmesi, 20 farklı hücre ve diğer 135 ekipmanın 0–10 görsel çıktılarının aynılığı test edildi. Canlı Pages ve iPhone görünümü doğrulanmadı.
@@ -237,7 +242,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121723`. 20 takının özgün görselleri; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121724`. Üç renkli hazine kutusu; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
