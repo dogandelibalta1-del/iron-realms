@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Karakter ekranı taşma düzenlemesi
+- Eşya ekranının altındaki "Kasayı aç" kısayolu kaldırıldı; Kasa alt menüden erişilebilir.
+- Karakter kartı yeniden düzenlendi: sınıf/seviye ve ad, sabit ölçülü ekipman simgesi, ayrı tam genişlik XP/HP çubukları, iki sütun saldırı/savunma ve tam genişlik toplam zafer. Uzun ad/sayılar sarılır; min-width ve responsive grid ile yatay taşma engellenir. Türkçe sayı biçimi ve canlı güncelleme korunur.
+- Build 2026121813. JS sözdizimi, uzun değerler ve canlı güncelleme mock testi; gerçek iPhone görsel testi yapılmadı.
+
 ## 18 Aralık 2026 — Kompakt ekipman ve envanter toparlama simgesi
 - Ekipman kutuları beş sütunlu çanta ızgarasıyla aynı genişlikte; üç ekipman sütunu ortalanır, dış çift çerçeve/padding kaldırılır, satırlar ve panel aralıkları sıkılaştırılır. Mevcut 5/5/4 dizilim ve siluetler korunur.
 - Eşyalarım başlığının sağında kapasite yanında 32px döngü simgesi; büyük Envanteri toparla butonu kaldırıldı. Aynı bagcompact işlemi ve erişilebilir etiket korunur; basışta simge döner.
