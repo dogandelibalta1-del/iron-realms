@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Talih Tılsımı ×2
+- Talih Tılsımı aktif ve envanterdeyken her canavar ganimetinin temel düşme ihtimali artık ×2 (önce ×1,5), üst sınır %100. Ganimet adedi ve madencilik etkilenmez. Önceden aktif tılsımlar da yeni oranı kullanır; fiyat, 30 gün, tek aktif kullanım ve stoklama kuralları değişmedi.
+- Elmas mağazası bilgi ekranında normal/aktif oran örnekleri (%10→%20, %5→%10, %1→%2, %0,1→%0,2, %0,01→%0,02), garanti olmadığı notu, sade kullanım ve süre metni. Satın alma ve envanter açıklaması güncellendi; Altın Kazma detayında da tekrar eden süre cümlesi kaldırıldı.
+- Build 2026121737. Kod testleri: aktif/pasif/kasa, %100 sınırı, mevcut aktif kayıt, stok ve örnek tablo.
+
 ## 17 Aralık 2026 — Premium ürün stoklama
 - Dört elmas ürünü için sahiplik kaynaklı satın alma sınırı kaldırıldı; aynı üründen istenen kadar (bakiye/yuva ve sayısal güvenlik sınırları içinde) alınabilir, yığın halinde saklanır. Onayda adet +/- ve 1/5/10 hızlı seçim. Her biri 500 elmas, toplam fiyat doğrulanır.
 - Her ürün için tek aktif kullanım, 30 gün; süre birikmez, bonuslar katlanmaz. Kazma ve tılsımın aktif örneği bag/vault/equipped konumuyla ayrı takip edilir; kısmi kasa transferinde önce pasif yedekler taşınır. Süre sonunda yalnızca aktif örnek silinir. Pasif yedekler korunur; eski kayıtların aktif konumu mevcut durumdan türetilir.
