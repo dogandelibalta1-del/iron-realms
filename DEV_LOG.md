@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Premium ürün stoklama
+- Dört elmas ürünü için sahiplik kaynaklı satın alma sınırı kaldırıldı; aynı üründen istenen kadar (bakiye/yuva ve sayısal güvenlik sınırları içinde) alınabilir, yığın halinde saklanır. Onayda adet +/- ve 1/5/10 hızlı seçim. Her biri 500 elmas, toplam fiyat doğrulanır.
+- Her ürün için tek aktif kullanım, 30 gün; süre birikmez, bonuslar katlanmaz. Kazma ve tılsımın aktif örneği bag/vault/equipped konumuyla ayrı takip edilir; kısmi kasa transferinde önce pasif yedekler taşınır. Süre sonunda yalnızca aktif örnek silinir. Pasif yedekler korunur; eski kayıtların aktif konumu mevcut durumdan türetilir.
+- Build 2026121736. Yerel kayıt; kod testleri ve eski kayıt uyumluluğu kontrol edildi.
+
 ## 17 Aralık 2026 — Yedek Çanta ve Kadim Kum Saati: tek aktif kullanım
 - Her iki ürün için aktif süre dolmadan yeniden aktivasyon yasak. Fazladan gün biriktirilemez; süre dolduktan sonra yeni kullanım 30 gün başlatır. Aktifken satın alınmış bir yedek eşya envanterde bekleyebilir; kullanılmaya çalışıldığında tüketilmez. İki farklı ürün birbirinden bağımsız çalışır.
 - Envanterde aktif süre ve pasif aktivasyon butonu, ürün bilgi ekranlarında yeni kural. Önceden kazanılmış süre korunur. Build 2026121735; kod testleri: süre sınırı, tüketim, tekrar aktivasyon, bağımsız ürünler ve mevcut bitiş tarihleri.
