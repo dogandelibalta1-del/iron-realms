@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Mobil NPC market fiyat yerleşimi
+- Kullanıcının ekran görüntüsünde büyük parşömen fiyatları yan yana taşıyordu. Satın alma kataloğu can potları, geliştirme parşömenleri ve maden taşları olmak üzere üç başlığa ayrıldı. Pot ve parşömenlerde beş sütun, altı maden taşında üç sütunlu iki sıra; fiyatlar ayrı küçük altın renkli alanlarda. 50K/200K/500K/1M/2,3M biçimi yalnız katalog görünümünde; K=bin, M=milyon açıklaması ve tam tutar erişilebilir ad/başlıkta, satın alma penceresinde tam birim fiyat ve toplam. Küçük ekran CSS'i ve bakiye/toplam alanlarında satır kırma eklendi. Oyun motoru, gerçek fiyatlar, alış/satış ve kayıtlar değişmedi.
+- Build 2026121713. JS sözdizimi, 16 ürünün üç kategoriye ayrılması, kısa/tam fiyat eşleşmesi, tüm ürünlerin iki adet satın alma toplamı, satın alma ve satış ekranı mock testleri başarılı. Gerçek iPhone ve Pages görünümü doğrulanmadı.
+
 ## 17 Aralık 2026 — İlk 30 seviye canavar güçleri ve NPC market fiyatları
 - Kullanıcı isteğiyle 24 görünür Sv.1–30 (30 dahil) canavarın mevcut atağı %50 artırıldı (en yakın tam sayı), defansı tam iki katına çıkarıldı. Sv.31+ ve dört liste dışı eski canavar, HP, XP, altın ve drop oranları değişmez.
 - NPC satın alma fiyatları: Sıradan/Gelişmiş/Nadir/Destansı/Efsanevi parşömen 50.000/200.000/500.000/1.000.000/2.300.000 altın; Yaşam Damlası/Özü/İksiri/Nektarı/Eliksiri 300/600/1.500/3.000/7.000 altın. Potların iyileştirme miktarları, geliştirme kuralları ve maden taşlarının fiyatları değişmedi. Mevcut NPC geri alış kuralı satış fiyatının %20'si olduğundan geri alış tutarları da otomatik olarak yükselir; oyuncu stoku ve altın bakiyesi korunur. Erken oyun ekonomisi ve yenilebilirlik henüz gerçek oynanışla ölçülmedi.
@@ -191,7 +195,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121712`. İlk 30 seviye canavar güçleri ve NPC market fiyatları; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121713`. Mobil NPC market fiyat yerleşimi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
