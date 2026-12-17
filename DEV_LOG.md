@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — 20 takının özgün görselleri
+- Kullanıcının onayladığı şeffaf 20 takı görseli, kaynakta tür sırasıyla dizilmiş 4×5 yerleşimden ayrı ayrı kırpılıp türler satırda, kalite sütunda olacak biçimde 5×4 atlas (1280×1024, hücre 256×256) olarak yeniden düzenlendi. iron-jewelry.webp (463050 bayt), görsel blob SHA 90ea51d5a0fb6b270891e0c375e24776f999b7d5. Dört satır yüzük/kolye/kemer/küpe; beş sütun sıradan→efsanevi. Ortak art() fonksiyonu üzerinden envanter, kuşanılan ekipman, eşya detay, drop, örs, katalog, kasa, market ve taş kırma ödülünde yeni görsel kullanılır. Diğer ekipmanın +5/+7/+9/+10 parıltısı takılara da uygulanır. Motor, item ID'leri, özellikler, kayıtlar ve ekonomi değişmedi.
+- Build 2026121723. Görsel atlası elle kontrol edildi; SHA doğrulandı. UI sözdizimi, 220 takı/seviye eşleştirmesi, 20 farklı hücre ve diğer 135 ekipmanın 0–10 görsel çıktılarının aynılığı test edildi. Canlı Pages ve iPhone görünümü doğrulanmadı.
+
 ## 17 Aralık 2026 — Canavar hasarında savunmaya bağlı azalan alt sınır
 - Yeni yüksek defans değerleri nedeniyle canavarların çoğu 1 hasara düşüyordu. Canavar hasarı max(1, atak-defans, round(atak²/(atak+8×defans))) olarak güncellendi. Önceki çıkarma hasarı hiçbir durumda azalmaz; savunma arttıkça kalan hasar da azalır. 8 katsayısı ilk denge tercihi. 100 seviye full +10 efsanevi karakterin 2804 defansına Kadim Hükümdar 1 yerine 108, Ruh Avcısı 1 yerine 46 hasar vurur. Oyuncunun saldırı formülü, karakter/item/canavar statları, kritik, XP, drop, pot fiyatları ve kayıtlar değişmez.
 - Build 2026121722. 320064 canavar/defans kombinasyonunda alt sınır, artan defansta artmayan hasar, eski hasarın korunması; 10 gerçek savaş turu, aktif kayıt ve tüm katalog eşitliği başarılı. Full +10 efsanevi Sv.100 karakter sabit kritiksiz ve drop'suz testte Kadim Hükümdarı 230 turda 16 büyük can potuyla yenebildi; sadece altın geliri pot maliyetini karşılamayabilir. Gerçek ekonomi/cihaz/Pages henüz doğrulanmadı.
@@ -233,7 +237,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121722`. Canavar hasarında savunmaya bağlı azalan alt sınır; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121723`. 20 takının özgün görselleri; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
