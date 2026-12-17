@@ -2,6 +2,12 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Madenler sadeleştirme, kazmalar ve elmas mağazası
+- Madenler ana panelinde Maden farmını başlat/durdur, aktif ilerleme ve sağ üst ? yardım düğmesi kaldı. Drop oranları ve kullanım bilgileri yardımda. Demir Kazma ücretsiz alma kaldırıldı; NPC marketten 100.000 altın, tek adet sahiplik. Önceden alınan kazmalar korunur.
+- Üst bakiye yanında Elmas Mağazası açan elmas düğmesi, ayrı elmas bakiyesi ve ilk ürün Altın Kazma eklendi. İlk fiyat tercihi 500 elmas; normal kayıt 0 elmas, ayrı test profilinde 10.000 elmas tamamlama. Gerçek para ödeme/IAP ve gerçek elmas alımı bağlı değil. Altın Kazma mevcut kazma görselinin altın renkli varyantı; ayrı item ID, çanta/kasa/kuşanma, savaş engeli ve aktif madencilikte değiştirme engeli. İki kazma arasında veya savaş silahına geçişte kayıp yok. Kazmalar NPC'ye satılmaz. Altın Kazma NPC'den alınamaz.
+- İlk denge: Ametist %1,3→%3,9; Yakut %0,55→%1,65; Kadim Altın %0,15→%0,45. Diğer taşlar %18/%7/%3; toplam %30→%34, boş %66. 60 saniye, 2 saat ve Mystica ödülleri aynı. Eski aktif madencilik ve ekipman korunur.
+- Build 2026121728. Motor/UI sözdizimi, fiyat ve para kontrolü, tek sahiplik, kazma değişimi, kasa, tam çanta, 12 taş düşme ve 2 boş kazı, eski aktif kayıt, yardım ve mağaza/kuşanma akışı testleri başarılı. Canlı cihaz/Pages, gerçek ödeme ve uzun vadeli ekonomi doğrulanmadı.
+
 ## 17 Aralık 2026 — Kadim Örs kompakt görünüm
 - Kullanıcının isteğiyle üstteki ITEM BASMA +10, parşömen sayısı, üç kutu başlığı ve yönlendirme yazıları kaldırıldı. Üç kare yuva envanterdeki beş sütunlu çantanın genişliğine göre boyutlandırıldı; simgeler ve + seviyesi görünür. Sadece Başarı, Maliyet ve sabit Yükselt düğmesi kalır. Sağ üst ? düğmesi kullanım, yanma riski, seçili eşya güç önizlemesi ve varsa test modu açıklamasını açar. İşlem sonucu simgesi/renk ve toast, seçim/iptal, parşömen ve altın maliyeti, başarı oranları, farm uyarısı ve teslim alma kuralları korunur. Oyun motoru değişmedi.
 - Build 2026121727. JS sözdizimi, üç yuva, sade metinler, yardım aç/kapat, modal kilidi, seçim, yükseltme ve teslim testleri başarılı. Gerçek iPhone görünümü ve Pages yayını doğrulanmadı.
@@ -255,7 +261,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121727`. Kadim Örs kompakt görünüm; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121728`. Madenler sadeleştirme, kazmalar ve elmas mağazası; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
