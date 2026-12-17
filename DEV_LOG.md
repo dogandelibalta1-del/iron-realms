@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Yedek Çanta ve Kadim Kum Saati: tek aktif kullanım
+- Her iki ürün için aktif süre dolmadan yeniden aktivasyon yasak. Fazladan gün biriktirilemez; süre dolduktan sonra yeni kullanım 30 gün başlatır. Aktifken satın alınmış bir yedek eşya envanterde bekleyebilir; kullanılmaya çalışıldığında tüketilmez. İki farklı ürün birbirinden bağımsız çalışır.
+- Envanterde aktif süre ve pasif aktivasyon butonu, ürün bilgi ekranlarında yeni kural. Önceden kazanılmış süre korunur. Build 2026121735; kod testleri: süre sınırı, tüketim, tekrar aktivasyon, bağımsız ürünler ve mevcut bitiş tarihleri.
+
 ## 17 Aralık 2026 — Altın Kazma ve Talih Tılsımı aktivasyonu
 - Her ikisi 500 elmas, satın alındığında pasif ve süresiz bekleyebilir; envanterde Aktifleştir butonu ile 30×24 saat başlar. Aktivasyon eşyayı tüketmez. Aktif Altın Kazma kuşanılabilir; pasif kazma kuşanılamaz ve madencilik başlatamaz. Aktif Talih Tılsımı envanterdeyken canavar drop oranını ×1,5 artırır; pasif veya kasadaki tılsım bonus vermez.
 - Aktif süre kasada ve çevrim dışıyken ilerler. Süre dolduğunda önceki silinme ve altın kazma madenciliğini durdurma kuralları korunur. Önceden satın alınmış ürünlerin mevcut bitiş tarihleri korunur; tekrar aktivasyon süreyi yenilemez. Elmas mağazası açıklamaları ve onay ekranı güncellendi.
