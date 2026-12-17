@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Kadim Örs sürükle bırak
+- Kadim Örs'te mobilde basılı tutarak, bilgisayarda sürükleyerek ekipman, uygun parşömen ve isteğe bağlı Kutsama Taşı kendi yuvasına bırakılır. Dolu yuvalar ve başarılı sonuç envantere geri sürüklenebilir. Tıklayarak seçim/teslim alma devam eder.
+- Yanlış yuvaya bırakma seçim yapmaz; yanlış kalite parşömen mevcut doğrulama uyarısını verir. Sürükleme malzeme tüketmez, yükseltmeyi başlatmaz. Aktif farm uyarısı korunur. Envanterde normal sürükle bırak/sıralama değişmedi.
+- Build 2026121808. JS sözdizimi ve sürükle bırak yönlendirme/uygunluk mock testleri. Fiziksel telefon testi yapılmadı.
+
 ## 18 Aralık 2026 — Kasa toplu tüm eşyalar ve aktif eşya kilidi
 - Kasa toplu seçimi artık ekipman, pot, parşömen, taş, kutu, kullanılmamış premium ürün ve diğer envanter yığınlarını kapsar. Yığınlar bütün olarak, ayrı premium kopyalar tek tek aktarılır; kasadan toplu alım da desteklenir. Satış seçimi değişmedi.
 - Aktif kazma/tılsım kasaya konulamaz (tekli ve toplu motor kilidi), tümünü seç bunları atlar; kuşanılmış ekipman zaten envanter aktarımına dahil değildir. Tüketilmiş Yedek Çanta/Kadim Kum Saati etkisi taşınamaz; kullanılmamış stokları aktarılabilir.
