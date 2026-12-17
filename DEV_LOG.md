@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Premium aktifleştirme butonu metni
+- Dört süreli premium ürünün envanter butonları tutarlı: kullanılabilirken "Aktifleştir", aynı tür aktifken kilitli "Süre dolunca kullanabilirsin". Altın Kazma ve Talih Tılsımı altındaki tekrarlanan kilit açıklaması kaldırıldı. Aktifleştirme kuralları değişmedi.
+- Build 2026121805; JS sözdizimi ve dört ürünün kilitli/açık buton metinleri kontrol edildi.
+
 ## 18 Aralık 2026 — Altın Kazma ve Talih Tılsımı ayrı yuvalar
 - Altın Kazma/Talih Tılsımı artık yığınlanmaz: her kopya ayrı envanter ve kasa yuvası kullanır. Aktif kopya işaretli, kullanılmamış kopyalarda Aktifleştir butonu görünür; aynı tür aktifken kilitli. Kuşanılmış kazma veya kasadaki aktif eşya da kilidi korur.
 - Eski kayıtların adetleri ve aktif süreleri korunur; eski yığınlar ayrı yuvalara açılır. Kapasiteyi aşan eski stok silinmez, taşınabilir. Yeni satın alım/kasa aktarımı kopya başına bir boş yuva ister. Aktif kazmayı kuşanma/çıkarma ve tek kopya kasa aktarımı buna göre düzenlendi. Süre sonunda yalnız aktif kopya silinir.
