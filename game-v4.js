@@ -235,6 +235,11 @@ for(const m of mobs)if(!m.legacy&&m.level>30){
  m.atk=Math.round(m.atk*115/100);
  m.def=Math.round(m.def*130/100);
 }
+// Strengthen all visible monsters through level 30, inclusive.
+for(const m of mobs)if(!m.legacy&&m.level<=30){
+ m.atk=Math.round(m.atk*150/100);
+ m.def*=2;
+}
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round((byId[i.id][k]||0)*(1+bonus[i.up]/100)):0;
@@ -242,7 +247,7 @@ const equippedRating=(s,k)=>[...new Set(Object.values(s.equip))].reduce((a,uid)=
 const atk=s=>cls(s).atk+(s.level-1)*3+equippedRating(s,'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+equippedRating(s,'def');
 const clampHp=s=>{s.hp=Math.min(s.hp,hpMax(s))};
 const log=(s,t)=>{s.logs.unshift(t);s.logs=s.logs.slice(0,16)};
-const scrollKeys=['stone','stone1','stone2','stone3','stone4'],scrollNames=['Sıradan','Gelişmiş','Nadir','Destansı','Efsanevi'],potionKeys=['hp','hp1','hp2','hp3','hp4'],potionSuffix=['Damlası','Özü','İksiri','Nektarı','Eliksiri'],potionAmount=[50,150,350,750,1500],potionPrices=[5,15,35,75,150],potions=Object.fromEntries(potionKeys.map((k,j)=>[k,{name:'Yaşam '+potionSuffix[j],stat:'hp',amount:potionAmount[j],price:potionPrices[j],sprite:j}])),supplyNames={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].name])),...Object.fromEntries(scrollKeys.map((k,j)=>[k,scrollNames[j]+' Geliştirme Parşömeni']))};
+const scrollKeys=['stone','stone1','stone2','stone3','stone4'],scrollNames=['Sıradan','Gelişmiş','Nadir','Destansı','Efsanevi'],potionKeys=['hp','hp1','hp2','hp3','hp4'],potionSuffix=['Damlası','Özü','İksiri','Nektarı','Eliksiri'],potionAmount=[50,150,350,750,1500],potionPrices=[300,600,1500,3000,7000],potions=Object.fromEntries(potionKeys.map((k,j)=>[k,{name:'Yaşam '+potionSuffix[j],stat:'hp',amount:potionAmount[j],price:potionPrices[j],sprite:j}])),supplyNames={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].name])),...Object.fromEntries(scrollKeys.map((k,j)=>[k,scrollNames[j]+' Geliştirme Parşömeni']))};
 const ores=[
 {key:'ore0',dropWeight:1800,name:'Kuvars Taşı',level:1,color:'#e0e5eb',gold:5,odds:[8,0,0,0,0]},
 {key:'ore1',dropWeight:700,name:'Zümrüt Taşı',level:15,color:'#43a66b',gold:20,odds:[5,3,0,0,0]},
@@ -307,7 +312,7 @@ function collectOre(s,now=Date.now()){const r=s.pendingOreReward;if(!r||now<r.re
 function advance(s,now=Date.now(),rng=Math.random){advanceMining(s,now,rng);if(s.farm&&s.pickaxeEquipped)stop(s,'Kazma ile savaş yapılamaz.');if(!s.farm)return;const end=Math.min(now,s.farm.end);let n=0;while(s.farm&&s.farm.next<=end&&n++<3600){s.farm.next+=step;turn(s,rng)}if(s.farm&&now>=s.farm.end)stop(s,'2 saatlik farm süresi doldu. Tekrar başlatmalısın.')}
 function cost(i){let r=byId[i.id],base=isJewelry(r)?r.atk+r.def+Math.ceil(r.hp/10):r.atk||r.def;return {gold:Math.ceil((base*2+20)*(i.up+1)**1.6),stone:1,scroll:scrollKeys[r.tier]}}
 function upgrade(s,uid,rng=Math.random){let i=entry(s,uid);if(!i||i.up>=10)return null;let p=cost(i);if(s.gold<p.gold||supplyCount(s,p.scroll)<1)return null;s.gold-=p.gold;changeSupply(s,p.scroll,-1);let ok=rng()*100<chances[i.up];if(ok){i.up++;log(s,byId[i.id].name+' +'+i.up+' · Başarılı')}else{for(const slot of Object.keys(s.equip))if(s.equip[slot]===uid)delete s.equip[slot];s.items=s.items.filter(x=>x.uid!==uid);log(s,byId[i.id].name+' +'+i.up+' · Yükseltme başarısız, eşya yandı!')}clampHp(s);return ok}
-const shopPrices={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].price])),stone:25,stone1:100,stone2:500,stone3:2500,stone4:10000,ore0:1,ore1:2,ore2:3,ore3:4,ore4:5,ore5:10};
+const shopPrices={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].price])),stone:50000,stone1:200000,stone2:500000,stone3:1000000,stone4:2300000,ore0:1,ore1:2,ore2:3,ore3:4,ore4:5,ore5:10};
 function sellPrice(i){const r=i&&byId[i.id];return r?Math.max(1,Math.floor((r.atk+r.def+(isJewelry(r)?Math.ceil(r.hp/10):0))*.2*(1+i.up*.15))):0}
 function sell(s,uid){let i=entry(s,uid);if(!i||!byId[i.id]||Object.values(s.equip).includes(uid))return false;s.gold+=sellPrice(i);s.items=s.items.filter(x=>x.uid!==uid);return true}
 function batchItems(s,uids,stored=false){if(!Array.isArray(uids)||!uids.length)return null;const ids=[...new Set(uids)],source=stored?s.vault:bagItems(s),items=ids.map(uid=>source.find(i=>i.uid===uid));return items.every(i=>i&&byId[i.id])?items:null}

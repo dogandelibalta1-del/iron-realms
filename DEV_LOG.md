@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — İlk 30 seviye canavar güçleri ve NPC market fiyatları
+- Kullanıcı isteğiyle 24 görünür Sv.1–30 (30 dahil) canavarın mevcut atağı %50 artırıldı (en yakın tam sayı), defansı tam iki katına çıkarıldı. Sv.31+ ve dört liste dışı eski canavar, HP, XP, altın ve drop oranları değişmez.
+- NPC satın alma fiyatları: Sıradan/Gelişmiş/Nadir/Destansı/Efsanevi parşömen 50.000/200.000/500.000/1.000.000/2.300.000 altın; Yaşam Damlası/Özü/İksiri/Nektarı/Eliksiri 300/600/1.500/3.000/7.000 altın. Potların iyileştirme miktarları, geliştirme kuralları ve maden taşlarının fiyatları değişmedi. Mevcut NPC geri alış kuralı satış fiyatının %20'si olduğundan geri alış tutarları da otomatik olarak yükselir; oyuncu stoku ve altın bakiyesi korunur. Erken oyun ekonomisi ve yenilebilirlik henüz gerçek oynanışla ölçülmedi.
+- Build 2026121712. JS çalışma, 24 hedef canavarda stat ve savaş/ödül testi, on ürün için tam fiyat, yetersiz bakiye, toplu alım ve geri satış testi, diğer stat/drop/katalog/XP/farm eşitliği, aktif kayıt ve Sv.1 boss erişimi başarılı. Canlı Pages ve cihaz doğrulanmadı.
+
 ## 17 Aralık 2026 — Donmuş Vadi HD canavar görselleri
 - Kullanıcının ürettiği dokuz görsel ayrı şeffaf 640×640 WebP dosyası olarak frozen-hd/frozen-0.webp–frozen-8.webp içine eklendi (toplam 1.468.632 bayt). Buz Kurdu, Donmuş Yarasa, Buzpençe Örümceği, Don İskeleti, Kar Trolü, Buz Devi, Kırağı Cadısı, Buzul Muhafızı, Donmuş Dev Golem ile mevcut sıralı sprite indeksleri eşleştirildi. Buz Ejderi görseli önceki üretimde çıkmadığından geçici mevcut ikon korunur; sonraki adım boss görseli. Liste ve savaş ekranı aynı monsterArt() işlevini kullanır. Diğer bölgeler, oyun motoru ve kayıtlar değişmez.
 - Build 2026121711. Dokuz görselin yerel görsel kontrolü, şeffaflık, Git blob SHA doğrulaması, JS sözdizimi, dokuz doğru eşleşme ve diğer canavar görünümünün değişmemesi testleri başarılı. Pages/gerçek cihaz görünümü doğrulanmadı.
@@ -186,7 +191,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121711`. Donmuş Vadi dokuz HD canavar görseli; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121712`. İlk 30 seviye canavar güçleri ve NPC market fiyatları; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
