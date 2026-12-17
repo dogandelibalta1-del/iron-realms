@@ -242,9 +242,9 @@ for(const m of mobs)if(!m.legacy&&m.level<=30){
 }
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
-// Common equipment gets fixed cumulative points on each existing positive stat.
-const commonUpgradeBonus=[0,2,4,6,8,12,16,22,28,38,48];
-const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>{const r=i&&byId[i.id],base=r?.[k]||0;if(!base)return 0;return r.tier===0?base+commonUpgradeBonus[i.up]:Math.round(base*(1+bonus[i.up]/100))};
+// Common and advanced equipment get fixed cumulative points on each existing positive stat.
+const commonUpgradeBonus=[0,2,4,6,8,12,16,22,28,38,48],advancedUpgradeBonus=[0,4,8,12,16,24,32,48,64,96,128];
+const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>{const r=i&&byId[i.id],base=r?.[k]||0;if(!base)return 0;return r.tier===0?base+commonUpgradeBonus[i.up]:r.tier===1?base+advancedUpgradeBonus[i.up]:Math.round(base*(1+bonus[i.up]/100))};
 const equippedRating=(s,k)=>[...new Set(Object.values(s.equip))].reduce((a,uid)=>a+rating(entry(s,uid),k),0);
 const atk=s=>cls(s).atk+(s.level-1)*3+equippedRating(s,'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+equippedRating(s,'def');
 const clampHp=s=>{s.hp=Math.min(s.hp,hpMax(s))};
