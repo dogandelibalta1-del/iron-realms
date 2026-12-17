@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Ekipman vücut dizilimi ve yuva simgeleri
+- Envanterde 12 gerçek ekipman yuvası 5/5/4 sütun düzenine alındı. Satırlar: Küpe 1 / Kafalık / Küpe 2; Kolye / Göğüslük / boş; Silah / Kemer / boş; Yüzük 2 / Pantolon / Yüzük 1; Kolluk / Ayaklık / yuva yok. Yüzük 1 bir sıra aşağı taşındı.
+- Boş gerçek yuvalara türlerine göre özgün soluk SVG siluetleri eklendi (kafalık, göğüslük, kemer, pantolon, ayaklık, kolluk, silah, kolye, yüzük, küpe). İki rezerv kutusu sadece görseldir; yeni kuşanma yuvası değildir. Kuşanılmış eşyanın gerçek görseli, tıklama ve altın çerçevesi korunur. Kazma, otomatik can potu ve çanta işlevleri değişmedi.
+- Build 2026121811. JS sözdizimi, 12 gerçek yuvanın eşsiz eşleşmesi, 2 rezerv yuva, boş/dolu görseller ve kazma mock testi.
+
 ## 18 Aralık 2026 — Karakter menüsü
 - Alt navigasyonda Kasa ile Profil arasına Karakter sekmesi eklendi; iki satırda 5+5 menü. Mevcut karakter paneli (isim, sınıf, seviye, XP, saldırı, savunma, toplam zafer, HP) yalnızca bu sekmede görünür ve canlı güncellenir. Kazma kuşanılıysa panelde kazma simgesi görünür.
 - Dünya ve Eşya ekranlarının üst karakter güç paneli kaldırıldı. Savaş ekranındaki gerekli can ve seviye göstergeleri, kuşanılan ekipman, aktif farm paneli ve Profil ayarları korunur. Oyun değerleri değişmedi.
