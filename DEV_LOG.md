@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — 30 üzeri canavar atak ve defansı yeniden artırıldı
+- Kullanıcı önceki artışın üzerine biraz daha artış istedi. 36 görünür Sv.30 üstü canavarın 2026121707 atak ve defans değerleri ek %20 artırıldı, en yakın tam sayıya yuvarlandı. Önceki kademeli artışlar korunur. Sv.1–30 ve eski liste dışı canavarlar, HP, XP, altın, droplar, ekipman, market ve farm kuralları değişmez. Seviye kilitleri açık kalır. Ek %20 başlangıç denge tercihi; gerçek oynanış/farm ve pot tüketimi henüz ölçülmedi.
+- Build 2026121708. JS çalışma, 36 hedef canavarın saldırı ve karşı saldırı turu, diğer özelliklerin eşitliği, boss üstünlüğü, katalog/market/XP eşitliği, aktif farm kaydı ve Sv.1 boss erişimi testleri başarılı. Canlı Pages ve cihaz doğrulanmadı.
+
 ## 17 Aralık 2026 — 30 üzeri canavar atak ve defans artışı
 - Kullanıcı 30 level üstü canavarların saldırı ve savunmasını artırmak istedi. 36 görünür canavarın mevcut atak/defans değerlerine Sv.31–49 +%25, Sv.50–69 +%40, Sv.70–89 +%60, Sv.90–100 +%80 uygulandı (en yakın tam sayı). Sv.30 dahil düşük seviyeler ve dört eski liste dışı mağara canavarı değişmez. HP, XP, altın, drop, karakter/ekipman değerleri, market, seviye kilitsiz erişim ve farm süreleri aynı. Bossların kendi bölgelerindeki atak ve defans üstünlüğü korunur. Artışlar kademeli başlangıç denge tercihi; gerçek farm süreleri ve pot tüketimi yeniden ölçülmedi.
 - Build 2026121707. JS çalışma, 36 hedef canavarın gerçek saldırı/karşı saldırı turu, diğer stat ve ödüllerin eşitliği, boss üstünlüğü, katalog/market/XP eşitliği, aktif kayıt ve Sv.1 boss erişimi testleri başarılı. Canlı Pages ve cihaz doğrulanmadı.
@@ -170,7 +174,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121707`. 30 üzeri canavar atak ve defansı artırıldı; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121708`. 30 üzeri canavar atak ve defansı yeniden artırıldı; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
