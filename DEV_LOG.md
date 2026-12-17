@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Yedek Çanta
+- Elmas mağazasında 500 elmasa Yedek Çanta; envanterdeki Aktifleştir butonu ile tüketilir ve 30×24 saatlik +40 yuva açılır. Satın almak süreyi başlatmaz. Bir defada bir kullanılmamış çanta; yeniden aktifleştirme mevcut süreye 30 gün ekler, üçüncü sayfa açılmaz.
+- İkinci sayfa süre dolunca yeni eşya ve yığın artışına kapalı; mevcut eşyalar silinmez ve kuşanma/satma/kasaya taşıma mümkün kalır. İlk 40 yuvadaki boş alanlar kullanılabilir. Kalıcı slot düzeni eski kayıtları korur; kapasite kontrolleri farm, market, kasa, Mystica, ekipman ve toplu işlemlerde uygulanır. İkinci sayfa süresi ve sayfa okları gösterilir; özgün deri çanta SVG'si eklendi.
+- Build 2026121730. Yerel kayıt ve zaman altyapısı kullanılır; gerçek ödeme veya sunucu doğrulaması yok.
+
 ## 17 Aralık 2026 — 30 günlük premium ürünler
 - Kullanıcı onayı: Altın Kazma ve yeni Talih Tılsımı 500 elmas, satın alımdan itibaren 30×24 saat. Tılsım çantadayken tüm canavar dropları ×1,5 (en fazla %100); kasada pasif, madencilik etkilenmez. İki ürünün süresi kasada/çevrim dışı da geçer, kopya alım engelli. Süre dolunca çanta/kasa/kuşanılı altın kazma silinir, kazma ile aktif maden durur. Eski altın kazma sahipleri ilk göçten itibaren 30 gün alır. Çevrim dışı farm tick'leri kendi zamanında değerlendirilir; zaman geri alma için kayıtlı en büyük zaman kullanılır, yerel kayıt manipülasyonu tam engellenemez.
 - Elmas mağazası iki ürünlü düzen, özgün basit tılsım SVG, kalan süre eşya ayrıntıları ve mağazada; canavar drop listesinde etkili oranlar. Talep edilen mevcut yerel karaktere tek seferlik 50.000 elmas ekleyen göç, normal kayıt ve cihaz işaretiyle sınırlı. Açık metin kullanıcı adı depoya yazılmadı; isim eşleştirme gerçek kimlik doğrulaması değildir. Gerçek ödeme ve merkezi hesap yok.
