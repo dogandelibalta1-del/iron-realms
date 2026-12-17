@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Mystica tek yuva ve yardım düğmesi
+- Kullanıcının isteğiyle Taş Kır/Sandık Aç sekmeleri ve yuva altındaki sürükleme açıklaması kaldırıldı. Altı taş ve üç sandık aynı 40 yuvalı çantada eşzamanlı seçilebilir. Tek yuva malzeme türünü otomatik algılar; taş için Kır, sandık için Aç, boşken pasif İşle düğmesi gösterilir. Seçim dokunma ve mevcut sürükle-bırak ile yapılır. İşlem panelinin sağ üstündeki ? düğmesi kısa açıklama penceresi açar; arka plan, Kapat, X ve Escape ile kapanabilir. Bekleyen ödül kilidi, 5 saniye, ödül alma, mevcut kayıtlar ve tüm motor/ödül/drop kuralları korunur.
+- Build 2026121726. JS sözdizimi, dokuz malzemenin ortak çantada seçimi, dinamik düğme, iptal, doğru motor çağrısı, bekleyen ödül kilidi ve teslim, yardım açma/kapatma testleri başarılı. Gerçek iPhone ve dokunmatik sürükleme/Pages yayını doğrulanmadı.
+
 ## 17 Aralık 2026 — Mystica ortak taş/sandık menüsü
 - Kullanıcı Mystica adını seçti ve taşların/sandıkların yalnızca burada açılmasını istedi. Eski Taş Kırma menüsünün adı, navigasyonu ve Madenler bağlantısı Mystica oldu. Taş Kır/Sandık Aç sekmeleri, mevcut ortak sürükle-bırak yuvası ve gerçek 40 çanta yuvası kullanılır. Seçili sekmenin malzemeleri kullanılabilir, diğerleri pasif. Envanter kutu detayında doğrudan açma kaldırıldı; yalnızca oran ve Mystica bilgisi gösterilir. Kasa aktarımı korunur.
 - Sandıklar da mevcut taş işleme gibi 5 saniye açılış animasyonu, ardından Ödülü Al ile teslim edilir. Ortak pendingOreReward kaydı hem taş hem kutu için tek bekleyen ödülü tutar; sekme değiştirme/yeniden açma engeli, yeniden yükleme sonrası ödülün korunması, dolu çantada kayıpsız işlem ve eski taş ödülleri korunur. Tüm drop, sınıf, kalite ve ödül oranları aynıdır. Offline sistem değişmez.
@@ -247,7 +251,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121725`. Mystica ortak taş/sandık menüsü; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121726`. Mystica tek yuva ve yardım düğmesi; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
