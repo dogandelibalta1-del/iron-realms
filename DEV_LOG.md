@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — 30 günlük premium ürünler
+- Kullanıcı onayı: Altın Kazma ve yeni Talih Tılsımı 500 elmas, satın alımdan itibaren 30×24 saat. Tılsım çantadayken tüm canavar dropları ×1,5 (en fazla %100); kasada pasif, madencilik etkilenmez. İki ürünün süresi kasada/çevrim dışı da geçer, kopya alım engelli. Süre dolunca çanta/kasa/kuşanılı altın kazma silinir, kazma ile aktif maden durur. Eski altın kazma sahipleri ilk göçten itibaren 30 gün alır. Çevrim dışı farm tick'leri kendi zamanında değerlendirilir; zaman geri alma için kayıtlı en büyük zaman kullanılır, yerel kayıt manipülasyonu tam engellenemez.
+- Elmas mağazası iki ürünlü düzen, özgün basit tılsım SVG, kalan süre eşya ayrıntıları ve mağazada; canavar drop listesinde etkili oranlar. Talep edilen mevcut yerel karaktere tek seferlik 50.000 elmas ekleyen göç, normal kayıt ve cihaz işaretiyle sınırlı. Açık metin kullanıcı adı depoya yazılmadı; isim eşleştirme gerçek kimlik doğrulaması değildir. Gerçek ödeme ve merkezi hesap yok.
+- Build 2026121729. Satın alma, kasa, süre sınırı, aktif maden, eski kayıt, zaman geri alma, gerçek canavar drop'u, dolu çanta ve tek seferlik yerel elmas ekleme testleri başarılı. Gerçek iPhone/Pages ve uzun vadeli denge doğrulanmadı.
+
 ## 17 Aralık 2026 — Madenler sadeleştirme, kazmalar ve elmas mağazası
 - Madenler ana panelinde Maden farmını başlat/durdur, aktif ilerleme ve sağ üst ? yardım düğmesi kaldı. Drop oranları ve kullanım bilgileri yardımda. Demir Kazma ücretsiz alma kaldırıldı; NPC marketten 100.000 altın, tek adet sahiplik. Önceden alınan kazmalar korunur.
 - Üst bakiye yanında Elmas Mağazası açan elmas düğmesi, ayrı elmas bakiyesi ve ilk ürün Altın Kazma eklendi. İlk fiyat tercihi 500 elmas; normal kayıt 0 elmas, ayrı test profilinde 10.000 elmas tamamlama. Gerçek para ödeme/IAP ve gerçek elmas alımı bağlı değil. Altın Kazma mevcut kazma görselinin altın renkli varyantı; ayrı item ID, çanta/kasa/kuşanma, savaş engeli ve aktif madencilikte değiştirme engeli. İki kazma arasında veya savaş silahına geçişte kayıp yok. Kazmalar NPC'ye satılmaz. Altın Kazma NPC'den alınamaz.
@@ -261,7 +266,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121728`. Madenler sadeleştirme, kazmalar ve elmas mağazası; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121729`. 30 günlük premium ürünler; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
