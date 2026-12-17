@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Nadir ekipman sabit geliştirme artışları
+- Kullanıcının belirlediği +1–+4 her aşama +6, +5–+6 +12, +7–+8 +24, +9–+10 +48 puan artışı tüm 31 nadir ekipmana (12 silah, 15 zırh, 4 ortak takı) uygulandı. Mevcut pozitif atak/defans/HP özelliğine [0,6,12,18,24,36,48,72,96,144,192] toplam puan eklenir; olmayan stat eklenmez. Sınıflar arası eşdeğer ekipman gücü korunur. Sıradan, gelişmiş, destansı ve efsanevi itemler, +0 güçler, başarı oranı, geliştirme maliyeti, NPC fiyatları ve canavarlar değişmez. Mevcut + seviyeleri ve kayıtları korunur, yeni güçler otomatik uygulanır. Destansı ve efsanevi itemlerde eski yüzdelik gelişim devam eder; kalite dengesi sonraki aşamada ele alınmalı.
+- Build 2026121717. 5115 stat ve sınıf eşitliği kontrolü, 31 nadir ekipmanda 310 başarılı yükseltme ve kuşanılmış karakter gücü, +10 sınırı, katalog ve ekonomi eşitliği, mevcut +8 ekipmanlı aktif kayıt testi başarılı. Canlı Pages/cihaz ve gerçek savaş dengesi doğrulanmadı.
+
 ## 17 Aralık 2026 — Gelişmiş ekipman sabit geliştirme artışları
 - Kullanıcının onayladığı +1–+4 her aşama +4, +5–+6 +8, +7–+8 +16, +9–+10 +32 puan artışı tüm 31 gelişmiş ekipmana (12 silah, 15 zırh, 4 ortak takı) uygulandı. Mevcut pozitif atak/defans/HP özelliğine [0,4,8,12,16,24,32,48,64,96,128] toplam puan eklenir; olmayan stat eklenmez. Sınıflar arası eşdeğer ekipman gücü korunur. Sıradan ve diğer üç kalite, +0 güçler, başarı oranı, geliştirme maliyeti, NPC fiyatları ve canavarlar değişmez. Mevcut + seviyeleri ve kayıtları korunur, yeni güçler otomatik uygulanır. Nadir ve üzeri itemlerde eski yüzdelik gelişim sürdüğü için kalite dengesi sonraki aşamada ele alınmalı.
 - Build 2026121716. 5115 stat ve sınıf eşitliği kontrolü, 31 gelişmiş ekipmanda 310 başarılı yükseltme ve kuşanılmış karakter gücü, +10 sınırı, katalog ve ekonomi eşitliği, mevcut +8 ekipmanlı aktif kayıt testi başarılı. Canlı Pages/cihaz ve gerçek savaş dengesi doğrulanmadı.
@@ -208,7 +212,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121716`. Gelişmiş ekipman sabit geliştirme artışları; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121717`. Nadir ekipman sabit geliştirme artışları; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
