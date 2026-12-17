@@ -317,16 +317,16 @@ function unequipPickaxe(s){if(!s.pickaxeEquipped||s.mining||!canAddSupply(s,pick
 function startMining(s,now=Date.now()){if(s.farm||s.mining||!s.pickaxeEquipped)return false;s.mining={key:'mine',next:now+miningStep,end:now+session,attempts:0,found:0,missed:0};return true}
 function stopMining(s,reason='Madencilik durduruldu.'){if(!s.mining)return false;s.miningHistory={...s.mining,reason};s.mining=null;return true}
 function advanceMining(s,now=Date.now(),rng=Math.random){const m=s.mining;if(!m)return;if(s.farm||!s.pickaxeEquipped){stopMining(s,'Kazma gerekli.');return}const end=Math.min(now,m.end);let n=0;while(m.next<=end&&n++<120){m.next+=miningStep;m.attempts++;let roll=Math.floor(rng()*10000);for(const o of ores){if(roll<o.dropWeight){if(addSupply(s,o.key,1))m.found++;else m.missed++;break}roll-=o.dropWeight;}}if(now>=m.end)stopMining(s,'2 saatlik maden farmı tamamlandı.')}
-function openChest(s,key,rng=Math.random){
+function openChest(s,key,rng=Math.random,now=Date.now()){
+ if(s.pendingOreReward)return {error:'Önce bekleyen ödülü al.'};
  if(!chestKeys.includes(key)||supplyCount(s,key)<1)return {error:'Envanterinde bu kutu yok.'};
  if(supplyCount(s,key)>1&&bagUsed(s)>=bagLimit)return {error:'Envanterinde ödül için boş yuva aç.'};
  const c=chests[key];let roll=rng()*100,tier=c.odds.findLastIndex(v=>v>0);
  for(let j=0;j<c.odds.length;j++){if(roll<c.odds[j]){tier=j;break}roll-=c.odds[j]}
  const pool=catalog.filter(r=>r.tier===tier&&(r.cls===s.cls||r.cls==='all')),r=pool[Math.max(0,Math.min(pool.length-1,Math.floor(rng()*pool.length)))];
  if(!r)return {error:'Ödül bulunamadı.'};
- changeSupply(s,key,-1);const it=add(s,r.id);
- if(!it){changeSupply(s,key,1);return {error:'Envanterinde boş yuva yok.'};}
- log(s,'Ganimet: '+c.name+' → '+r.name+' +0');return {ok:true,item:it,tier};
+ changeSupply(s,key,-1);
+ s.pendingOreReward={kind:'item',id:r.id,tier,chest:key,readyAt:now+5000};return {ok:true};
 }
 function breakOre(s,key,rng=Math.random,now=Date.now()){if(s.pendingOreReward)return {error:'Önce bekleyen ödülü al.'};const o=ores.find(x=>x.key===key),n=o?supplyCount(s,key):0;if(!o||n<1)return {error:'Envanterinde bu taş yok.'};if(n>1&&bagUsed(s)>=bagLimit)return {error:'Envanterinde ödül için boş yuva aç.'};
 let roll=rng()*o.odds.reduce((a,b)=>a+b,0),tier=o.odds.findLastIndex(v=>v>0);for(let j=0;j<5;j++){if(roll<o.odds[j]){tier=j;break}roll-=o.odds[j]}
