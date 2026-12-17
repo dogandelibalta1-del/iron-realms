@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Altın Kazma ve Talih Tılsımı aktivasyonu
+- Her ikisi 500 elmas, satın alındığında pasif ve süresiz bekleyebilir; envanterde Aktifleştir butonu ile 30×24 saat başlar. Aktivasyon eşyayı tüketmez. Aktif Altın Kazma kuşanılabilir; pasif kazma kuşanılamaz ve madencilik başlatamaz. Aktif Talih Tılsımı envanterdeyken canavar drop oranını ×1,5 artırır; pasif veya kasadaki tılsım bonus vermez.
+- Aktif süre kasada ve çevrim dışıyken ilerler. Süre dolduğunda önceki silinme ve altın kazma madenciliğini durdurma kuralları korunur. Önceden satın alınmış ürünlerin mevcut bitiş tarihleri korunur; tekrar aktivasyon süreyi yenilemez. Elmas mağazası açıklamaları ve onay ekranı güncellendi.
+- Build 2026121734; JS sözdizimi, pasif bekleme, aktivasyon, kuşanma, drop, kasa, çevrim dışı bitiş ve eski kayıt testleri.
+
 ## 17 Aralık 2026 — Kompakt Elmas Mağazası
 - NPC market düzenine uygun tek sırada dört küçük ürün kutusu: yalnızca eşya görseli, adı ve elmas fiyatı. Ürün açıklamaları ve süre bilgileri ana listeden kaldırıldı.
 - Her ürünün sağ üstünde bağımsız soru işareti. Ürün satın alınamasa bile detay açılır; tüm etkiler, kullanım şekli, 30 günlük süre başlangıcı/bitişi, aktiflik, kalan süre ve sahiplik gösterilir. Soru işareti satın alma başlatmaz; ürün kutusu önceki onay akışını açar. NPC market değişmedi.
