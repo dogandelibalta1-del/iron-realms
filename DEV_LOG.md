@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Kompakt Elmas Mağazası
+- NPC market düzenine uygun tek sırada dört küçük ürün kutusu: yalnızca eşya görseli, adı ve elmas fiyatı. Ürün açıklamaları ve süre bilgileri ana listeden kaldırıldı.
+- Her ürünün sağ üstünde bağımsız soru işareti. Ürün satın alınamasa bile detay açılır; tüm etkiler, kullanım şekli, 30 günlük süre başlangıcı/bitişi, aktiflik, kalan süre ve sahiplik gösterilir. Soru işareti satın alma başlatmaz; ürün kutusu önceki onay akışını açar. NPC market değişmedi.
+- Build 2026121733; sözdizimi ve dört ürünün katalog/detay işlevleri, pasif buton ve onay akışı test edildi. Telefon üzerinde görsel kontrol yapılmadı.
+
 ## 17 Aralık 2026 — Market satın alma onayı
 - NPC marketinde mevcut adet seçimi ve toplam fiyat ekranından sonra ayrı son onay açılır. Elmas mağazasındaki dört ürün de doğrudan harcama yerine son onayı açar.
 - Ürün, adet, toplam tutar, mevcut ve satın alma sonrası bakiye; elmas ürünlerinin süre başlangıcı gösterilir. Onayla dışında alım yapılmaz. Vazgeç, kapatma veya arka plana dokunma işlemi iptal eder; NPC adet seçimi korunur. Onay sırasında fiyat, bakiye, ürün sahipliği ve kapasite tekrar kontrol edilir. NPC satış akışı değişmez.
