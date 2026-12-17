@@ -7,7 +7,7 @@ const slots={weapon:'Silah',head:'Kafalık',chest:'Göğüslük',legs:'Pantolon'
 const catalog=[];
 for(const [c,names] of Object.entries(weaponNames)){names.forEach((name,i)=>catalog.push({id:(c==='warrior'?'sword':c==='archer'?'bow':'staff')+String(i+1).padStart(2,'0'),name,cls:c,slot:'weapon',level:levels[i],atk:powers[i],def:0,tier:Math.floor(i/4),sprite:i,icon:classes[c].icon}));}
 const armorLevels=[1,15,35,60,85],armorNames={warrior:['Keten','Demir','Çelik','Ejderha','Kadim Muhafız'],archer:['Bez','Avcı Derisi','Gölge','Fırtına','Kadim Avcı'],mage:['Keten','Çırak','Rün','Kristal','Kadim Bilge']};
-for(const c of Object.keys(classes))for(let t=0;t<5;t++)for(const [slot,name] of Object.entries(slots)){if(slot==='weapon')continue;catalog.push({id:c+'-'+t+'-'+slot,name:armorNames[c][t]+' '+name,cls:c,slot,level:armorLevels[t],atk:0,def:Math.max(1,Math.round([2,8,20,45,90][t]*({warrior:1.2,archer:1,mage:.8}[c])*({chest:1.5,legs:1.2,head:1,arms:.7,feet:.6}[slot]))),tier:t,icon:slotIcons[slot]});}
+for(const c of Object.keys(classes))for(let t=0;t<5;t++)for(const [slot,name] of Object.entries(slots)){if(slot==='weapon')continue;catalog.push({id:c+'-'+t+'-'+slot,name:armorNames[c][t]+' '+name,cls:c,slot,level:armorLevels[t],atk:0,def:Math.max(1,Math.round([2,8,20,45,90][t]*1.2*({chest:1.5,legs:1.2,head:1,arms:.7,feet:.6}[slot]))),tier:t,icon:slotIcons[slot]});}
 // Shared accessories: catalogue type is separate from the actual equipped position.
 const jewelrySlots={ring:['ring1','ring2'],necklace:['necklace'],belt:['belt'],earring:['earring1','earring2']};
 const jewelryNames={ring:['Demir Halka','Savaşçı Yüzüğü','Kan Taşı Yüzüğü','Lanetli Mühür','Kıyamet Yüzüğü'],necklace:['Kurt Dişi Kolyesi','Yaşam Kolyesi','Kristal Kalp Kolyesi','Ejderha Kalbi','Ebediyet Kolyesi'],belt:['Avcı Kemeri','Muhafız Kemeri','Runik Kemer','Kara Demir Kemeri','Hükümdar Kemeri'],earring:['Bronz Küpe','Mercan Küpe','Gece Küpesi','Hayalet Küpesi','Kadim Ruh Küpesi']};
@@ -242,7 +242,9 @@ for(const m of mobs)if(!m.legacy&&m.level<=30){
 }
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
-const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round((byId[i.id][k]||0)*(1+bonus[i.up]/100)):0;
+// Common equipment gets fixed cumulative points on each existing positive stat.
+const commonUpgradeBonus=[0,2,4,6,8,12,16,22,28,38,48];
+const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>{const r=i&&byId[i.id],base=r?.[k]||0;if(!base)return 0;return r.tier===0?base+commonUpgradeBonus[i.up]:Math.round(base*(1+bonus[i.up]/100))};
 const equippedRating=(s,k)=>[...new Set(Object.values(s.equip))].reduce((a,uid)=>a+rating(entry(s,uid),k),0);
 const atk=s=>cls(s).atk+(s.level-1)*3+equippedRating(s,'atk'),def=s=>cls(s).def+Math.floor((s.level-1)*1.4)+equippedRating(s,'def');
 const clampHp=s=>{s.hp=Math.min(s.hp,hpMax(s))};
