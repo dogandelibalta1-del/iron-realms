@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Ekipman ve çanta görselleri ortalama
+- Kuşanılan ekipman ve çanta kutularındaki görsel alanı kutunun merkezinde, her kenardan eşit %5 pay ile sabitlendi. Sprite kesitleri ve oranları, + seviyesi/aktif onay köşe işaretleri korunur; boş yuva siluetleri de merkezlenir. Dizilim ve kutu boyutları değişmedi.
+- Build 2026121814. CSS seçici ve yapı kontrolü; fiziksel iPhone testi yok. Sprite dosyalarının kendi içindeki şeffaf boşluklar değiştirilmedi.
+
 ## 18 Aralık 2026 — Karakter ekranı taşma düzenlemesi
 - Eşya ekranının altındaki "Kasayı aç" kısayolu kaldırıldı; Kasa alt menüden erişilebilir.
 - Karakter kartı yeniden düzenlendi: sınıf/seviye ve ad, sabit ölçülü ekipman simgesi, ayrı tam genişlik XP/HP çubukları, iki sütun saldırı/savunma ve tam genişlik toplam zafer. Uzun ad/sayılar sarılır; min-width ve responsive grid ile yatay taşma engellenir. Türkçe sayı biçimi ve canlı güncelleme korunur.
