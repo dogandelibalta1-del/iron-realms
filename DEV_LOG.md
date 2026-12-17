@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Kompakt ekipman ve envanter toparlama simgesi
+- Ekipman kutuları beş sütunlu çanta ızgarasıyla aynı genişlikte; üç ekipman sütunu ortalanır, dış çift çerçeve/padding kaldırılır, satırlar ve panel aralıkları sıkılaştırılır. Mevcut 5/5/4 dizilim ve siluetler korunur.
+- Eşyalarım başlığının sağında kapasite yanında 32px döngü simgesi; büyük Envanteri toparla butonu kaldırıldı. Aynı bagcompact işlemi ve erişilebilir etiket korunur; basışta simge döner.
+- Build 2026121812. JS sözdizimi ve işlev bağlantısı kontrolü; fiziksel telefon testi yok.
+
 ## 18 Aralık 2026 — Ekipman vücut dizilimi ve yuva simgeleri
 - Envanterde 12 gerçek ekipman yuvası 5/5/4 sütun düzenine alındı. Satırlar: Küpe 1 / Kafalık / Küpe 2; Kolye / Göğüslük / boş; Silah / Kemer / boş; Yüzük 2 / Pantolon / Yüzük 1; Kolluk / Ayaklık / yuva yok. Yüzük 1 bir sıra aşağı taşındı.
 - Boş gerçek yuvalara türlerine göre özgün soluk SVG siluetleri eklendi (kafalık, göğüslük, kemer, pantolon, ayaklık, kolluk, silah, kolye, yüzük, küpe). İki rezerv kutusu sadece görseldir; yeni kuşanma yuvası değildir. Kuşanılmış eşyanın gerçek görseli, tıklama ve altın çerçevesi korunur. Kazma, otomatik can potu ve çanta işlevleri değişmedi.
