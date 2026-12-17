@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Kutsama Taşı
+- Elmas mağazası: 10 taş/paket, 500 elmas; paket adedi seçilebilir, onayla alınır. Taşlar yığınlanabilir ve kasaya konabilir; süre sınırı yok. Mor kristal SVG, beşinci kompakt mağaza ürünü, soru işaretinde gerçek oran tablosu.
+- Kadim Örs üç girdi yuvası (eşya/parşömen/isteğe bağlı Kutsama Taşı), mevcut sonuç yuvası ve tek yardım butonu. Taş seçilirse başarı oranı ×1,25 (en fazla %100), bir denemede 1 taş tüketilir (başarı/başarısızlık). Taş zorunlu değil; maliyet ve eşya yanması değişmedi. Seçim iptali tüketmez.
+- Build 2026121802; motor satın alma, stok, yükseltme sınırları, taşlı/taşsız deneme, eski kayıt ve sözdizimi testleri.
+
 ## 18 Aralık 2026 — Yüksek seviye yükseltme dengesi
 - Kullanıcı +6 sonrasındaki başarı ihtimallerini düşürmek istedi. +0→+6 aynı; +6→+7 %35→%25, +7→+8 %25→%15, +8→+9 %15→%8, +9→+10 %10→%5. Kadim Örs mevcut motor oranlarını gösterir. Eşyanın yanması, maliyetler, mevcut eşya seviyeleri ve test modu değişmedi. Kutsama Taşı henüz eklenmedi.
 - Build 2026121801. Sözdizimi ve her yükseltme seviyesinin başarı/başarısızlık sınırı test edildi.
