@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Kadim Kum Saati
+- Elmas mağazasında 500 elmas; satın alındığında envantere gelir, süre başlamaz. Aktifleştir butonu eşyayı tüketir; 30×24 saat boyunca yeni canavar ve maden farmı 2 yerine 5 saat sürer. Yeniden aktivasyon mevcut süreye 30 gün ekler; kullanılmamış bir kopya sınırı (kasa dahil). Etkinleştirmeden önce başlamış farmın süresi değişmez; 5 saatlik başlamış farm premium süresi dolduğunda kendi süresini tamamlar. Can bitmesi, kazma süresi, manuel durdurma gibi mevcut bitiş koşulları korunur.
+- Çevrim dışı işlem üst sınırları 9.000 savaş turu / 300 kazı; normal süre 2 saat. Farm düğmeleri, yardım, süre sonu mesajları ve kalan premium süre dinamik. Mor kumlu altın çerçeveli kum saati SVG. Build 2026121731. Yerel saat ve kayıt kullanılır; merkezi doğrulama yok.
+- Testler: JS sözdizimi, satın alma ve aktivasyon, 2/5 saat başlangıç, çevrim dışı 9.000 tur/300 kazı, süre sonu, yenileme ve eski kayıt göçü.
+
 ## 17 Aralık 2026 — Yedek Çanta
 - Elmas mağazasında 500 elmasa Yedek Çanta; envanterdeki Aktifleştir butonu ile tüketilir ve 30×24 saatlik +40 yuva açılır. Satın almak süreyi başlatmaz. Bir defada bir kullanılmamış çanta; yeniden aktifleştirme mevcut süreye 30 gün ekler, üçüncü sayfa açılmaz.
 - İkinci sayfa süre dolunca yeni eşya ve yığın artışına kapalı; mevcut eşyalar silinmez ve kuşanma/satma/kasaya taşıma mümkün kalır. İlk 40 yuvadaki boş alanlar kullanılabilir. Kalıcı slot düzeni eski kayıtları korur; kapasite kontrolleri farm, market, kasa, Mystica, ekipman ve toplu işlemlerde uygulanır. İkinci sayfa süresi ve sayfa okları gösterilir; özgün deri çanta SVG'si eklendi.
