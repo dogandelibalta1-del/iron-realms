@@ -230,6 +230,11 @@ for(const m of mobs)if(!m.legacy&&m.level>30){
  m.atk=Math.round(m.atk*120/100);
  m.def=Math.round(m.def*120/100);
 }
+// Further late-game balance: defense grows faster than attack.
+for(const m of mobs)if(!m.legacy&&m.level>30){
+ m.atk=Math.round(m.atk*115/100);
+ m.def=Math.round(m.def*130/100);
+}
 const chances=[100,95,85,75,65,50,35,25,15,10],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,step=2000;
 const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+(s.level-1)*cls(s).growth+equippedRating(s,'hp'),xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>i?Math.round((byId[i.id][k]||0)*(1+bonus[i.up]/100)):0;
