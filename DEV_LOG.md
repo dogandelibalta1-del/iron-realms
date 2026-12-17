@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Altın Kazma bilgi ekranı
+- Altın Kazma detayında altı maden için Demir Kazma ve Altın Kazma gerçek kazı oranlarını oyun motorundan dinamik karşılaştıran tablo eklendi. Ametist %1,3 → %3,9; Yakut %0,55 → %1,65; Kadim Altın Taş %0,15 → %0,45. Kuvars %18, Zümrüt %7, Safir %3 değişmez.
+- Açıklama, aktifleştirme/kuşanma, 30 günlük süre, tek aktif kullanım ve garanti olmadığı notu sadeleştirildi. Kazı motoru, fiyat ve bonus değişmedi.
+- Build 2026121738; JS sözdizimi ve dinamik oran tablosu test edildi.
+
 ## 17 Aralık 2026 — Talih Tılsımı ×2
 - Talih Tılsımı aktif ve envanterdeyken her canavar ganimetinin temel düşme ihtimali artık ×2 (önce ×1,5), üst sınır %100. Ganimet adedi ve madencilik etkilenmez. Önceden aktif tılsımlar da yeni oranı kullanır; fiyat, 30 gün, tek aktif kullanım ve stoklama kuralları değişmedi.
 - Elmas mağazası bilgi ekranında normal/aktif oran örnekleri (%10→%20, %5→%10, %1→%2, %0,1→%0,2, %0,01→%0,02), garanti olmadığı notu, sade kullanım ve süre metni. Satın alma ve envanter açıklaması güncellendi; Altın Kazma detayında da tekrar eden süre cümlesi kaldırıldı.
