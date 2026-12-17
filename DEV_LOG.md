@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Aktif farm paneli görünürlüğü
+- Üstteki otomatik savaş/maden farmı paneli yalnızca Dünya ve Madenler menülerinde gösterilir. Diğer menülerde boş panel bırakmadan gizlenir. Farmın motoru, kayıt, zamanlayıcı ve durdurma işlemleri değişmedi.
+- Build 2026121803. Tüm menülerde savaş/maden/boş farm paneli görünürlük testi ve JS sözdizimi başarılı.
+
 ## 18 Aralık 2026 — Kutsama Taşı
 - Elmas mağazası: 10 taş/paket, 500 elmas; paket adedi seçilebilir, onayla alınır. Taşlar yığınlanabilir ve kasaya konabilir; süre sınırı yok. Mor kristal SVG, beşinci kompakt mağaza ürünü, soru işaretinde gerçek oran tablosu.
 - Kadim Örs üç girdi yuvası (eşya/parşömen/isteğe bağlı Kutsama Taşı), mevcut sonuç yuvası ve tek yardım butonu. Taş seçilirse başarı oranı ×1,25 (en fazla %100), bir denemede 1 taş tüketilir (başarı/başarısızlık). Taş zorunlu değil; maliyet ve eşya yanması değişmedi. Seçim iptali tüketmez.
