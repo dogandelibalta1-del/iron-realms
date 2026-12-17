@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Envanter toparlama
+- Envanterin Tümü, Sınıfım, Silah, Zırh, Takı ve Kuşanılı filtreleri kaldırıldı; tek "Envanteri toparla" butonu. Tüm eşyalar sayfalı normal envanterde görünür.
+- Toparlama, mevcut eşya sırasını koruyarak boşlukları kapatır; tüm sayfalarda ilk yuvalardan itibaren doldurur, ilk sayfaya döner. Ayrı premium kopyalar, aktif süreler, yığın adetleri, ekipman ve kasa değişmez. Süresi dolmuş ek sayfadaki eşyalar silinmez; boş açık yuvalara öncelik verilir.
+- Build 2026121809; eski/çok sayfalı envanter, aktif ürün, boşluk, tekrar toparlama ve JS sözdizimi testleri.
+
 ## 18 Aralık 2026 — Kadim Örs sürükle bırak
 - Kadim Örs'te mobilde basılı tutarak, bilgisayarda sürükleyerek ekipman, uygun parşömen ve isteğe bağlı Kutsama Taşı kendi yuvasına bırakılır. Dolu yuvalar ve başarılı sonuç envantere geri sürüklenebilir. Tıklayarak seçim/teslim alma devam eder.
 - Yanlış yuvaya bırakma seçim yapmaz; yanlış kalite parşömen mevcut doğrulama uyarısını verir. Sürükleme malzeme tüketmez, yükseltmeyi başlatmaz. Aktif farm uyarısı korunur. Envanterde normal sürükle bırak/sıralama değişmedi.
