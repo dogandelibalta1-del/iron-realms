@@ -288,11 +288,11 @@ function syncBagSlots(s){
 const bagFree=s=>syncBagSlots(s).slice(0,bagCapacity(s)).filter(k=>!k).length;
 const bagSlotOpen=(s,key)=>{const j=syncBagSlots(s).indexOf(key);return j>=0&&j<bagCapacity(s)};
 function buyBag(s){if(!Number.isSafeInteger(s.diamonds)||s.diamonds<bagPrice||supplyCount(s,bagKey)>0||supplyCount(s,bagKey,true)>0||!addSupply(s,bagKey,1))return false;s.diamonds-=bagPrice;return true}
-function activateBag(s,now=Date.now()){if(supplyCount(s,bagKey)<1)return false;now=Math.max(now,s.premiumClock||0);changeSupply(s,bagKey,-1);s.bagExpiry=Math.max(now,s.bagExpiry||0)+premiumDuration;s.premiumClock=now;syncBagSlots(s);return true}
+function activateBag(s,now=Date.now()){now=Math.max(now,s.premiumClock||0);if(supplyCount(s,bagKey)<1||bagRemaining(s,now)>0)return false;changeSupply(s,bagKey,-1);s.bagExpiry=now+premiumDuration;s.premiumClock=now;syncBagSlots(s);return true}
 const hourglassRemaining=(s,now=Date.now())=>Math.max(0,(s.hourglassExpiry||0)-Math.max(now,s.premiumClock||0));
 const farmDuration=(s,now=Date.now())=>hourglassRemaining(s,now)>0?extendedSession:session;
 function buyHourglass(s){if(!Number.isSafeInteger(s.diamonds)||s.diamonds<hourglassPrice||supplyCount(s,hourglassKey)>0||supplyCount(s,hourglassKey,true)>0||!addSupply(s,hourglassKey,1))return false;s.diamonds-=hourglassPrice;return true}
-function activateHourglass(s,now=Date.now()){if(supplyCount(s,hourglassKey)<1)return false;now=Math.max(now,s.premiumClock||0);changeSupply(s,hourglassKey,-1);s.hourglassExpiry=Math.max(now,s.hourglassExpiry||0)+premiumDuration;s.premiumClock=now;syncBagSlots(s);return true}
+function activateHourglass(s,now=Date.now()){now=Math.max(now,s.premiumClock||0);if(supplyCount(s,hourglassKey)<1||hourglassRemaining(s,now)>0)return false;changeSupply(s,hourglassKey,-1);s.hourglassExpiry=now+premiumDuration;s.premiumClock=now;syncBagSlots(s);return true}
 const vaultUsed=s=>(s.vault||[]).length+supplyKeys.filter(k=>supplyCount(s,k,true)>0).length;
 // One-time conversion by deleting retired potion stocks after refund; old records remain compatible.
 function removeRetiredCombatData(s){
