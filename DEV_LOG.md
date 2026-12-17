@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Kadim Örs açıklamalarını sadeleştirme
+- Kullanıcının işaretlediği “Basılı tutup sürükleyerek kutuların yerini değiştir.” ve “Başarısız olursa eşya yanar.” statik açıklamaları kaldırıldı. Sürükle-bırak, gerçek başarısızlık sonuç mesajı, başarı yüzdesi, maliyet, güç önizlemesi, test modu bilgisi ve eşyanın yanma kuralı korunur. Motor ve kayıtlar değişmedi.
+- Build 2026121720. UI sözdizimi, iki yazının yokluğu, 40 yuva, güç önizlemesi ve başarılı/başarısız yükseltme motor testleri geçti. Gerçek iPhone/Pages görünümü doğrulanmadı.
+
 ## 17 Aralık 2026 — NPC market sadeleştirme ve maden taşı satışını kapatma
 - Kullanıcının işaretlediği NPC Tüccarı bakiye kartı iki sekmeden, satın alma K/M açıklaması ve satış envanter sırası açıklaması kaldırıldı. Sağ üstteki global bakiye, kategori başlıkları, adetli alış/satış pencereleri, gerekli işlem uyarıları, toplu seçim ve 40 yuvalı satış düzeni korunur.
 - Deneme amaçlı 6 maden taşı NPC satın alma kataloğundan, shopPrices ve merchantBuyKeys listesinden kaldırıldı; buySupply motoru da izin listesiyle kontrol eder. Market artık 5 can potu ve 5 geliştirme parşömeni sunar. Taşlar NPC'ye satılamaz; mevcut envanter/kasa taşları, maden drop oranları ve taş kırma korunur. Önceden alınmış taşlar silinmez. Yeni normal oynanışta taş kaynağı madendir.
@@ -221,7 +225,7 @@ Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3).
 ## Güncel durum — 11 Aralık 2026
 - Proje: `dogandelibalta1-del/iron-realms`, main, GitHub Pages.
 - Sabit oyun adresi: https://dogandelibalta1-del.github.io/iron-realms/
-- Son oyun build: `2026121719`. NPC market sadeleştirme ve maden taşı satışını kapatma; Pages yayını henüz doğrulanmadı.
+- Son oyun build: `2026121720`. Kadim Örs açıklamalarını sadeleştirme; Pages yayını henüz doğrulanmadı.
 - Aktif dosyalar: `index.html` (mobil arayüz/CSS ve sürüm kontrolü), `game-v4.js` (oyun kuralları), `ui-v4.js` (ekranlar/kayıt), `swords.webp` (4 sütun × 5 satır silah atlası).
 - Yerel kayıt anahtarı: `iron-realms-v4`. Eski prototip `iron-realms-v1` ayrı. Mevcut kayıtları silme; gerekiyorsa veri göçü yap.
 - Geliştirici testi: Profil menüsünden kodla açılan yerel, ayrı test profili (`iron-realms-v4-test`, mod anahtarı `iron-realms-test-mode`); ilk girişte normal karakterin kopyası, 10 milyon altın, her türden 10.000 parşömen (yer varsa; gerekirse kasaya item aktarımı), 20 farklı +0 kılıç, 20 farklı +0 yay, kasada 60 farklı +0 silah (20 kılıç/20 yay/20 asa, eksik türleri kapasite elverdiğince tamamlayan tek seferlik grant ve Profil düğmesi) ve 5 parçalık +0 savaşçı keten seti (eksikleri test profilinde tamamlanır), %100 yükseltme, normal profile dönüş ve test kaynaklarını yenileme. Gerçek sunucu admin yetkisi değil, istemci kodu güvenlik sınırı değildir. Test verileri ileride gerçek hesaba aktarılmaz. Normal oranlar/kayıt değişmez; aktivasyon kodu günlüğe yazılmaz.
