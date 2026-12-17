@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Kemer görseli hizası
+- Kuşanılan kemer görseli kendi görsel alanının %10'u kadar aşağı kaydırıldı; kutu, diğer eşyalar ve köşe işaretleri sabit. Build 2026121815. CSS kontrolü yapıldı, fiziksel telefon testi yok.
+
 ## 18 Aralık 2026 — Ekipman ve çanta görselleri ortalama
 - Kuşanılan ekipman ve çanta kutularındaki görsel alanı kutunun merkezinde, her kenardan eşit %5 pay ile sabitlendi. Sprite kesitleri ve oranları, + seviyesi/aktif onay köşe işaretleri korunur; boş yuva siluetleri de merkezlenir. Dizilim ve kutu boyutları değişmedi.
 - Build 2026121814. CSS seçici ve yapı kontrolü; fiziksel iPhone testi yok. Sprite dosyalarının kendi içindeki şeffaf boşluklar değiştirilmedi.
