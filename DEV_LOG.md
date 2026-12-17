@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Market satın alma onayı
+- NPC marketinde mevcut adet seçimi ve toplam fiyat ekranından sonra ayrı son onay açılır. Elmas mağazasındaki dört ürün de doğrudan harcama yerine son onayı açar.
+- Ürün, adet, toplam tutar, mevcut ve satın alma sonrası bakiye; elmas ürünlerinin süre başlangıcı gösterilir. Onayla dışında alım yapılmaz. Vazgeç, kapatma veya arka plana dokunma işlemi iptal eder; NPC adet seçimi korunur. Onay sırasında fiyat, bakiye, ürün sahipliği ve kapasite tekrar kontrol edilir. NPC satış akışı değişmez.
+- Build 2026121732; JS sözdizimi ve satın alma/onay/iptal/bakiye kontrolleri test edildi; fiziksel telefon görsel testi yapılmadı.
+
 ## 17 Aralık 2026 — Kadim Kum Saati
 - Elmas mağazasında 500 elmas; satın alındığında envantere gelir, süre başlamaz. Aktifleştir butonu eşyayı tüketir; 30×24 saat boyunca yeni canavar ve maden farmı 2 yerine 5 saat sürer. Yeniden aktivasyon mevcut süreye 30 gün ekler; kullanılmamış bir kopya sınırı (kasa dahil). Etkinleştirmeden önce başlamış farmın süresi değişmez; 5 saatlik başlamış farm premium süresi dolduğunda kendi süresini tamamlar. Can bitmesi, kazma süresi, manuel durdurma gibi mevcut bitiş koşulları korunur.
 - Çevrim dışı işlem üst sınırları 9.000 savaş turu / 300 kazı; normal süre 2 saat. Farm düğmeleri, yardım, süre sonu mesajları ve kalan premium süre dinamik. Mor kumlu altın çerçeveli kum saati SVG. Build 2026121731. Yerel saat ve kayıt kullanılır; merkezi doğrulama yok.
