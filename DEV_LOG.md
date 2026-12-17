@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Bilgelik ve Bereket Tılsımları
+- Elmas mağazasında Bilgelik (mavi kitap sembollü) ve Bereket (altın sikke sembollü) tılsımları: her biri 500 elmas, aktifleştirmeden itibaren 30 gün. Ayrı envanter/kasa yuvası, aynı türden tek aktif kopya, diğer türlerle birlikte çalışır. Kasada bonus kapalı, süre ilerler; yalnızca süresi dolan aktif kopya silinir.
+- Bilgelik canavar kesim XP'sini, Bereket canavar kesim altınını ×2 yapar. Farm istatistikleri ve gerçek bakiye/XP aynı hesaplamayı kullanır; çevrim dışı farmda süre sınırı uygulanır. Satış, madencilik ve eşya düşme şansı değişmez. Ganimet ekranında gerçek kesim ödülleri, ürün bilgisinde örnek normal/aktif ödüller. Mağaza 7 ürün, 4 sütun.
+- Build 2026121806. Motor testleri: alışveriş, eski kayıt, ayrı kopyalar, aynı tür kilidi, üç tılsımın birlikte çalışması, kasa, canlı ve çevrim dışı kesim, süre sonu. JS sözdizimi kontrolü.
+
 ## 18 Aralık 2026 — Premium aktifleştirme butonu metni
 - Dört süreli premium ürünün envanter butonları tutarlı: kullanılabilirken "Aktifleştir", aynı tür aktifken kilitli "Süre dolunca kullanabilirsin". Altın Kazma ve Talih Tılsımı altındaki tekrarlanan kilit açıklaması kaldırıldı. Aktifleştirme kuralları değişmedi.
 - Build 2026121805; JS sözdizimi ve dört ürünün kilitli/açık buton metinleri kontrol edildi.
