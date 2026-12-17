@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 17 Aralık 2026 — Ürün bilgisi kaydırma düzeltmesi
+- Aktif farm/premium zamanlayıcısı saniyede bir ekran HTML'ini yeniden oluşturduğu için ürün bilgi penceresi kaydırması sıfırlanıyordu. Aynı ürün açıkken mevcut DOM korunur, sadece durum/kalan süre metni gerektiğinde güncellenir; farm ve kayıt devam eder.
+- Ürün bilgi penceresinde iOS dikey kaydırma, dinamik ekran yüksekliği, güvenli alt boşluk ve kaydırma sınırı ayarları. Dört elmas ürünü için geçerli.
+- Build 2026121739; sözdizimi ve aynı pencerenin render yenilemelerinde korunması mock DOM testiyle doğrulandı. Fiziksel iPhone kaydırma testi yapılmadı.
+
 ## 17 Aralık 2026 — Altın Kazma bilgi ekranı
 - Altın Kazma detayında altı maden için Demir Kazma ve Altın Kazma gerçek kazı oranlarını oyun motorundan dinamik karşılaştıran tablo eklendi. Ametist %1,3 → %3,9; Yakut %0,55 → %1,65; Kadim Altın Taş %0,15 → %0,45. Kuvars %18, Zümrüt %7, Safir %3 değişmez.
 - Açıklama, aktifleştirme/kuşanma, 30 günlük süre, tek aktif kullanım ve garanti olmadığı notu sadeleştirildi. Kazı motoru, fiyat ve bonus değişmedi.
