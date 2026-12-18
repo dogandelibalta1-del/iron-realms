@@ -63,3 +63,20 @@ button{background:linear-gradient(180deg,#30363a,#202529);border-color:#74654d;b
 #screen[data-theme-page='mines'] .mine-scene .forge-help-row{position:absolute;top:8px;right:8px;margin:0;z-index:1}
 #screen[data-theme-page='mines'] .mine-scene .mystica-help{background:#101417e8;border-color:#bc9b64;box-shadow:0 2px 6px #0009}
 #screen[data-theme-page='mines'] .mine-hero>.mine-odds{margin-top:10px}
+
+/* Premium info: safe-area bounded dialog; only the middle content scrolls. */
+html.premium-modal-open,html.premium-modal-open body{overflow:hidden;overscroll-behavior:none}
+.premium-info-overlay{inset:0;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;overscroll-behavior:none}
+.premium-info-overlay>.item-backdrop{touch-action:none}
+.premium-info-overlay>.premium-info-sheet{display:flex;flex-direction:column;flex:0 1 auto;width:min(100%,500px);max-height:100%;min-height:0;padding:0;overflow:hidden;border-radius:12px;box-shadow:0 8px 32px #0009;touch-action:auto}
+.premium-info-header{flex:none;padding:10px 12px;border-bottom:1px solid #77664c66}
+.premium-info-header button{min-width:36px;min-height:36px}
+.premium-info-scroll{flex:1 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:10px 12px 12px}
+.premium-info-scroll .detail-art{width:76px;height:76px;margin:0 auto}
+.premium-info-scroll .purchase-facts{margin:10px 0;gap:6px}
+.premium-info-scroll .purchase-facts>div{padding:7px 4px}
+.premium-info-scroll .premium-info-block{padding:10px}
+.premium-info-scroll .premium-info-block p{font-size:12px;line-height:1.45;margin:4px 0 10px}
+.premium-info-scroll .mine-odds{margin:7px 0 10px}
+.premium-info-footer{flex:none;padding:9px 12px 10px;border-top:1px solid #77664c66;background:#191e22}
+.premium-info-footer button{margin:0;min-height:38px}

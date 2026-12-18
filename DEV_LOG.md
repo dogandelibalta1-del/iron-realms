@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Elmas Mağazası bilgi penceresi kaydırma
+- Tüm premium ürün bilgi pencereleri güvenli ekran alanı içinde merkezlenir; üst kapatma ve alt Kapat butonları sabit, yalnız orta içerik kaydırılabilir. Arka plan kaydırması pencere açıkken kilitlenir, kapatılınca açılır. Mevcut refreshPremiumInfo canlı süre güncellemesi korunur; her saniye içerik yeniden oluşturulmaz. Kanat süre açıklamasındaki tekrar kaldırıldı.
+- Build 2026121824. JS sözdizimi, sekiz ürün bilgi penceresi şablonu ve kaydırma katmanlarının bağlantısı kontrol edildi. Fiziksel iPhone testi yok. Motor değişmedi.
+
 ## 18 Aralık 2026 — Premium Kanat
 - Elmas Mağazası'na 500 elmaslık Kanat eklendi. Her sınıfta +300 maksimum HP, 30 gün; süre satın alırken değil envanterden Aktifleştir ile başlar. Yaşayan karakterin mevcut canı da 300 artar (eksik can miktarı korunur); ölü karakter dirilmez. Ek ekipman yuvası gerekmez.
 - Ayrı envanter kopyası, tek aktif kanat, aktif kasa aktarım kilidi, kullanılmamış kopyaların kasaya aktarımı, çevrim dışı süre ve sadece aktif kopyanın silinmesi korunur. Süre dolunca maksimum HP düşer ve mevcut HP yeni maksimuma sınırlandırılır. Farm zaman çizelgesinde bonus son kullanma anında kaldırılır.
