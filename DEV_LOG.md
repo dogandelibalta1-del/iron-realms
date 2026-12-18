@@ -2,7 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
-## 18 Aralık 2026 — IRON REALMS 2.0 premium görsel geliştirme (branch, yayınlanmadı)
+## 18 Aralık 2026 — IRON REALMS 2.0 ilk görsel sürüm yayını
+- Kullanıcının açık isteğiyle mevcut premium tema (build 2026121816) ana branch'e aktarılıyor. Yeni bağımsız bölge/savaş/mekân görselleri ve üç sınıf portresi henüz tamamlanmadı; geçici temalar korunuyor.
+- Önceki ana sürüm ile geliştirme branch'i karşılaştırıldı: 3 commit ileride, geride değil; oyun motoru blob'u birebir aynı, JS sözdizimi başarılı. Yedek branch mevcut. Gerçek cihaz ve tam tarayıcı testleri henüz yok; GitHub Pages dağıtımı ayrıca doğrulanmalıdır.
+
+## 18 Aralık 2026 — IRON REALMS 2.0 premium görsel geliştirme (ilk çalışma kaydı)
 - 2026121815 sürümü yedeklendi: backup-before-premium-2-20261218. Geliştirme branch'i: premium-visual-2-20261218, taslak build 2026121816.
 - Üretilmiş 10 menü simgesi ve kale/para/doku kesitleri yerel WebP olarak eklendi. Tüm menüler için ortak premium.css, 5+5 dizilim, kalite çerçeveleri, cüzdan, bölge renk atmosferleri, Kadim Örs/Mystica/savaş görsel efektleri. Motor değiştirilmedi; eski action ID'leri, ekipman yerleşimi ve kayıt akışı korundu.
 - JS render mock: 11 sekme, 6 bölge ve 6 savaş ekranı, aynı işlem bağlantıları ve kayıt; temel motor smoke testleri başarılı. Bağımsız yeni arka planlar ve portreler eksik; tam mobil tarayıcı/PWA ve cihaz testleri tamamlanmadan ana branch'e birleştirilmedi. Ayrıntı theme-v2/README.md.
