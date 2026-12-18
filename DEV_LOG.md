@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Maden drop dengesi
+- Kuvars %18→16, Zümrüt %7→6, Safir %3→2,5, Ametist %1,30→1,10, Yakut %0,55→0,45. Kadim Altın Taş %0,15 olarak korundu. Altın Kazma son üç taş için 3 kat avantajını korur. 60 saniyelik deneme aralığı, farm süreleri ve Mystica ödülleri değişmedi.
+- Maden bilgi ekranı ve premium kazma karşılaştırması motor değerlerini dinamik kullanır. Build 2026121822. JS ve oran hesapları kontrol edildi.
+
 ## 18 Aralık 2026 — Şeffaf alt menü simgeleri
 - Mevcut 10 özgün menü simgesinin kare arka planları kaldırıldı; gerçek alfa kanallı 640×256 WebP atlası (10 adet 128×128 hücre, 66.558 bayt) oluşturuldu. Simge sırası ve boyutları, seçili menü altın çerçevesi korunur. Eski screen karıştırma modu normal olarak değiştirildi.
 - Build 2026121821. Atlas köşelerinin alfa değeri sıfır, önizleme ve CSS bağlantısı kontrol edildi. Fiziksel iPhone testi yapılmadı. Oyun mekanikleri değişmedi.
