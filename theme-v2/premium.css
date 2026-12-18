@@ -56,3 +56,10 @@ button{background:linear-gradient(180deg,#30363a,#202529);border-color:#74654d;b
 .premium-catalog .premium-tile .merchant-name{min-height:26px;line-height:1.18}
 .premium-catalog .premium-item-help{width:20px;height:20px;font-size:12px;border-radius:5px}
 @media(max-width:350px){.premium-catalog .premium-item-help{width:18px;height:18px;font-size:11px}}
+
+/* Illustrated mine scene; fixed aspect ratio avoids layout shifts during farm updates. */
+#screen[data-theme-page='mines'] .mine-scene{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border:1px solid #8b7554;border-radius:7px;background:#15191d;box-shadow:0 3px 9px #0006}
+#screen[data-theme-page='mines'] .mine-scene img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#screen[data-theme-page='mines'] .mine-scene .forge-help-row{position:absolute;top:8px;right:8px;margin:0;z-index:1}
+#screen[data-theme-page='mines'] .mine-scene .mystica-help{background:#101417e8;border-color:#bc9b64;box-shadow:0 2px 6px #0009}
+#screen[data-theme-page='mines'] .mine-hero>.mine-odds{margin-top:10px}

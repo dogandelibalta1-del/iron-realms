@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Maden ekranı görseli
+- Kullanıcının seçtiği özgün 4:3 kristalli yeraltı madeni görseli, 800×600 WebP (93.166 bayt) olarak eklendi. Maden panelinde farm kontrolünün üstünde, tam genişlikte ve kırpılmadan görünür; bilgi butonu sağ üst köşeye taşındı.
+- Farm aktif/pasif durumları, süre, ilerleme, taş adedi, başlat/durdur işlemleri ve motor korunur. Build 2026121820. JS sözdizimi, işlem bağlantıları, görsel ve sürüm kontrolleri; fiziksel iPhone testi yok.
+
 ## 18 Aralık 2026 — Elmas Market kompakt ölçüler
 - Elmas Market ürün dizilimi NPC Market ile aynı 5 sütuna alındı; dar ekranlardaki 4 sütun istisnası kaldırıldı. Ürün adı yüksekliği 26px, bilgi simgesi 20px (dar ekranda 18px); fiyatlar, ürünler, satın alma ve bilgi pencereleri değişmedi. Build 2026121819. CSS ve sürüm bağlantıları kontrol edildi, fiziksel cihaz testi yapılmadı.
 
