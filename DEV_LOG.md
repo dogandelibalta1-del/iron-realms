@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Sabit tema arka planı
+- Kale arka planı kaydırılabilir #app üzerinden bağımsız, viewport'a sabit, pointer-events:none dekoratif katmana taşındı. iOS'ta sorunlu background-attachment:fixed kullanılmadı. Sayfa ve arka plan renkleri eşitlendi; desteklenen tarayıcılarda dikey overscroll sınırlandı. İçerik normal şekilde kaydırılır; alt menü, pencereler ve sürükle-bırak etkileşimleri korunur.
+- Build 2026121817; HTML/CSS bağlantı ve katman sırası kontrolü. Fiziksel iPhone/PWA testi henüz yok. Oyun motoru ve UI JS dosyaları değişmedi.
+
 ## 18 Aralık 2026 — IRON REALMS 2.0 ilk görsel sürüm yayını
 - Kullanıcının açık isteğiyle mevcut premium tema (build 2026121816) ana branch'e aktarılıyor. Yeni bağımsız bölge/savaş/mekân görselleri ve üç sınıf portresi henüz tamamlanmadı; geçici temalar korunuyor.
 - Önceki ana sürüm ile geliştirme branch'i karşılaştırıldı: 3 commit ileride, geride değil; oyun motoru blob'u birebir aynı, JS sözdizimi başarılı. Yedek branch mevcut. Gerçek cihaz ve tam tarayıcı testleri henüz yok; GitHub Pages dağıtımı ayrıca doğrulanmalıdır.
