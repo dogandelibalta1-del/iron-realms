@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Premium Kanat
+- Elmas Mağazası'na 500 elmaslık Kanat eklendi. Her sınıfta +300 maksimum HP, 30 gün; süre satın alırken değil envanterden Aktifleştir ile başlar. Yaşayan karakterin mevcut canı da 300 artar (eksik can miktarı korunur); ölü karakter dirilmez. Ek ekipman yuvası gerekmez.
+- Ayrı envanter kopyası, tek aktif kanat, aktif kasa aktarım kilidi, kullanılmamış kopyaların kasaya aktarımı, çevrim dışı süre ve sadece aktif kopyanın silinmesi korunur. Süre dolunca maksimum HP düşer ve mevcut HP yeni maksimuma sınırlandırılır. Farm zaman çizelgesinde bonus son kullanma anında kaldırılır.
+- Kanat çizimi özgün SVG, ortak supplyArt ile tüm eşya ekranlarında kullanılır. Karakter ekranında aktif +300 HP bilgisi. Maden oranları 2026121822 ile aynı. Build 2026121823. Motor/arayüz sözdizimi ve satın alma, aktivasyon, kasa, süre, eski kayıt ve HP testleri.
+
 ## 18 Aralık 2026 — Maden drop dengesi
 - Kuvars %18→16, Zümrüt %7→6, Safir %3→2,5, Ametist %1,30→1,10, Yakut %0,55→0,45. Kadim Altın Taş %0,15 olarak korundu. Altın Kazma son üç taş için 3 kat avantajını korur. 60 saniyelik deneme aralığı, farm süreleri ve Mystica ödülleri değişmedi.
 - Maden bilgi ekranı ve premium kazma karşılaştırması motor değerlerini dinamik kullanır. Build 2026121822. JS ve oran hesapları kontrol edildi.
