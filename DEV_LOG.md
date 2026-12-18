@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Şeffaf alt menü simgeleri
+- Mevcut 10 özgün menü simgesinin kare arka planları kaldırıldı; gerçek alfa kanallı 640×256 WebP atlası (10 adet 128×128 hücre, 66.558 bayt) oluşturuldu. Simge sırası ve boyutları, seçili menü altın çerçevesi korunur. Eski screen karıştırma modu normal olarak değiştirildi.
+- Build 2026121821. Atlas köşelerinin alfa değeri sıfır, önizleme ve CSS bağlantısı kontrol edildi. Fiziksel iPhone testi yapılmadı. Oyun mekanikleri değişmedi.
+
 ## 18 Aralık 2026 — Maden ekranı görseli
 - Kullanıcının seçtiği özgün 4:3 kristalli yeraltı madeni görseli, 800×600 WebP (93.166 bayt) olarak eklendi. Maden panelinde farm kontrolünün üstünde, tam genişlikte ve kırpılmadan görünür; bilgi butonu sağ üst köşeye taşındı.
 - Farm aktif/pasif durumları, süre, ilerleme, taş adedi, başlat/durdur işlemleri ve motor korunur. Build 2026121820. JS sözdizimi, işlem bağlantıları, görsel ve sürüm kontrolleri; fiziksel iPhone testi yok.
