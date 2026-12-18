@@ -45,3 +45,7 @@ button{background:linear-gradient(180deg,#30363a,#202529);border-color:#74654d;b
 #toast{background:#283e34;border-color:#71937b;color:#f2e9d7;overflow-wrap:anywhere}input,select,textarea{min-width:0;max-width:100%;background:#14191d;border-color:#72634f;color:#f5ecdb}
 @media(max-width:350px){#app{padding-left:9px;padding-right:9px}header{gap:5px;grid-template-columns:minmax(0,1fr) minmax(70px,auto)}header h1{font-size:clamp(15px,5.6vw,21px)}.header-wallet{font-size:10px;max-width:41vw}.currency-art{flex-basis:15px;width:15px;height:15px}.title{font-size:18px}.panel{padding:9px}.map-card{gap:6px}.map-card.map0,.map-card{padding:9px}}
 @media(prefers-reduced-motion:reduce){#nav button .nav-art,.theme-damage,.combat-panel .bar i,.result-slot,.crusher-slot{animation:none!important;transition:none!important}}
+
+/* Generated premium supply icons, 3×2 atlas; real counts remain independent. */
+.premium-item-art>.premium-item-sprite{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;aspect-ratio:1;align-self:center;justify-self:center;border-radius:5px;background-image:url('./premium-items.webp');background-size:300% 200%;background-repeat:no-repeat}
+.forge-panel .blessing-slot .premium-item-art{padding-bottom:0}

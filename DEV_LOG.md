@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Elmas Market premium eşya görselleri
+- 3×2, 384×256 WebP atlası (6 adet 128×128 görsel; 33.430 bayt): Talih, Bilgelik, Bereket tılsımları, Yedek Çanta, Kadim Kum Saati ve Kutsama Taşı. Gerçekçi Dark Fantasy üretilmiş görseller; Kutsama Taşı üzerindeki sabit ×10 yazısı temizlendi, adetler mevcut UI üzerinden dinamik gösterilir.
+- Ortak supplyArt üzerinden Elmas Market, envanter, kasa, eşya detayları ve Kadim Örs'te aynı görseller kullanılır. Altın Kazma ve diğer mevcut sprite'lar, fiyatlar ve tüm mekanikler aynen korundu.
+- Build 2026121818; JS syntax, altı atlas hücresi, kazma/pot eski görselleri ve sürüm bağlantıları kontrolü. Fiziksel iPhone testi yapılmadı.
+
 ## 18 Aralık 2026 — Sabit tema arka planı
 - Kale arka planı kaydırılabilir #app üzerinden bağımsız, viewport'a sabit, pointer-events:none dekoratif katmana taşındı. iOS'ta sorunlu background-attachment:fixed kullanılmadı. Sayfa ve arka plan renkleri eşitlendi; desteklenen tarayıcılarda dikey overscroll sınırlandı. İçerik normal şekilde kaydırılır; alt menü, pencereler ve sürükle-bırak etkileşimleri korunur.
 - Build 2026121817; HTML/CSS bağlantı ve katman sırası kontrolü. Fiziksel iPhone/PWA testi henüz yok. Oyun motoru ve UI JS dosyaları değişmedi.
