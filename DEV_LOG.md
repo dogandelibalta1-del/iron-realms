@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 18 Aralık 2026 — Elmas Market kompakt ölçüler
+- Elmas Market ürün dizilimi NPC Market ile aynı 5 sütuna alındı; dar ekranlardaki 4 sütun istisnası kaldırıldı. Ürün adı yüksekliği 26px, bilgi simgesi 20px (dar ekranda 18px); fiyatlar, ürünler, satın alma ve bilgi pencereleri değişmedi. Build 2026121819. CSS ve sürüm bağlantıları kontrol edildi, fiziksel cihaz testi yapılmadı.
+
 ## 18 Aralık 2026 — Elmas Market premium eşya görselleri
 - 3×2, 384×256 WebP atlası (6 adet 128×128 görsel; 33.430 bayt): Talih, Bilgelik, Bereket tılsımları, Yedek Çanta, Kadim Kum Saati ve Kutsama Taşı. Gerçekçi Dark Fantasy üretilmiş görseller; Kutsama Taşı üzerindeki sabit ×10 yazısı temizlendi, adetler mevcut UI üzerinden dinamik gösterilir.
 - Ortak supplyArt üzerinden Elmas Market, envanter, kasa, eşya detayları ve Kadim Örs'te aynı görseller kullanılır. Altın Kazma ve diğer mevcut sprite'lar, fiyatlar ve tüm mekanikler aynen korundu.
