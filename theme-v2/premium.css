@@ -1,7 +1,10 @@
 /* IRON REALMS 2.0 — visual layer only. Existing dimensions and controls remain. */
 :root{--bg:#101417;--panel:#1b2024;--line:#4e4b43;--gold:#e6c68d;--muted:#b9bdbe;--green:#9fcbb1;--red:#f0a39a;--steel:#262d32;--ancient:#c6a165;--crimson:#772d30;--emerald:#345b50;--nav-icon:clamp(26px,8vw,34px)}
-body{background:#0b0d10;color:#f4eee1}
-#app{background:linear-gradient(180deg,#10141760 0,#101417 260px),url('./castle.webp') center top/100% auto no-repeat,var(--bg);padding:calc(env(safe-area-inset-top) + 12px) 12px calc(126px + env(safe-area-inset-bottom));min-width:0}
+html,body{background:#101417;overscroll-behavior-y:none}
+body{color:#f4eee1}
+/* Fixed decorative layer; avoid background-attachment:fixed (iOS Safari). */
+#theme-backdrop{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;max-width:520px;margin:0 auto;z-index:0;pointer-events:none;background:linear-gradient(180deg,#10141760 0,#101417 320px),url('./castle.webp') center top/100% auto no-repeat,var(--bg)}
+#app{position:relative;background:transparent;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(126px + env(safe-area-inset-bottom));min-width:0}
 #hero,#activity,#screen,header{min-width:0;max-width:100%}
 header{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,auto);align-items:center;gap:9px;margin-bottom:12px;padding:9px 0 12px;border-bottom:1px solid #8f754c88;position:relative;text-shadow:0 2px 4px #000}
 header>div:first-child{min-width:0}header h1{font:700 clamp(17px,5.8vw,29px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:.035em;color:#f4d5a0;overflow-wrap:normal;white-space:nowrap;text-shadow:0 1px 0 #5d422b,0 2px 5px #000,0 0 13px #b58b4244}
