@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 20:15 — Dünya haritası (2026122236)
+- Kullanıcı isteğiyle altı ayrı panoramik WebP, regions/ içinde plains, forest, cave, ice, fire, cursed. index.html kart ve bölge başlıklarını aynı görsellerle güncelliyor. Savaş ve kayıt kodu değişmedi.
+- Altı dosyanın Git SHA değerleri, görsel sırası ve örnek DOM ile altı kart ve bölgeye geçiş doğrulandı. iPhone kontrolü bekliyor.
 ## 22 Aralık 2026 — Buz Ejderi görseli (2026122235)
 - Donmuş Vadi'nin 65. seviye boss'u Buz Ejderi için onaylanan özgün görsel 432×432 WebP (107.140 bayt), alfa kanalı korunup arka plandaki açık sis azaltılarak eklendi. Liste ve savaş ekranında ortak monsterArt kullanılır.
 - Diğer canavar görselleri, savaş motoru, HP, XP ve drop oranları korunur. JS sözdizimi, boss eşleşmesi, diğer tüm canavarların görsel regresyonu ve dosya SHA kontrolü. Fiziksel iPhone ve Pages dağıtım testi henüz yok.
