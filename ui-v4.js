@@ -2,9 +2,62 @@
 (function ui(){
 'use strict';
 const G=IR,$=id=>document.getElementById(id),KEY='iron-realms-v4',TEST_KEY='iron-realms-v4-test',MODE_KEY='iron-realms-test-mode',fmt=n=>Math.floor(n).toLocaleString('tr-TR'),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let testMode=false;try{testMode=localStorage.getItem(MODE_KEY)==='1'}catch{};const activeKey=()=>testMode?TEST_KEY:KEY;
+let testMode=false;try{testMode=localStorage.getItem(MODE_KEY)==='1'}catch{};const activeKey=()=>testMode?TEST_KEY:heroKey;
 function loadState(key){try{let a=JSON.parse(localStorage.getItem(key));if(a&&G.classes[a.cls]&&Array.isArray(a.items)){G.migrate(a);if(key===KEY&&!a.localDiamondGrantV1&&!localStorage.getItem('iron-local-grant-v1')){let h=2166136261;for(const ch of String(a.name).trim().toLocaleLowerCase('tr-TR'))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;if(h===4228654947){a.diamonds+=50000;a.localDiamondGrantV1=true;try{localStorage.setItem(KEY,JSON.stringify(a));localStorage.setItem('iron-local-grant-v1','1')}catch{}}}return a}}catch{}return null}
-let s=loadState(activeKey());
+const PREFIX=KEY+'-hero-', LAST=KEY+'-last';
+let heroKey=KEY;try{if(testMode&&heroes().length)heroKey=heroes()[0].key}catch{}
+let s=testMode?loadState(TEST_KEY):null;
+function heroes(){
+ const list=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const key=localStorage.key(i);
+   if(key!==KEY&&!key?.startsWith(PREFIX))continue;
+   try{
+    const a=JSON.parse(localStorage.getItem(key));
+    if(a&&Object.hasOwn(G.classes,a.cls)&&Array.isArray(a.items))list.push({key,name:String(a.name),cls:a.cls,level:Number(a.level)||1});
+   }catch{}
+  }
+  const last=localStorage.getItem(LAST);
+  list.sort((a,b)=>Number(b.key===last)-Number(a.key===last));
+ }catch{}
+ return list;
+}
+function gatePage(){return testMode?'kayit':location.hash.slice(1)}
+function clearGate(){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{if(!s){render();window.scrollTo(0,0)}});
+function enterHero(key){
+ if(!heroes().some(h=>h.key===key))return toast('Karakter bulunamadı.');
+ const state=loadState(key);
+ if(!state)return toast('Kayıt açılamadı.');
+ heroKey=key;s=state;
+ const before=s.farm?.stats.kills;
+ G.advance(s);resetView();
+ if(!save())toast('İlerleme kaydedilemedi.');
+ try{localStorage.setItem(LAST,key)}catch{}
+ clearGate();render();
+ if(before!==undefined&&(!s.farm||s.farm.stats.kills>before))toast('Çevrim dışı farm ilerlemesi işlendi.');
+}
+
+function welcome(){
+ const list=heroes(),reg=gatePage()==='kayit',login=gatePage()==='giris';
+ const back='<button class="gate-back" data-act="home">‹ &nbsp; Giriş ekranı</button>';
+ const note='<small class="local-note">Karakterler yalnızca bu tarayıcıda saklanır.</small>';
+ const register='<button class="gate-btn primary" data-act="register">Kayıt Ol</button>';
+ if(reg)return `<section class="gate gate-form">${testMode?'':back}
+ <div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Kayıt Ol</h2>
+ <label for="charname">Karakter adı</label>
+ <input id="charname" maxlength="24" placeholder="Karakterinin adını yaz" autocomplete="off" spellcheck="false">
+ <div class="gate-label">Sınıfını seç</div>
+ <div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" aria-pressed="${k===picked}" data-act="class:${k}"><span class="class-symbol">${c.icon}</span><span><b>${c.name}</b><small>${{warrior:'Kılıç · Yakın dövüş',archer:'Yay · Menzilli dövüş',mage:'Asa · Büyü'}[k]}</small></span><span class="check">${k===picked?'✓':''}</span></button>`).join('')}</div>
+ <button class="gate-btn primary" data-act="create">Kaydol ve Oyuna Başla</button>${note}${testMode?btn('Normal profile dön','testexit','full'):''}</div></section>`;
+ if(login)return `<section class="gate gate-form">${back}<div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Giriş Yap</h2>
+ ${list.length?'<p>Karakterini seç</p>'+list.map(h=>`<button class="gate-hero" data-act="resume" data-hero="${esc(h.key)}"><span><b>${esc(h.name)}</b><small>${G.classes[h.cls].name} · Seviye ${h.level}</small></span>❯</button>`).join(''):'<p>Bu tarayıcıda henüz karakterin yok.</p>'}${register}${note}</div></section>`;
+ return `<section class="gate gate-main"><div><div class="gate-kicker">DARK FANTASY · IDLE RPG</div><h1>IRON REALMS</h1><div class="gate-orn">◆</div></div>
+ <div class="gate-actions">${list.length?`<button class="gate-btn primary" data-act="resume" data-hero="${esc(list[0].key)}">Devam Et<small>${esc(list[0].name)} · Sv. ${list[0].level}</small></button>`:''}
+ <div class="gate-pair"><button class="gate-btn" data-act="login">Giriş Yap</button>${register}</div>${note}</div></section>`;
+}
+
 let tab='world',mapId=null,mobId=null,picked='warrior',bagFilter='all',bagPage=0,detailUid=null,supplyDetail=null,potPanel=null,vaultMode='stored',vaultPage=0,shopMode='buy',shopKey=null,shopQty='1',purchasePending=null,premiumDetailKey=null,bulkMode=false,bulkSelected=new Set(),forgeFilter='owned',forgeUid=null,scrollReady=false,blessingReady=false,forgeResult=null,forgePick=false,forgeHelp=false,mineHelp=false,farmDialog=null,dropOpen=false,renderedEncounter=null,renderedHero=null,renderedPage=null,enemyAnimation=null,toastTimer,dirty=false;
 let lootDetail=null,renderedLootDetail=null;
 if(s?.farm){mapId=G.mobs[s.farm.id].map;mobId=s.farm.id;tab='world'}
@@ -64,9 +117,9 @@ function initTestVaultWeapons(t){if(!t)return;if(!t.testVaultLegendaryDeliveryV1
 if(testMode&&s){initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}
 let testSwitchBusy=false;
 async function enterTest(){if(testMode||testSwitchBusy||!s)return;let code=prompt('Geliştirici test kodunu gir:');if(!code)return;testSwitchBusy=true;try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim().toUpperCase()));const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='5cc719fe69106e975458280d8c02db5163b1bcf1eef9fcbb3cf9a6bcaf1c23be'){toast('Test kodu geçersiz.');return}G.advance(s);if(!save())throw Error('normal save');let copy=loadState(TEST_KEY);if(!copy){copy=testGrant(JSON.parse(JSON.stringify(s)));copy.farm=null;copy.history=null;localStorage.setItem(TEST_KEY,JSON.stringify(copy))}initTestScrolls(copy);initTestSwords(copy);initTestLinen(copy);initTestBows(copy);initTestVaultWeapons(copy);localStorage.setItem(TEST_KEY,JSON.stringify(copy));localStorage.setItem(MODE_KEY,'1');testMode=true;s=copy;resetView();render();toast('Geliştirici test profili açıldı.')}catch{toast('Test profili açılamadı.')}finally{testSwitchBusy=false}}
-function exitTest(){if(!testMode)return;if(s&&!save()){toast('Test kaydı yapılamadı.');return}try{localStorage.removeItem(MODE_KEY)}catch{toast('Normal profile dönülemedi.');return}testMode=false;s=loadState(KEY);resetView();if(s){G.advance(s);save()}render();toast('Normal profile dönüldü.')}
+function exitTest(){if(!testMode)return;if(s&&!save()){toast('Test kaydı yapılamadı.');return}try{localStorage.removeItem(MODE_KEY)}catch{toast('Normal profile dönülemedi.');return}testMode=false;s=loadState(heroKey);resetView();if(s){G.advance(s);save()}render();toast('Normal profile dönüldü.')}
 function report(){let a=s.history;if(!a)return '';return `<div class="panel"><div class="eyebrow">SON FARM RAPORU</div><p>${esc(a.reason)}</p><div class="stats"><div class="stat"><small>Kesilen</small><b>${fmt(a.kills)}</b></div><div class="stat"><small>Altın</small><b>${fmt(a.gold)}</b></div><div class="stat"><small>XP</small><b>${fmt(a.xp)}</b></div><div class="stat"><small>Item</small><b>${fmt(a.items)}</b></div><div class="stat"><small>Parşömen</small><b>${fmt(a.stones)}</b></div><div class="stat"><small>Pot</small><b>${a.hp||0}</b></div></div>${a.missed?`<p class="tiny red">${a.missed} ganimet envanter dolu olduğu için alınamadı.</p>`:''}</div>`}
-function welcome(){return `<div class="panel intro"><div class="eyebrow">YENİ KARAKTER</div><h2>Yolunu seç</h2><p class="muted">Sınıfın kullanabileceğin silah ve zırhları belirler. Bu prototipte karakter cihazına kaydedilir.</p><label class="tiny muted" for="charname">Karakter adı</label><input id="charname" maxlength="24" placeholder="Maceracı adın" autocomplete="off"><div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" data-act="class:${k}"><span class="class-symbol">${c.icon}</span><span><b>${c.name}</b><small>${{warrior:'Kılıç · yakın dövüş',archer:'Yay · menzilli dövüş',mage:'Asa · büyü'}[k]}</small></span><span class="check">${k===picked?'✓':''}</span></button>`).join('')}</div>${btn('Maceraya başla','create','primary full')}${testMode?btn('Normal profile dön','testexit','full'):''}</div>`}
+
 const percent=(n,max)=>Math.max(0,Math.min(100,max>0?n/max*100:0))+'%';
 const liveBar=(id,n,max,c)=>`<div class="bar ${c}"><i id="${id}" style="width:${percent(n,max)}"></i></div>`;
 const putText=(id,t)=>{const e=$(id);if(e&&e.textContent!==String(t))e.textContent=String(t)};
@@ -211,7 +264,7 @@ function merchantCatalog(){return `<div class="panel merchant-catalog"><div clas
 function merchantSellGrid(){return syncBagSlots(s).map((key,j)=>{let html='';if(key?.startsWith('i:')){const i=G.entry(s,key.slice(2));if(i)html=tile(i,bulkMode?'bulkpick':'detail')}else if(key?.startsWith('s:')){const [,k,copy='']=key.split(':'),sellable=G.merchantKeys.includes(k);html=`<button type="button" class="inventory-tile ${sellable?'':'merchant-unsellable'}" ${sellable?'data-act="shopopen:'+k+'"':''} ${!sellable||bulkMode?'disabled':''} aria-label="${esc(G.supplyNames[k])}${sellable?'':' · Satılamaz'}">${supplyArt(k)}${G.separateSupply(k)?(copy==='a'?'<span class="tile-on">✓</span>':''):`<span class="tile-up stack-count">${fmt(G.supplyCount(s,k))}</span>`}</button>`}return `<div class="merchant-sell-cell" data-market-slot="${j}" data-market-key="${esc(key||'')}">${html||'<div class="inventory-tile vacant" aria-hidden="true"></div>'}</div>`}).join('')}
 function shop(){const items=G.bagItems(s);return `<h2 class="title">Market</h2><div class="trade-tabs">${btn('Satın al','shopmode:buy',shopMode==='buy'?'active':'')}${btn('Eşya sat','shopmode:sell',shopMode==='sell'?'active':'')}</div>${shopMode==='buy'?merchantCatalog():`<div class="panel compact-bag"><div class="row"><div class="eyebrow">SATILABİLİR EŞYALAR</div><small>${G.bagUsed(s)}/${G.bagCapacity(s)}</small></div>${bulkControls(items)}<div class="inventory-tiles merchant-sell-grid">${merchantSellGrid()}</div></div>`}${purchasePending?confirmationSheet():shopKey?purchaseSheet():detail()}`}
 function character(){return ''}
-function profile(){return `<h2 class="title">Profil</h2><div class="panel"><b>${esc(s.name)} · ${G.classes[s.cls].name}</b><p class="muted">Yerel test karakteri. Çevrim içi hesap ve pazar henüz etkin değil. Eski sürüm kayıtları ayrı tutuluyor.</p></div>${report()}<div class="panel"><div class="eyebrow">GELİŞTİRİCİ TESTİ</div>${testMode?`<p class="green">Ayrı test profili · %100 yükseltme. Normal kayıt etkilenmez.</p>${btn('Test altınını 10 milyona tamamla','testgold','full')}${btn('Test elmasını 10.000 adede tamamla','testdiamonds','full')}${btn('Her parşömeni 10.000 adede tamamla','testscroll','full')}${btn('20 kılıçlık +0 test setini tamamla','testswords','full')}${btn('5 parçalık +0 keten setini tamamla','testlinen','full')}${btn('20 yaylık +0 test setini tamamla','testbows','full')}${btn('Kasada 60 silahlık +0 seti tamamla','testvaultweapons','full')}${btn('Kasada 75 zırhlık +0 seti tamamla','testvaultarmor','full')}${btn('Normal profile dön','testexit','full')}`:`<p class="muted">Normal karakterden ayrı yerel test alanı. Geliştirici kodu gerekir.</p>${btn('Test modunu aç','testenter','full')}`}</div><div class="panel"><div class="eyebrow">OYUN SÜRÜMÜ</div><b id="build-label">Güncel sürüm</b><p class="muted">Yeni sürümler açılışta ve oyuna döndüğünde otomatik kontrol edilir.</p>${btn('Güncellemeyi kontrol et','checkupdate','full')}</div><div class="panel"><div class="eyebrow">YENİ BAŞLANGIÇ</div><p class="muted">Bu cihazdaki karakter, seviye, altın, ekipman, envanter, kasa ve aktif farm tamamen sıfırlanır.</p>${btn('Karakteri sıfırla','reset','danger full')}</div>`}
+function profile(){return `<h2 class="title">Profil</h2>${testMode?'':btn('Giriş ekranına dön','gatehome','full')}<div class="panel"><b>${esc(s.name)} · ${G.classes[s.cls].name}</b><p class="muted">Yerel test karakteri. Çevrim içi hesap ve pazar henüz etkin değil. Eski sürüm kayıtları ayrı tutuluyor.</p></div>${report()}<div class="panel"><div class="eyebrow">GELİŞTİRİCİ TESTİ</div>${testMode?`<p class="green">Ayrı test profili · %100 yükseltme. Normal kayıt etkilenmez.</p>${btn('Test altınını 10 milyona tamamla','testgold','full')}${btn('Test elmasını 10.000 adede tamamla','testdiamonds','full')}${btn('Her parşömeni 10.000 adede tamamla','testscroll','full')}${btn('20 kılıçlık +0 test setini tamamla','testswords','full')}${btn('5 parçalık +0 keten setini tamamla','testlinen','full')}${btn('20 yaylık +0 test setini tamamla','testbows','full')}${btn('Kasada 60 silahlık +0 seti tamamla','testvaultweapons','full')}${btn('Kasada 75 zırhlık +0 seti tamamla','testvaultarmor','full')}${btn('Normal profile dön','testexit','full')}`:`<p class="muted">Normal karakterden ayrı yerel test alanı. Geliştirici kodu gerekir.</p>${btn('Test modunu aç','testenter','full')}`}</div><div class="panel"><div class="eyebrow">OYUN SÜRÜMÜ</div><b id="build-label">Güncel sürüm</b><p class="muted">Yeni sürümler açılışta ve oyuna döndüğünde otomatik kontrol edilir.</p>${btn('Güncellemeyi kontrol et','checkupdate','full')}</div><div class="panel"><div class="eyebrow">YENİ BAŞLANGIÇ</div><p class="muted">Bu cihazdaki karakter, seviye, altın, ekipman, envanter, kasa ve aktif farm tamamen sıfırlanır.</p>${btn('Karakteri sıfırla','reset','danger full')}</div>`}
 let selectedOre=null,mysticaHelp=false,crusherDrag=null,crusherClickUntil=0;
 const mysticaKeys=()=>[...G.oreKeys,...G.chestKeys];
 function mineHelpView(){const k=G.equippedPickaxe(s)||G.pickaxeKey;return `<div class="item-overlay"><div class="item-backdrop" data-act="minehelpclose"></div><section class="item-sheet mystica-help-sheet" role="dialog" aria-modal="true" aria-labelledby="mine-help-title"><div class="row"><span class="eyebrow" id="mine-help-title">MADENLER</span>${btn('✕','minehelpclose')}</div><p>Demir Kazmayı NPC marketten 100.000 altına alıp silah yuvasına kuşan. Altın Kazma elmas mağazasında bulunur.</p><p>Canavar farmını durdur ve maden farmını başlat. Her 60 saniyede bir kazı yapılır; farm normalde 2 saat, Kadim Kum Saati aktifken 5 saat sürer. Taşları Mystica'da işle.</p><p class="green">Altın Kazma ametist, yakut ve kadim altın taş ihtimalini 3 katına çıkarır.</p><div class="mine-odds"><div class="eyebrow">DROP ORANLARI · ${G.supplyNames[k]}</div>${G.ores.map(o=>`<div class="row"><small>${o.name}</small><b>%${(G.oreWeight(o,k)/100).toLocaleString('tr-TR')}</b></div>`).join('')}<div class="row"><small>Boş kazı</small><b>%${((10000-G.ores.reduce((a,o)=>a+G.oreWeight(o,k),0))/100).toLocaleString('tr-TR')}</b></div></div>${btn('Kapat','minehelpclose','full')}</section></div>`}
@@ -272,8 +325,32 @@ function refreshPremiumInfo(){
  if(status.textContent!==p.status)status.textContent=p.status;
  return true;
 }
-function render(keepPurchase=false){if(bagDrag||crusherDrag)return;document.documentElement?.classList.toggle('premium-modal-open',!!(s&&tab==='premium'&&premiumDetailKey&&!purchasePending));refreshLootDetail();if(!s){renderedHero=null;renderedEncounter=null;renderedPage=null;$('gold').textContent='0';$('diamonds').textContent='0';$('hero').innerHTML='';$('activity').innerHTML='';$('screen').dataset.themePage='welcome';$('screen').innerHTML=welcome();$('nav').innerHTML='';$('nav').style.display='none';return}$('nav').style.display='';$('screen').dataset.themePage=tab;$('gold').textContent=fmt(s.gold);$('diamonds').textContent=fmt(s.diamonds);renderHero();$('activity').innerHTML=activity();const encounterKey=tab==='world'&&mapId!==null&&mobId!==null?mapId+':'+mobId:null;if(refreshPremiumInfo()){}else if(keepPurchase&&tab==='shop'&&shopKey&&!purchasePending){refreshPurchase()}else if(encounterKey!==null&&renderedEncounter===encounterKey&&refreshCombat(G.mobs[mobId])){}else{if(enemyAnimation){enemyAnimation.cancel();enemyAnimation=null} $('screen').innerHTML=({world,inv,forge,market,shop,vault,character,profile,mines,crusher,premium})[tab]()+farmDialogView();renderedEncounter=encounterKey}if(tab==='profile'&&$('build-label')&&window.IRUpdate)$('build-label').textContent='Sürüm '+window.IRUpdate.build;$('nav').innerHTML=tabs.map(([k,i,n],j)=>`<button data-act="tab:${k}" class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''}><span class="nav-art" style="--nav-x:${(j%5)*25}%;--nav-y:${Math.floor(j/5)*100}%" aria-hidden="true"></span>${n}</button>`).join('');themeResultFx();const page=tab==='world'?JSON.stringify([tab,mapId,mobId]):tab;if(renderedPage!==page){renderedPage=page;window.scrollTo?.(0,0)}}
-document.addEventListener('click',e=>{if((Date.now()<bagClickUntil&&e.target.closest?.('.bag-cell,.forge-panel,.forge-drag-bag'))||(Date.now()<crusherClickUntil&&e.target.closest?.('#crusher-slot,[data-crusher-ore]'))){e.preventDefault?.();return}let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,v,w,copy]=b.dataset.act.split(':');if(!s){if(a==='testexit'){exitTest();return}if(a==='class'){picked=v;let val=$('charname').value;render();$('charname').value=val}else if(a==='create'){let n=$('charname').value.trim();if(!n){toast('Bir karakter adı yaz.');return}s=G.create(n,picked);if(testMode){testGrant(s);initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}save();render()}return}
+function render(keepPurchase=false){document.body.classList.toggle('at-gate',!s);if(bagDrag||crusherDrag)return;document.documentElement?.classList.toggle('premium-modal-open',!!(s&&tab==='premium'&&premiumDetailKey&&!purchasePending));refreshLootDetail();if(!s){renderedHero=null;renderedEncounter=null;renderedPage=null;$('gold').textContent='0';$('diamonds').textContent='0';$('hero').innerHTML='';$('activity').innerHTML='';$('screen').dataset.themePage='welcome';$('screen').innerHTML=welcome();$('nav').innerHTML='';$('nav').style.display='none';return}$('nav').style.display='';$('screen').dataset.themePage=tab;$('gold').textContent=fmt(s.gold);$('diamonds').textContent=fmt(s.diamonds);renderHero();$('activity').innerHTML=activity();const encounterKey=tab==='world'&&mapId!==null&&mobId!==null?mapId+':'+mobId:null;if(refreshPremiumInfo()){}else if(keepPurchase&&tab==='shop'&&shopKey&&!purchasePending){refreshPurchase()}else if(encounterKey!==null&&renderedEncounter===encounterKey&&refreshCombat(G.mobs[mobId])){}else{if(enemyAnimation){enemyAnimation.cancel();enemyAnimation=null} $('screen').innerHTML=({world,inv,forge,market,shop,vault,character,profile,mines,crusher,premium})[tab]()+farmDialogView();renderedEncounter=encounterKey}if(tab==='profile'&&$('build-label')&&window.IRUpdate)$('build-label').textContent='Sürüm '+window.IRUpdate.build;$('nav').innerHTML=tabs.map(([k,i,n],j)=>`<button data-act="tab:${k}" class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''}><span class="nav-art" style="--nav-x:${(j%5)*25}%;--nav-y:${Math.floor(j/5)*100}%" aria-hidden="true"></span>${n}</button>`).join('');themeResultFx();const page=tab==='world'?JSON.stringify([tab,mapId,mobId]):tab;if(renderedPage!==page){renderedPage=page;window.scrollTo?.(0,0)}}
+document.addEventListener('click',e=>{if((Date.now()<bagClickUntil&&e.target.closest?.('.bag-cell,.forge-panel,.forge-drag-bag'))||(Date.now()<crusherClickUntil&&e.target.closest?.('#crusher-slot,[data-crusher-ore]'))){e.preventDefault?.();return}let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,v,w,copy]=b.dataset.act.split(':');if(a==='gatehome'){if(save()){clearGate();location.reload()}else toast('İlerleme kaydedilemedi.');return}
+if(!s){
+ if(a==='home'){clearGate();render();return}
+ if(a==='register'||a==='login'){location.hash=a==='register'?'kayit':'giris';return}
+ if(a==='resume'){enterHero(b.dataset.hero);return}
+ if(a==='testexit'){exitTest();return}
+ if(a==='class'){picked=v;let val=$('charname').value;render();$('charname').value=val}
+ if(a==='create'){
+  const n=$('charname').value.trim();
+  if(!n){toast('Bir karakter adı yaz.');$('charname').focus();return}
+  if(!testMode){
+   const norm=x=>x.normalize('NFC').toLocaleLowerCase('tr-TR');
+   if(heroes().some(h=>norm(h.name)===norm(n)))return toast('Bu isim kayıtlı. Başka bir ad seç.');
+   try{heroKey=localStorage.getItem(KEY)===null?KEY:PREFIX+crypto.randomUUID()}
+   catch{return toast('Tarayıcı kayıt alanına erişilemedi.')}
+  }
+  s=G.create(n,picked);
+  if(testMode){testGrant(s);initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}
+  if(!save()){s=null;toast('Karakter kaydedilemedi. Depolama alanını kontrol et.');return}
+  if(!testMode)try{localStorage.setItem(LAST,heroKey)}catch{}
+  clearGate();resetView();render();
+ }
+ return
+}
+
 G.advance(s);
 if(premiumDetailKey){if(a==='premiuminfoclose'){premiumDetailKey=null;save();render()}return}
 if(purchasePending){if(a==='purchaseback'){purchasePending=null}else if(a==='premiumqty'&&purchasePending.kind==='premium'){const o=premiumOffer(purchasePending.key),max=Math.max(1,Math.floor(Number.MAX_SAFE_INTEGER/o.price)),n=v==='minus'?Math.max(1,purchasePending.n-1):v==='plus'?Math.min(max,purchasePending.n+1):Number(v);if(Number.isSafeInteger(n)&&n>0&&n<=max){purchasePending.n=n;purchasePending.total=n*o.price}}else if(a==='purchaseaccept'){finishPurchase()}else return;save();render();return}

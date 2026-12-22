@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 19:40 — Giriş ve kayıt (2026122228)
+- index.html, ui-v4.js ve gate.webp aynı commit içinde. Yeni açılış, #kayit ve #giris sayfaları, kayıt seçimi ve profilden geri dönüş. İlk kayıt iron-realms-v4, ek karakterler ayrı yerel anahtarlarda. Çevrim içi kimlik doğrulama yok.
+- Node sözdizimi ve örnek DOM/depolama ile oluşturma, sınıf, aynı ad engeli, eski kayıt korunması, tekrar giriş testleri geçti. Sonraki kontrol gerçek iPhone görünümü.
 ## 22 Aralık 2026 19:30 — Taşkabuk animasyonu geri alındı (2026122227)
 - Kullanıcı isteğiyle 973fa30 değişikliği geri alındı. ui-v4.js doğrudan 53701a7 sürümünden alındı, index.html eski tasarıma ve yeni sürüm numarasına geçti. beetle.webp kaldırıldı. Farm kuralları ve kayıtlar aynı.
 - JS sözdizimi ve önceki dosyanın SHA değeri doğrulandı. Gerçek iPhone kontrolü yapılmadı.
