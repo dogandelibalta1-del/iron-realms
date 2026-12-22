@@ -6,6 +6,45 @@ let testMode=false;const activeKey=()=>testMode?TEST_KEY:heroKey;
 function loadState(key){try{let a=JSON.parse(localStorage.getItem(key));if(a&&G.classes[a.cls]&&Array.isArray(a.items)){G.migrate(a);if(key===KEY&&!a.localDiamondGrantV1&&!localStorage.getItem('iron-local-grant-v1')){let h=2166136261;for(const ch of String(a.name).trim().toLocaleLowerCase('tr-TR'))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;if(h===4228654947){a.diamonds+=50000;a.localDiamondGrantV1=true;try{localStorage.setItem(KEY,JSON.stringify(a));localStorage.setItem('iron-local-grant-v1','1')}catch{}}}return a}}catch{}return null}
 const PREFIX=KEY+'-hero-', LAST=KEY+'-last';
 let heroKey=KEY,s=null;
+const SESSION=KEY+'-session-v1';
+let sessionRecord=null;
+function remember(){
+ const record=JSON.stringify({key:heroKey,salt:s.gateLock.salt,id:crypto.randomUUID()});
+ localStorage.setItem(SESSION,record);
+ sessionRecord=record;
+}
+function restore(){
+ try{
+  const raw=localStorage.getItem(SESSION);
+  if(!raw)return;
+  const data=JSON.parse(raw);
+  if(!data?.id||!data.salt||!heroes().some(h=>h.key===data.key&&h.locked))return;
+  const state=loadState(data.key);
+  if(!state?.gateLock?.hash||state.gateLock.salt!==data.salt)return;
+  heroKey=data.key;s=state;sessionRecord=raw;
+  if(location.hash)clearGate();
+ }catch{}
+}
+function sessionCurrent(){
+ return !sessionRecord||localStorage.getItem(SESSION)===sessionRecord;
+}
+function syncSession(){
+ try{
+  if(localStorage.getItem(SESSION)===sessionRecord)return;
+  s=null;sessionRecord=null;location.reload();
+ }catch{}
+}
+window.addEventListener('storage',e=>{if(e.key===SESSION||e.key===null)syncSession()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncSession()});
+function signOut(){
+ if(!s)return;
+ G.advance(s);
+ if(!save())return toast('İlerleme kaydedilemedi. Çıkış yapılmadı.');
+ try{localStorage.removeItem(SESSION)}catch{return toast('Oturum kapatılamadı.')}
+ sessionRecord=null;s=null;clearGate();location.reload();
+}
+restore();
+
 function heroes(){
  const list=[];
  try{
@@ -97,7 +136,7 @@ async function checkGate(create,button){
    if(!save()){s=null;return fail('Kayıt güncellenemedi. Depolama alanını kontrol et.')}
    if(before!==undefined&&(!s.farm||s.farm.stats.kills>before))toast('Çevrim dışı farm ilerlemesi işlendi.');
   }
-  try{localStorage.setItem(LAST,heroKey)}catch{}
+  try{localStorage.setItem(LAST,heroKey);remember()}catch{toast('Oturum saklanamadı. Tekrar giriş gerekebilir.')}
   resetView();clearGate();render();
  }catch{fail('Kayıt açılamadı. Tarayıcı depolama ayarlarını kontrol et.')}
  finally{checking=false;button.disabled=false}
@@ -128,7 +167,7 @@ let lootDetail=null,renderedLootDetail=null;
 if(s?.farm){mapId=G.mobs[s.farm.id].map;mobId=s.farm.id;tab='world'}
 function syncBagSlots(t){return G.syncBagSlots(t)}
 function swapBagSlots(t,from,to){const slots=syncBagSlots(t),limit=G.bagCapacity(t);if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=slots.length||to>=limit||!slots[from]||from>=limit&&slots[to])return false;[slots[from],slots[to]]=[slots[to],slots[from]];return true}
-const save=()=>{try{if(s){syncBagSlots(s);localStorage.setItem(activeKey(),JSON.stringify(s))}return true}catch{return false}};
+const save=()=>{try{if(s){if(!sessionCurrent())return false;syncBagSlots(s);localStorage.setItem(activeKey(),JSON.stringify(s))}return true}catch{return false}};
 const bar=(n,max,c='')=>`<div class="bar ${c}"><i style="width:${Math.max(0,Math.min(100,n/max*100))}%"></i></div>`;
 const btn=(t,a,c='',d=false)=>`<button data-act="${a}" class="${c}" ${d?'disabled':''}>${t}</button>`;
 const desc=i=>{const r=G.byId[i.id];return [['atk','saldırı'],['def','savunma'],['hp','maks. can']].filter(([k])=>r[k]>0).map(([k,label])=>'+'+G.rating(i,k)+' '+label).join(' · ')};
@@ -182,7 +221,7 @@ function initTestVaultWeapons(t){if(!t)return;if(!t.testVaultLegendaryDeliveryV1
 if(testMode&&s){initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}
 let testSwitchBusy=false;
 async function enterTest(){if(testMode||testSwitchBusy||!s)return;let code=prompt('Geliştirici test kodunu gir:');if(!code)return;testSwitchBusy=true;try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim().toUpperCase()));const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='5cc719fe69106e975458280d8c02db5163b1bcf1eef9fcbb3cf9a6bcaf1c23be'){toast('Test kodu geçersiz.');return}G.advance(s);if(!save())throw Error('normal save');let copy=loadState(TEST_KEY);if(!copy){copy=testGrant(JSON.parse(JSON.stringify(s)));copy.farm=null;copy.history=null;localStorage.setItem(TEST_KEY,JSON.stringify(copy))}initTestScrolls(copy);initTestSwords(copy);initTestLinen(copy);initTestBows(copy);initTestVaultWeapons(copy);localStorage.setItem(TEST_KEY,JSON.stringify(copy));localStorage.setItem(MODE_KEY,'1');testMode=true;s=copy;resetView();render();toast('Geliştirici test profili açıldı.')}catch{toast('Test profili açılamadı.')}finally{testSwitchBusy=false}}
-function exitTest(){if(!testMode)return;if(s&&!save()){toast('Test kaydı yapılamadı.');return}try{localStorage.removeItem(MODE_KEY)}catch{toast('Normal profile dönülemedi.');return}testMode=false;s=null;clearGate();resetView();if(s){G.advance(s);save()}render();toast('Normal karakterin için giriş yap.')}
+function exitTest(){if(!testMode)return;if(s&&!save()){toast('Test kaydı yapılamadı.');return}try{localStorage.removeItem(MODE_KEY)}catch{toast('Normal profile dönülemedi.');return}testMode=false;s=null;clearGate();restore();resetView();resetView();if(s){G.advance(s);save()}render();toast('Test modundan çıkıldı.')}
 function report(){let a=s.history;if(!a)return '';return `<div class="panel"><div class="eyebrow">SON FARM RAPORU</div><p>${esc(a.reason)}</p><div class="stats"><div class="stat"><small>Kesilen</small><b>${fmt(a.kills)}</b></div><div class="stat"><small>Altın</small><b>${fmt(a.gold)}</b></div><div class="stat"><small>XP</small><b>${fmt(a.xp)}</b></div><div class="stat"><small>Item</small><b>${fmt(a.items)}</b></div><div class="stat"><small>Parşömen</small><b>${fmt(a.stones)}</b></div><div class="stat"><small>Pot</small><b>${a.hp||0}</b></div></div>${a.missed?`<p class="tiny red">${a.missed} ganimet envanter dolu olduğu için alınamadı.</p>`:''}</div>`}
 
 const percent=(n,max)=>Math.max(0,Math.min(100,max>0?n/max*100:0))+'%';
@@ -330,8 +369,39 @@ function merchantSellGrid(){return syncBagSlots(s).map((key,j)=>{let html='';if(
 function shop(){const items=G.bagItems(s);return `<h2 class="title">Market</h2><div class="trade-tabs">${btn('Satın al','shopmode:buy',shopMode==='buy'?'active':'')}${btn('Eşya sat','shopmode:sell',shopMode==='sell'?'active':'')}</div>${shopMode==='buy'?merchantCatalog():`<div class="panel compact-bag"><div class="row"><div class="eyebrow">SATILABİLİR EŞYALAR</div><small>${G.bagUsed(s)}/${G.bagCapacity(s)}</small></div>${bulkControls(items)}<div class="inventory-tiles merchant-sell-grid">${merchantSellGrid()}</div></div>`}${purchasePending?confirmationSheet():shopKey?purchaseSheet():detail()}`}
 function character(){return ''}
 function profile(){
- return `<h2 class="title">Profil</h2><div class="panel"><div class="eyebrow">KARAKTERİM</div><h3 style="overflow-wrap:anywhere">${esc(s.name)}</h3><p>${G.classes[s.cls].name} · Seviye ${s.level}</p><p class="muted">İlerlemen bu tarayıcıda kayıtlı.</p>${testMode?btn('Normal profile dön','testexit','full'):btn('Giriş ekranına dön','gatehome','full')}</div>`
+ return `<h2 class="title">Profil</h2><div class="panel">${testMode?btn('Normal profile dön','testexit','full'):btn('Hesap İşlemleri','account','full')}${btn('Çıkış Yap','signout','danger full')}</div>`;
 }
+function openAccount(){
+ const box=$('account-box');
+ $('account-name').textContent=s.name;
+ $('account-info').textContent=G.classes[s.cls].name+' · Seviye '+s.level;
+ $('account-form').reset();$('account-error').textContent='';
+ box.showModal();
+}
+$('account-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.target,button=$('account-save'),state=s;
+ if(!state||testMode||button.disabled)return;
+ const err=msg=>$('account-error').textContent=msg;
+ const current=$('account-current').value,value=$('account-new').value;
+ if(Array.from(value.trim()).length<8)return err('En az 8 karakterlik bir şifre seç.');
+ if(value!==$('account-confirm').value)return err('Yeni şifreler eşleşmiyor.');
+ if(value===current)return err('Yeni şifren eskisinden farklı olmalı.');
+ button.disabled=true;err('');
+ try{
+  const lock=state.gateLock,salt=Uint8Array.from(atob(lock.salt),c=>c.charCodeAt(0));
+  if(await derivePass(current,salt)!==lock.hash)return err('Mevcut şifre yanlış.');
+  const bytes=crypto.getRandomValues(new Uint8Array(16)),hash=await derivePass(value,bytes);
+  if(s!==state||!sessionCurrent()||!$('account-box').open||current!==$('account-current').value||value!==$('account-new').value||value!==$('account-confirm').value)return;
+  state.gateLock={salt:btoa(String.fromCharCode(...bytes)),hash};
+  if(!save()){state.gateLock=lock;return err('Yeni şifre kaydedilemedi.')}
+  $('account-box').close();form.reset();
+  try{remember();toast('Şifren güncellendi.')}catch{toast('Şifre değişti. Sonraki açılışta yeniden giriş yap.')}
+ }catch{err('Şifre güncellenemedi.')}
+ finally{button.disabled=false}
+});
+$('account-box').addEventListener('close',()=>$('account-form').reset());
+
 let selectedOre=null,mysticaHelp=false,crusherDrag=null,crusherClickUntil=0;
 const mysticaKeys=()=>[...G.oreKeys,...G.chestKeys];
 function mineHelpView(){const k=G.equippedPickaxe(s)||G.pickaxeKey;return `<div class="item-overlay"><div class="item-backdrop" data-act="minehelpclose"></div><section class="item-sheet mystica-help-sheet" role="dialog" aria-modal="true" aria-labelledby="mine-help-title"><div class="row"><span class="eyebrow" id="mine-help-title">MADENLER</span>${btn('✕','minehelpclose')}</div><p>Demir Kazmayı NPC marketten 100.000 altına alıp silah yuvasına kuşan. Altın Kazma elmas mağazasında bulunur.</p><p>Canavar farmını durdur ve maden farmını başlat. Her 60 saniyede bir kazı yapılır; farm normalde 2 saat, Kadim Kum Saati aktifken 5 saat sürer. Taşları Mystica'da işle.</p><p class="green">Altın Kazma ametist, yakut ve kadim altın taş ihtimalini 3 katına çıkarır.</p><div class="mine-odds"><div class="eyebrow">DROP ORANLARI · ${G.supplyNames[k]}</div>${G.ores.map(o=>`<div class="row"><small>${o.name}</small><b>%${(G.oreWeight(o,k)/100).toLocaleString('tr-TR')}</b></div>`).join('')}<div class="row"><small>Boş kazı</small><b>%${((10000-G.ores.reduce((a,o)=>a+G.oreWeight(o,k),0))/100).toLocaleString('tr-TR')}</b></div></div>${btn('Kapat','minehelpclose','full')}</section></div>`}
@@ -393,7 +463,9 @@ function refreshPremiumInfo(){
  return true;
 }
 function render(keepPurchase=false){document.body.classList.toggle('at-gate',!s);if(bagDrag||crusherDrag)return;document.documentElement?.classList.toggle('premium-modal-open',!!(s&&tab==='premium'&&premiumDetailKey&&!purchasePending));refreshLootDetail();if(!s){renderedHero=null;renderedEncounter=null;renderedPage=null;$('gold').textContent='0';$('diamonds').textContent='0';$('hero').innerHTML='';$('activity').innerHTML='';$('screen').dataset.themePage='welcome';$('screen').innerHTML=welcome();$('nav').innerHTML='';$('nav').style.display='none';return}$('nav').style.display='';$('screen').dataset.themePage=tab;$('gold').textContent=fmt(s.gold);$('diamonds').textContent=fmt(s.diamonds);renderHero();$('activity').innerHTML=activity();const encounterKey=tab==='world'&&mapId!==null&&mobId!==null?mapId+':'+mobId:null;if(refreshPremiumInfo()){}else if(keepPurchase&&tab==='shop'&&shopKey&&!purchasePending){refreshPurchase()}else if(encounterKey!==null&&renderedEncounter===encounterKey&&refreshCombat(G.mobs[mobId])){}else{if(enemyAnimation){enemyAnimation.cancel();enemyAnimation=null} $('screen').innerHTML=({world,inv,forge,market,shop,vault,character,profile,mines,crusher,premium})[tab]()+farmDialogView();renderedEncounter=encounterKey}$('nav').innerHTML=tabs.map(([k,i,n],j)=>`<button data-act="tab:${k}" class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''}><span class="nav-art" style="--nav-x:${(j%5)*25}%;--nav-y:${Math.floor(j/5)*100}%" aria-hidden="true"></span>${n}</button>`).join('');themeResultFx();const page=tab==='world'?JSON.stringify([tab,mapId,mobId]):tab;if(renderedPage!==page){renderedPage=page;window.scrollTo?.(0,0)}}
-document.addEventListener('click',e=>{if((Date.now()<bagClickUntil&&e.target.closest?.('.bag-cell,.forge-panel,.forge-drag-bag'))||(Date.now()<crusherClickUntil&&e.target.closest?.('#crusher-slot,[data-crusher-ore]'))){e.preventDefault?.();return}let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,v,w,copy]=b.dataset.act.split(':');if(a==='gatehome'){if(save()){clearGate();location.reload()}else toast('İlerleme kaydedilemedi.');return}
+document.addEventListener('click',e=>{if((Date.now()<bagClickUntil&&e.target.closest?.('.bag-cell,.forge-panel,.forge-drag-bag'))||(Date.now()<crusherClickUntil&&e.target.closest?.('#crusher-slot,[data-crusher-ore]'))){e.preventDefault?.();return}let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,v,w,copy]=b.dataset.act.split(':');if(a==='signout'){signOut();return}
+if(a==='account'&&s&&!testMode){openAccount();return}
+if(a==='closeaccount'){$('account-box').close();return}
 if(!s){
  if(a==='home'){clearGate();render();return}
  if(a==='register'||a==='login'){location.hash=a==='register'?'kayit':'giris';return}
