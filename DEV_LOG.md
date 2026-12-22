@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Tek sıralı alt navigasyon (2026122241)
+- Dünya, Eşya, Karakter, Market ve Menü tek sıra; diğer dokuz bölüm ayrı tam sayfa Menü listesinde (Kadim Örs, Pazar, Madenler, Mystica, Kasa, Elmas Mağazası, Evcil Hayvanlar, Kuluçka Merkezi, Profil). Eski atlas indeksleri korunur; yeni menü/özel girişler SVG simge. Karakter ana sayfasında istatistikler ve aktif pet özeti, pet ve kuluçka yönetimi doğrudan Menü üzerinden. Aktif eğitim bağlantısı, alt bar seçili durumu, geri dönüş ve kuluçka durum satırı korunur.
+- Alt boşluk 76px + iPhone safe area; motor ve kayıt sistemi değişmedi. JS sözdizimi, beş alt sekme, dokuz liste bağlantısı, atlas indeksleri ve pet yönlendirmesi kontrol edildi. Fiziksel iPhone/Pages testi yapılmadı.
+
 ## 22 Aralık 2026 — Evcil hayvan, kuluçka ve eğitim (2026122240)
 - 4 ayrı yumurta: Ork Muhafızı %0,5 Kurt; Mağara Gölgesi %0,8 Golem; Kara Ejder %1 Anka; Kadim Hükümdar %0,8 Ejderha. Talih Tılsımı oranı iki katına çıkarır. Yumurta stok/kasa/ganimet desteği var. Aynı türden birden fazla kalıcı pet ayrı kaydedilebilir.
 - Karakter → Kuluçka Merkezi: 1 yuva, 6 manuel 2 saatlik döngü, toplam 12 saat. Diğer farm ile eşzamanlı, çevrim dışı süre işler, döngü otomatik tekrarlanmaz. Yumurtayı Aç ile pet oluşur.
