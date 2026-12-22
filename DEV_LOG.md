@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 19:50 — Profil sadeleştirme (2026122229)
+- ui-v4.js ve index.html aynı commit. Kullanıcı isteğiyle profilden son farm raporu, geliştirici testi, sürüm ve sıfırlama kartları çıkarıldı. Normal profile dönüş korundu. Dünya ve savaş raporu ile otomatik güncellemeler sürüyor.
+- Node sözdizimi, kayıt geçişleri ve profil görünümü örnek DOM testleri geçti. Sırada iPhone kontrolü ve yeni profil içeriği kararı var.
 ## 22 Aralık 2026 19:44 — Statik yayın
 - 8d1038a giriş ekranı yayını sırasında Jekyll, AGENTS.md işlenirken GitHub Metadata API 503 hatası aldı. Statik HTML/CSS/JS için .nojekyll eklendi. Oyun içeriği değişmedi. Pages sonucu kontrol edilecek.
 ## 22 Aralık 2026 19:40 — Giriş ve kayıt (2026122228)
