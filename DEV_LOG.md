@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 — Ateş Diyarı HD canavar görselleri
+- Kullanıcı tarafından onaylanan 10 özgün canavar görseli gerçek alfa kanalı korunarak ayrı 432×432 WebP dosyalarına optimize edildi. fire-hd/fire-0.webp – fire-9.webp; Lav Golemi, Kül Kurdu, Kor Yılanı, Kızıl Akrep, Magma Böceği, Alev Şövalyesi, Ateş İblisi, Cehennem Muhafızı, Volkan Titanı, Kara Ejder sırasıyla bağlandı. Liste ve savaş ekranında ortak monsterArt kullanılır; kırpılmadan merkezlenir.
+- Build 2026122225. On dosyanın Git blob SHA doğrulaması, tüm 10 canavar ve diğer bölgelerin görsel eşleşmeleri, JS sözdizimi kontrol edildi. Motor dosyası değiştirilmedi. Fiziksel iPhone ve canlı Pages dağıtım testi henüz yok.
+
 ## 18 Aralık 2026 — Elmas Mağazası bilgi penceresi kaydırma
 - Tüm premium ürün bilgi pencereleri güvenli ekran alanı içinde merkezlenir; üst kapatma ve alt Kapat butonları sabit, yalnız orta içerik kaydırılabilir. Arka plan kaydırması pencere açıkken kilitlenir, kapatılınca açılır. Mevcut refreshPremiumInfo canlı süre güncellemesi korunur; her saniye içerik yeniden oluşturulmaz. Kanat süre açıklamasındaki tekrar kaldırıldı.
 - Build 2026121824. JS sözdizimi, sekiz ürün bilgi penceresi şablonu ve kaydırma katmanlarının bağlantısı kontrol edildi. Fiziksel iPhone testi yok. Motor değişmedi.
