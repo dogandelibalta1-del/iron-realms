@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 20:03 — Giriş düğmeleri (2026122233)
+- ui-v4.js ve index.html aynı commit. Kullanıcı isteğiyle Devam Et kaldırıldı. Oturum açıkken otomatik giriş korundu.
+- Node ve örnek DOM testi geçti. Çıkıştan sonra yalnız Giriş Yap ve Kayıt Ol görünüyor. iPhone kontrolü bekliyor.
 ## 22 Aralık 2026 — Lanetli Krallık canavar görselleri (2026122232)
 - On ayrı 432×432 şeffaf WebP: Ruh Avcısı, Lanetli İskelet, Mezar Örümceği, Gölge Şövalyesi, Kara Ruh, Lanetli Kral, Ölüm Büyücüsü, Ruh Yiyen, Kıyamet Bekçisi, Kadim Hükümdar. İlk altı tekli üretim, son dört toplu taslaktan ayrı kesit. Liste ve savaş ekranları ortak monsterArt ile güncellendi.
 - Son ana sürümdeki oturum ve şifre değişiklikleri korunur. Motor, canavar güçleri ve drop oranları değiştirilmedi. On görsel SHA, JS sözdizimi, canavar eşleşmeleri ve diğer bölgelerin regresyon kontrolü. Fiziksel iPhone/Pages testi yapılmadı.

@@ -158,7 +158,7 @@ function welcome(){
  if(login)return `<section class="gate gate-form">${back}<div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Giriş Yap</h2>
  ${loginForm(list)}${register}${note}</div></section>`;
  return `<section class="gate gate-main"><div><div class="gate-kicker">DARK FANTASY · IDLE RPG</div><h1>IRON REALMS</h1><div class="gate-orn">◆</div></div>
- <div class="gate-actions">${list.length?`<button class="gate-btn primary" data-act="resume" data-hero="${esc(list[0].key)}">Devam Et<small>${esc(list[0].name)} · Sv. ${list[0].level}</small></button>`:''}
+ <div class="gate-actions">
  <div class="gate-pair"><button class="gate-btn" data-act="login">Giriş Yap</button>${register}</div>${note}</div></section>`;
 }
 
@@ -469,7 +469,6 @@ if(a==='closeaccount'){$('account-box').close();return}
 if(!s){
  if(a==='home'){clearGate();render();return}
  if(a==='register'||a==='login'){location.hash=a==='register'?'kayit':'giris';return}
- if(a==='resume'){chosen=b.dataset.hero;location.hash='giris';return}
  if(a==='class'){
   picked=v;
   document.querySelectorAll('#classchoices button').forEach(c=>{
