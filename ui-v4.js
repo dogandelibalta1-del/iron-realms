@@ -64,24 +64,36 @@ function heroes(){
 function gatePage(){return testMode?'kayit':location.hash.slice(1)}
 function clearGate(){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(!s){render();window.scrollTo(0,0)}});
-let chosen='',checking=false;
+let checking=false;
 function passwordFields(setup){
  return `<label for="pass">Şifre</label>
  <input type="password" id="pass" autocomplete="${setup?'new':'current'}-password" maxlength="128" placeholder="${setup?'En az 8 karakter':'Şifreni yaz'}" required>
  ${setup?'<label for="repeat-pass">Şifre tekrarı</label><input type="password" id="repeat-pass" autocomplete="new-password" maxlength="128" placeholder="Şifreni tekrar yaz" required><small class="local-note">Bu oyuna özel bir şifre seç. Şifre kurtarma yok.</small>':''}
  <p role="alert" id="pass-error"></p>`;
 }
-function loginForm(list){
- if(!list.length)return '<p>Bu tarayıcıda henüz karakterin yok.</p>';
- const current=list.find(h=>h.key===chosen)||list[0];
- const setup=!current.locked;
- return `<label for="login-hero">Karakter</label><select id="login-hero">${list.map(h=>`<option value="${esc(h.key)}" ${h===current?'selected':''}>${esc(h.name)} · ${G.classes[h.cls].name} · Sv. ${h.level}</option>`).join('')}</select>
- ${setup?'<p>Bu karakterin ilk girişi için şifre belirle. İlerlemen korunacak.</p>':''}
+const norm=x=>x.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
+function findUser(name){
+ const all=heroes();
+ return all.find(h=>h.name===name)||all.find(h=>norm(h.name)===norm(name));
+}
+function loginFields(setup){
+ return `${setup?'<p>İlk girişin için şifre belirle. İlerlemen korunacak.</p>':''}
  ${passwordFields(setup)}
  <button class="gate-btn primary" data-act="unlock">${setup?'Şifre Belirle ve Giriş Yap':'Giriş Yap'}</button>`;
 }
+function loginForm(){
+ return `<label for="login-hero">Kullanıcı adı</label>
+ <input id="login-hero" type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Kullanıcı adını yaz" required>
+ <div id="login-fields">${loginFields(false)}</div>`;
+}
+function syncLogin(user){
+ const setup=!!user&&!user.locked;
+ if(setup===!!$('repeat-pass'))return false;
+ $('login-fields').innerHTML=loginFields(setup);
+ return true;
+}
 document.addEventListener('change',e=>{
- if(!s&&e.target.id==='login-hero'){chosen=e.target.value;render()}
+ if(!s&&e.target.id==='login-hero')syncLogin(findUser(e.target.value.trim()));
 });
 document.addEventListener('keydown',e=>{
  if(s||e.key!=='Enter'||e.isComposing||!['pass','repeat-pass'].includes(e.target.id))return;
@@ -98,27 +110,28 @@ async function checkGate(create,button){
  if(checking||s)return;
  const field=$('pass'),repeat=$('repeat-pass'),error=$('pass-error'),value=field.value;
  function fail(msg){error.textContent=msg;error.scrollIntoView?.({block:'nearest'})}
- const name=create?$('charname').value.trim():'',cls=picked;
- if(create&&!name){$('charname').focus();return fail('Bir karakter adı yaz.')}
+ const input=$(create?'charname':'login-hero'),name=input.value.trim(),cls=picked;
+ if(!name){input.focus();return fail('Kullanıcı adını yaz.')}
+ const selected=create?null:findUser(name);
+ if(!create&&syncLogin(selected))return;
  if(!value)return fail('Şifreni yaz.');
  if(repeat&&Array.from(value.trim()).length<8)return fail('En az 8 karakterlik bir şifre seç.');
  if(repeat&&value!==repeat.value)return fail('Şifreler eşleşmiyor.');
  checking=true;button.disabled=true;error.textContent='';
  try{
   if(!globalThis.crypto?.subtle)return fail('Şifre için oyunu HTTPS üzerinden aç.');
-  const key=create?null:$('login-hero').value;
-  const selected=create?null:heroes().find(h=>h.key===key);
-  if(!create&&!selected)return fail('Karakter bulunamadı.');
+  const key=selected?.key;
+  if(!create&&!selected)return fail('Kullanıcı adı veya şifre yanlış.');
   const old=create?null:JSON.parse(localStorage.getItem(key));
   const lock=old?.gateLock;
   if(Boolean(lock)===Boolean(repeat))return fail('Kayıt değişti. Giriş ekranını yeniden aç.');
   const salt=lock?Uint8Array.from(atob(lock.salt),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
   const hash=await derivePass(value,salt);
-  if(field!==$('pass')||s||field.value!==value||repeat&&repeat.value!==value)return;
+  if(name!==input.value.trim()||field!==$('pass')||s||field.value!==value||repeat&&repeat.value!==value)return;
   const nextLock={salt:btoa(String.fromCharCode(...salt)),hash};
   if(create){
    if(name!==$('charname').value.trim()||picked!==cls)return;
-   const norm=x=>x.normalize('NFC').toLocaleLowerCase('tr-TR');
+
    if(heroes().some(h=>norm(h.name)===norm(name)))return fail('Bu isim kayıtlı. Başka bir ad seç.');
    heroKey=localStorage.getItem(KEY)===null?KEY:PREFIX+crypto.randomUUID();
    s=G.create(name,cls);s.gateLock=nextLock;
@@ -126,7 +139,7 @@ async function checkGate(create,button){
   }else{
    const latest=JSON.parse(localStorage.getItem(key));
    if(!latest||JSON.stringify(latest.gateLock)!==JSON.stringify(lock))return fail('Kayıt değişti. Giriş ekranını yeniden aç.');
-   if(lock&&hash!==lock.hash)return fail('Şifre yanlış. Tekrar dene.');
+   if(lock&&hash!==lock.hash)return fail('Kullanıcı adı veya şifre yanlış.');
    const state=loadState(key);
    if(!state)return fail('Kayıt açılamadı.');
    if(!lock)state.gateLock=nextLock;
@@ -143,20 +156,20 @@ async function checkGate(create,button){
 }
 
 function welcome(){
- const list=heroes(),reg=gatePage()==='kayit',login=gatePage()==='giris';
+ const reg=gatePage()==='kayit',login=gatePage()==='giris';
  const back='<button class="gate-back" data-act="home">‹ &nbsp; Giriş ekranı</button>';
  const note='<small class="local-note">Karakterler yalnızca bu tarayıcıda saklanır.</small>';
  const register='<button class="gate-btn primary" data-act="register">Kayıt Ol</button>';
  if(reg)return `<section class="gate gate-form">${testMode?'':back}
  <div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Kayıt Ol</h2>
- <label for="charname">Karakter adı</label>
- <input id="charname" maxlength="24" placeholder="Karakterinin adını yaz" autocomplete="username" spellcheck="false">
+ <label for="charname">Kullanıcı adı</label>
+ <input id="charname" maxlength="24" placeholder="Kullanıcı adını yaz" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false">
  ${passwordFields(true)}
  <div class="gate-label">Sınıfını seç</div>
  <div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" aria-pressed="${k===picked}" data-act="class:${k}"><span class="class-symbol">${c.icon}</span><span><b>${c.name}</b><small>${{warrior:'Kılıç · Yakın dövüş',archer:'Yay · Menzilli dövüş',mage:'Asa · Büyü'}[k]}</small></span><span class="check">${k===picked?'✓':''}</span></button>`).join('')}</div>
  <button class="gate-btn primary" data-act="create">Kaydol ve Oyuna Başla</button>${note}${testMode?btn('Normal profile dön','testexit','full'):''}</div></section>`;
  if(login)return `<section class="gate gate-form">${back}<div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Giriş Yap</h2>
- ${loginForm(list)}${register}${note}</div></section>`;
+ ${loginForm()}${register}${note}</div></section>`;
  return `<section class="gate gate-main"><div><div class="gate-kicker">DARK FANTASY · IDLE RPG</div><h1>IRON REALMS</h1><div class="gate-orn">◆</div></div>
  <div class="gate-actions">
  <div class="gate-pair"><button class="gate-btn" data-act="login">Giriş Yap</button>${register}</div>${note}</div></section>`;

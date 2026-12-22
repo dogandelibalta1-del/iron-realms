@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 20:08 — Kullanıcı adıyla giriş (2026122234)
+- ui-v4.js ve index.html aynı commit. Karakter listesi kaldırıldı. Kayıt ve girişte kullanıcı adı yazılır. Eski karakter adları korunur.
+- Node ve örnek DOM testinde liste yokluğu, bilinmeyen ad, hatalı şifre, doğru ad ve otomatik giriş geçti. iPhone kontrolü bekliyor.
 ## 22 Aralık 2026 20:03 — Giriş düğmeleri (2026122233)
 - ui-v4.js ve index.html aynı commit. Kullanıcı isteğiyle Devam Et kaldırıldı. Oturum açıkken otomatik giriş korundu.
 - Node ve örnek DOM testi geçti. Çıkıştan sonra yalnız Giriş Yap ve Kayıt Ol görünüyor. iPhone kontrolü bekliyor.
