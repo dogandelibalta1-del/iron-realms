@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 19:27 — Taşkabuk Böceği (2026122226)
+- Kullanıcı isteğiyle yalnızca mağara 39 savaş ekranına bekleme, darbe, karşı saldırı ve ölüm eklendi. Aynı commit içinde index.html, ui-v4.js ve beetle.webp. Kayıt ve farm kuralları değişmedi.
+- Node sözdizimi, gerçek tur hesabı ve örnek DOM ile animasyon seçimi, WebP SHA kontrol edildi. Sırada iPhone üzerinde hareket ve geçiş kontrolü var.
 ## 22 Aralık 2026 — Ateş Diyarı HD canavar görselleri
 - Kullanıcı tarafından onaylanan 10 özgün canavar görseli gerçek alfa kanalı korunarak ayrı 432×432 WebP dosyalarına optimize edildi. fire-hd/fire-0.webp – fire-9.webp; Lav Golemi, Kül Kurdu, Kor Yılanı, Kızıl Akrep, Magma Böceği, Alev Şövalyesi, Ateş İblisi, Cehennem Muhafızı, Volkan Titanı, Kara Ejder sırasıyla bağlandı. Liste ve savaş ekranında ortak monsterArt kullanılır; kırpılmadan merkezlenir.
 - Build 2026122225. On dosyanın Git blob SHA doğrulaması, tüm 10 canavar ve diğer bölgelerin görsel eşleşmeleri, JS sözdizimi kontrol edildi. Motor dosyası değiştirilmedi. Fiziksel iPhone ve canlı Pages dağıtım testi henüz yok.
