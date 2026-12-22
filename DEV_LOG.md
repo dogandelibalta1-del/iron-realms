@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 — Kutu ve Kanat HD görselleri (2026122238)
+- Onaylanan 2×2 görselden kırmızı, yeşil, mavi kutu ve Kanat ayrı 256×256 şeffaf WebP olarak çıkarıldı; toplam 107.568 bayt. Ortak chestArt ve wingArt üzerinden ganimet, envanter, kasa, Mystica, Elmas Market ve detay ekranlarına bağlandı. Eşya görselleri merkezlenir ve kırpılmaz.
+- Motor, kutu ödülleri ve drop oranları, Kanat fiyatı, +300 HP ve aktivasyon süresi, kayıt ve admin kasası değişmedi. JS sözdizimi, dört görsel eşleşmesi, diğer stok görselleri ve sürüm bağlantısı kontrol edildi. Fiziksel iPhone/Pages testi yapılmadı.
+
 ## 22 Aralık 2026 20:21 — Yerel admin kasası (2026122237)
 - game-v4.js, ui-v4.js ve index.html aynı commit. Yalnız admin adlı kayıtta özel kodla yerel kasa etkinleştirme. 100 × 40 yuva, katalog ve stoktan eksik türler bir kez eklenir. Normal kapasite 400. Sunucu yetkisi yok.
 - Node örnek DOM testleri yanlış kod, 155 ekipman + 28 stok, sayfa 100, kapasite, tekrar giriş ve normal hesap için geçti. Gerçek cihazda etkinleştirme bekliyor.
