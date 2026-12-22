@@ -2,6 +2,8 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 19:44 — Statik yayın
+- 8d1038a giriş ekranı yayını sırasında Jekyll, AGENTS.md işlenirken GitHub Metadata API 503 hatası aldı. Statik HTML/CSS/JS için .nojekyll eklendi. Oyun içeriği değişmedi. Pages sonucu kontrol edilecek.
 ## 22 Aralık 2026 19:40 — Giriş ve kayıt (2026122228)
 - index.html, ui-v4.js ve gate.webp aynı commit içinde. Yeni açılış, #kayit ve #giris sayfaları, kayıt seçimi ve profilden geri dönüş. İlk kayıt iron-realms-v4, ek karakterler ayrı yerel anahtarlarda. Çevrim içi kimlik doğrulama yok.
 - Node sözdizimi ve örnek DOM/depolama ile oluşturma, sınıf, aynı ad engeli, eski kayıt korunması, tekrar giriş testleri geçti. Sonraki kontrol gerçek iPhone görünümü.
