@@ -92,40 +92,8 @@ function combatPots(){return ['hp'].map(stat=>{const k=chosenPot(stat);if(!k)ret
 function combatLogs(){return s.logs.map(l=>`<div class="${l.includes('−')?'red':l.includes('Ganimet')?'gold':'green'}">${esc(l)}</div>`).join('')}
 function encounter(m){const f=s.farm?.id===m.id?s.farm:null;return `<div class="panel combat-panel" id="combat-panel" data-kills="${f?.stats.kills??-1}" data-round="${f?.round??-1}"><div id="combat-enemy" class="enemy map${m.map} ${m.boss?'boss-scene':m.elite?'elite-scene':''} ${f?'engaged':''}"><div class="eyebrow">${m.boss?'BOSS · ':m.elite?'ELİT · ':''}SEVİYE ${m.level}</div><div class="art">${monsterArt(m)}</div><span id="theme-damage" class="theme-damage" aria-hidden="true"></span><h3>${esc(m.name)}</h3><div class="combat-vital"><div class="row tiny"><b>Canavar HP</b><span id="enemy-hp-text">${f?f.ehp:m.hp} / ${m.hp}</span></div>${liveBar('enemy-hp',f?f.ehp:m.hp,m.hp,'hp')}</div><div class="tiny muted">Saldırı ${m.atk} · Savunma ${m.def}</div></div><div class="combat-player" id="combat-player" ${f?'':'hidden'}><div class="row"><div><div class="eyebrow">KARAKTERİN</div><b>${esc(s.name)}</b></div><small id="combat-level">Sv. ${s.level}</small></div><div class="combat-vital"><div class="row tiny"><span>❤️ Can</span><b id="combat-hp-text">${s.hp} / ${G.hpMax(s)}</b></div>${liveBar('combat-hp',s.hp,G.hpMax(s),'hp')}</div><div class="combat-kills row tiny"><span>Bu farmdaki zafer</span><b id="combat-kills" class="gold">${fmt(f?.stats.kills||0)}</b></div></div><div id="combat-controls">${combatControls(m,f)}</div><div id="combat-pots" class="grid combat-pots">${combatPots()}</div><button class="full loot-toggle" data-act="droptoggle" aria-expanded="${dropOpen}" aria-controls="combat-drops"><span>Ganimetler · Drop oranları</span><span id="drop-chevron">${dropOpen?'⌃':'⌄'}</span></button><div id="combat-drops" class="combat-drops" ${dropOpen?'':'hidden'}>${dropGrid(m)}</div></div><div class="panel"><div class="eyebrow">SAVAŞ GÜNLÜĞÜ</div><div id="combat-log" class="log">${combatLogs()}</div></div><div id="combat-report">${report()}</div>`}
 function themeMotion(node,frames,options){try{if(node&&typeof node.animate==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)node.animate(frames,options)}catch{}}
-function mountBeetle(){
- const art=document.querySelector('#combat-enemy .art .cave-hd');
- if(!art||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
- const atlas=new Image();
- atlas.onload=()=>{
-  if(!art.isConnected)return;
-  art.style.backgroundImage='url("'+atlas.src+'")';
-  art.style.backgroundPosition='0% 0%';
-  art.style.backgroundSize='600% 400%';
-  art.classList.add('stone-beetle');
- };
- atlas.src='./beetle.webp?v=2026122226';
-}
-function beetleTurn(enemy,killed){
- const art=enemy.querySelector('.stone-beetle');
- if(!art)return;
- const frames=[];
- function pose(col,row,ms,opacity=1){
-  frames.push({backgroundPosition:(20*col)+'% '+(100*row/3)+'%',offset:ms/1000,opacity,easing:'steps(1,end)'});
- }
- if(killed){
-  for(let i=0;i<6;i++)pose(i,3,i*85);
-  pose(5,3,570);frames.at(-1).easing='linear';
-  pose(5,3,700,0);pose(0,0,710,0);frames.at(-1).easing='linear';
- }else{
-  [0,1,3,4,5].forEach((col,i)=>pose(col,2,i*58));
-  [300,405,530,650,710,825].forEach((ms,col)=>pose(col,1,ms));
- }
- pose(0,0,1000);
- themeMotion(art,frames,{duration:1000});
-}
-function themeCombatFx(box,enemy,f,killed){
+function themeCombatFx(box,enemy,f){
  const prior=Number(box.dataset.round),round=f?.round??-1;box.dataset.round=String(round);if(!f||prior<0||round<=prior)return;
- beetleTurn(enemy,killed);
  const hit=s.logs.map(x=>String(x).match(/^Normal saldırı: (\d+) hasar( · KRİTİK)?$/)).find(Boolean),node=$('theme-damage');
  if(hit&&node){node.textContent='−'+fmt(Number(hit[1]));node.classList.toggle('critical',!!hit[2]);themeMotion(node,[{opacity:1,transform:'translate(-50%,-15%) scale(1.1)'},{opacity:0,transform:'translate(-50%,-95%) scale(.98)'}],{duration:600,easing:'ease-out'})}
  themeMotion(enemy.querySelector?.('.art'),[{transform:'translateX(0)',opacity:1},{transform:'translateX(3px)',opacity:.85,offset:.28},{transform:'translateX(0)',opacity:1}],{duration:180});
@@ -143,7 +111,7 @@ const target=percent(f?f.ehp:m.hp,m.hp);
 if(killed&&typeof hp.animate==='function'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
 const from=hp.style.width||'100%';hp.style.transition='none';hp.style.width=target;const animation=hp.animate([{width:from},{width:'0%',offset:.48},{width:'0%',offset:.56},{width:target}],{duration:620,easing:'ease-in-out'});enemyAnimation=animation;animation.onfinish=()=>{if(enemyAnimation===animation){enemyAnimation=null;hp.style.transition=''}}}
 else if(!enemyAnimation){putBar('enemy-hp',f?f.ehp:m.hp,m.hp)}
-box.dataset.kills=String(next);themeCombatFx(box,enemy,f,killed);enemy.classList.toggle('engaged',!!f);putText('enemy-hp-text',(f?f.ehp:m.hp)+' / '+m.hp);
+box.dataset.kills=String(next);themeCombatFx(box,enemy,f);enemy.classList.toggle('engaged',!!f);putText('enemy-hp-text',(f?f.ehp:m.hp)+' / '+m.hp);
 const player=$('combat-player');if(player)player.hidden=!f;
 putText('combat-level','Sv. '+s.level);putText('combat-hp-text',s.hp+' / '+G.hpMax(s));putBar('combat-hp',s.hp,G.hpMax(s));putText('combat-kills',fmt(f?.stats.kills||0));
 putHtml('combat-controls',combatControls(m,f));putHtml('combat-pots',combatPots());const drops=$('combat-drops');if(drops){drops.hidden=!dropOpen;if(dropOpen){const rateKey=G.talismanKeys.map(k=>String(G.premiumInBag(s,k))).join(':');if(drops.dataset.rateKey!==rateKey){drops.innerHTML=dropGrid(m);drops.dataset.rateKey=rateKey}}}const toggle=$('drop-chevron');if(toggle){toggle.textContent=dropOpen?'⌃':'⌄';toggle.parentElement?.setAttribute('aria-expanded',String(dropOpen))}
@@ -304,7 +272,7 @@ function refreshPremiumInfo(){
  if(status.textContent!==p.status)status.textContent=p.status;
  return true;
 }
-function render(keepPurchase=false){if(bagDrag||crusherDrag)return;document.documentElement?.classList.toggle('premium-modal-open',!!(s&&tab==='premium'&&premiumDetailKey&&!purchasePending));refreshLootDetail();if(!s){renderedHero=null;renderedEncounter=null;renderedPage=null;$('gold').textContent='0';$('diamonds').textContent='0';$('hero').innerHTML='';$('activity').innerHTML='';$('screen').dataset.themePage='welcome';$('screen').innerHTML=welcome();$('nav').innerHTML='';$('nav').style.display='none';return}$('nav').style.display='';$('screen').dataset.themePage=tab;$('gold').textContent=fmt(s.gold);$('diamonds').textContent=fmt(s.diamonds);renderHero();$('activity').innerHTML=activity();const encounterKey=tab==='world'&&mapId!==null&&mobId!==null?mapId+':'+mobId:null;if(refreshPremiumInfo()){}else if(keepPurchase&&tab==='shop'&&shopKey&&!purchasePending){refreshPurchase()}else if(encounterKey!==null&&renderedEncounter===encounterKey&&refreshCombat(G.mobs[mobId])){}else{if(enemyAnimation){enemyAnimation.cancel();enemyAnimation=null} $('screen').innerHTML=({world,inv,forge,market,shop,vault,character,profile,mines,crusher,premium})[tab]()+farmDialogView();renderedEncounter=encounterKey;if(encounterKey&&mapId===2&&G.mobs[mobId]?.sprite===3)mountBeetle()}if(tab==='profile'&&$('build-label')&&window.IRUpdate)$('build-label').textContent='Sürüm '+window.IRUpdate.build;$('nav').innerHTML=tabs.map(([k,i,n],j)=>`<button data-act="tab:${k}" class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''}><span class="nav-art" style="--nav-x:${(j%5)*25}%;--nav-y:${Math.floor(j/5)*100}%" aria-hidden="true"></span>${n}</button>`).join('');themeResultFx();const page=tab==='world'?JSON.stringify([tab,mapId,mobId]):tab;if(renderedPage!==page){renderedPage=page;window.scrollTo?.(0,0)}}
+function render(keepPurchase=false){if(bagDrag||crusherDrag)return;document.documentElement?.classList.toggle('premium-modal-open',!!(s&&tab==='premium'&&premiumDetailKey&&!purchasePending));refreshLootDetail();if(!s){renderedHero=null;renderedEncounter=null;renderedPage=null;$('gold').textContent='0';$('diamonds').textContent='0';$('hero').innerHTML='';$('activity').innerHTML='';$('screen').dataset.themePage='welcome';$('screen').innerHTML=welcome();$('nav').innerHTML='';$('nav').style.display='none';return}$('nav').style.display='';$('screen').dataset.themePage=tab;$('gold').textContent=fmt(s.gold);$('diamonds').textContent=fmt(s.diamonds);renderHero();$('activity').innerHTML=activity();const encounterKey=tab==='world'&&mapId!==null&&mobId!==null?mapId+':'+mobId:null;if(refreshPremiumInfo()){}else if(keepPurchase&&tab==='shop'&&shopKey&&!purchasePending){refreshPurchase()}else if(encounterKey!==null&&renderedEncounter===encounterKey&&refreshCombat(G.mobs[mobId])){}else{if(enemyAnimation){enemyAnimation.cancel();enemyAnimation=null} $('screen').innerHTML=({world,inv,forge,market,shop,vault,character,profile,mines,crusher,premium})[tab]()+farmDialogView();renderedEncounter=encounterKey}if(tab==='profile'&&$('build-label')&&window.IRUpdate)$('build-label').textContent='Sürüm '+window.IRUpdate.build;$('nav').innerHTML=tabs.map(([k,i,n],j)=>`<button data-act="tab:${k}" class="${tab===k?'active':''}" ${tab===k?'aria-current="page"':''}><span class="nav-art" style="--nav-x:${(j%5)*25}%;--nav-y:${Math.floor(j/5)*100}%" aria-hidden="true"></span>${n}</button>`).join('');themeResultFx();const page=tab==='world'?JSON.stringify([tab,mapId,mobId]):tab;if(renderedPage!==page){renderedPage=page;window.scrollTo?.(0,0)}}
 document.addEventListener('click',e=>{if((Date.now()<bagClickUntil&&e.target.closest?.('.bag-cell,.forge-panel,.forge-drag-bag'))||(Date.now()<crusherClickUntil&&e.target.closest?.('#crusher-slot,[data-crusher-ore]'))){e.preventDefault?.();return}let b=e.target.closest('[data-act]');if(!b||b.disabled)return;let [a,v,w,copy]=b.dataset.act.split(':');if(!s){if(a==='testexit'){exitTest();return}if(a==='class'){picked=v;let val=$('charname').value;render();$('charname').value=val}else if(a==='create'){let n=$('charname').value.trim();if(!n){toast('Bir karakter adı yaz.');return}s=G.create(n,picked);if(testMode){testGrant(s);initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}save();render()}return}
 G.advance(s);
 if(premiumDetailKey){if(a==='premiuminfoclose'){premiumDetailKey=null;save();render()}return}
