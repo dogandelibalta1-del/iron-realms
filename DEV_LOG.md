@@ -2,6 +2,12 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 — Evcil hayvan, kuluçka ve eğitim (2026122240)
+- 4 ayrı yumurta: Ork Muhafızı %0,5 Kurt; Mağara Gölgesi %0,8 Golem; Kara Ejder %1 Anka; Kadim Hükümdar %0,8 Ejderha. Talih Tılsımı oranı iki katına çıkarır. Yumurta stok/kasa/ganimet desteği var. Aynı türden birden fazla kalıcı pet ayrı kaydedilebilir.
+- Karakter → Kuluçka Merkezi: 1 yuva, 6 manuel 2 saatlik döngü, toplam 12 saat. Diğer farm ile eşzamanlı, çevrim dışı süre işler, döngü otomatik tekrarlanmaz. Yumurtayı Aç ile pet oluşur.
+- Karakter → Evcil Hayvanlar: 1–40, 2 saatlik eğitim, dakikada 20 XP, gereken XP=100×mevcut seviye. Savaş/maden/eğitim karşılıklı dışlar. Normal savaş pet XP vermez; eğitim karakter XP/altın/drop vermez. Tek aktif pet, onaylanan bonus tablosu doğrusal ara değerler, eğitimde bonus kapalı. Sv. 20/40 evrim işaretleri; geçici emoji pet portreleri ve CSS yumurta görselleri, özgün varlıklar henüz yok. Aktif pet değiştirme yalnızca farm yokken. Eski kayıt geçişi ve offline sınırları.
+- Motor testleri ve JS syntax; fiziksel telefon ve canlı Pages kontrolü yapılmadı.
+
 ## 22 Aralık 2026 — Gizemli Zindan (2026122239)
 - 30 üstü (31+) normal dünya canavarlarına %0,005 bağımsız anahtar drop'u, Talih ile %0,01. Tek yeni anahtar ve tek zindan; Sv. 40+ girişte envanterden 1 anahtar tüketilir. Aynı anda farm/maden yok, kazma ile giriş yok. 5 dakika, tek boss. Boss 18.000 HP / 230 saldırı / 100 savunma, 4.500 XP / 5.000 altın; mevcut premium XP/altın bonusları işler. Bu başlangıç denge değerleri ekipmanlı 40. seviye hedefiyle seçildi.
 - Boss zaferi tek kesimde sona erer, %100 1 Gizemli Zindan Sandığı. Dolu çantada kayıtlı bekleyen ödül Dünya'da alınabilir; ölüm/süre/iptal anahtarı iade etmez. Sandık Mystica'da 5 sn, sınıfa uygun/ortak +0 ekipman, %40 Nadir / %45 Destansı / %15 Efsanevi. Kasa ve yerel kayıt desteği; çevrim içi Pazar henüz bağlı değil. Elmas Market'te satılmaz. Geçici görseller: mevcut mağara boss'u, mor renkli mavi kutu ve SVG anahtar; yeni özgün görseller üretilmedi.
