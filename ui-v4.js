@@ -2,11 +2,10 @@
 (function ui(){
 'use strict';
 const G=IR,$=id=>document.getElementById(id),KEY='iron-realms-v4',TEST_KEY='iron-realms-v4-test',MODE_KEY='iron-realms-test-mode',fmt=n=>Math.floor(n).toLocaleString('tr-TR'),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let testMode=false;try{testMode=localStorage.getItem(MODE_KEY)==='1'}catch{};const activeKey=()=>testMode?TEST_KEY:heroKey;
+let testMode=false;const activeKey=()=>testMode?TEST_KEY:heroKey;
 function loadState(key){try{let a=JSON.parse(localStorage.getItem(key));if(a&&G.classes[a.cls]&&Array.isArray(a.items)){G.migrate(a);if(key===KEY&&!a.localDiamondGrantV1&&!localStorage.getItem('iron-local-grant-v1')){let h=2166136261;for(const ch of String(a.name).trim().toLocaleLowerCase('tr-TR'))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;if(h===4228654947){a.diamonds+=50000;a.localDiamondGrantV1=true;try{localStorage.setItem(KEY,JSON.stringify(a));localStorage.setItem('iron-local-grant-v1','1')}catch{}}}return a}}catch{}return null}
 const PREFIX=KEY+'-hero-', LAST=KEY+'-last';
-let heroKey=KEY;try{if(testMode&&heroes().length)heroKey=heroes()[0].key}catch{}
-let s=testMode?loadState(TEST_KEY):null;
+let heroKey=KEY,s=null;
 function heroes(){
  const list=[];
  try{
@@ -15,7 +14,7 @@ function heroes(){
    if(key!==KEY&&!key?.startsWith(PREFIX))continue;
    try{
     const a=JSON.parse(localStorage.getItem(key));
-    if(a&&Object.hasOwn(G.classes,a.cls)&&Array.isArray(a.items))list.push({key,name:String(a.name),cls:a.cls,level:Number(a.level)||1});
+    if(a&&Object.hasOwn(G.classes,a.cls)&&Array.isArray(a.items))list.push({key,locked:!!a.gateLock,name:String(a.name),cls:a.cls,level:Number(a.level)||1});
    }catch{}
   }
   const last=localStorage.getItem(LAST);
@@ -26,17 +25,82 @@ function heroes(){
 function gatePage(){return testMode?'kayit':location.hash.slice(1)}
 function clearGate(){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(!s){render();window.scrollTo(0,0)}});
-function enterHero(key){
- if(!heroes().some(h=>h.key===key))return toast('Karakter bulunamadı.');
- const state=loadState(key);
- if(!state)return toast('Kayıt açılamadı.');
- heroKey=key;s=state;
- const before=s.farm?.stats.kills;
- G.advance(s);resetView();
- if(!save())toast('İlerleme kaydedilemedi.');
- try{localStorage.setItem(LAST,key)}catch{}
- clearGate();render();
- if(before!==undefined&&(!s.farm||s.farm.stats.kills>before))toast('Çevrim dışı farm ilerlemesi işlendi.');
+let chosen='',checking=false;
+function passwordFields(setup){
+ return `<label for="pass">Şifre</label>
+ <input type="password" id="pass" autocomplete="${setup?'new':'current'}-password" maxlength="128" placeholder="${setup?'En az 8 karakter':'Şifreni yaz'}" required>
+ ${setup?'<label for="repeat-pass">Şifre tekrarı</label><input type="password" id="repeat-pass" autocomplete="new-password" maxlength="128" placeholder="Şifreni tekrar yaz" required><small class="local-note">Bu oyuna özel bir şifre seç. Şifre kurtarma yok.</small>':''}
+ <p role="alert" id="pass-error"></p>`;
+}
+function loginForm(list){
+ if(!list.length)return '<p>Bu tarayıcıda henüz karakterin yok.</p>';
+ const current=list.find(h=>h.key===chosen)||list[0];
+ const setup=!current.locked;
+ return `<label for="login-hero">Karakter</label><select id="login-hero">${list.map(h=>`<option value="${esc(h.key)}" ${h===current?'selected':''}>${esc(h.name)} · ${G.classes[h.cls].name} · Sv. ${h.level}</option>`).join('')}</select>
+ ${setup?'<p>Bu karakterin ilk girişi için şifre belirle. İlerlemen korunacak.</p>':''}
+ ${passwordFields(setup)}
+ <button class="gate-btn primary" data-act="unlock">${setup?'Şifre Belirle ve Giriş Yap':'Giriş Yap'}</button>`;
+}
+document.addEventListener('change',e=>{
+ if(!s&&e.target.id==='login-hero'){chosen=e.target.value;render()}
+});
+document.addEventListener('keydown',e=>{
+ if(s||e.key!=='Enter'||e.isComposing||!['pass','repeat-pass'].includes(e.target.id))return;
+ e.preventDefault();
+ if(e.target.id==='pass'&&$('repeat-pass'))$('repeat-pass').focus();
+ else document.querySelector('.gate [data-act="unlock"],.gate [data-act="create"]')?.click();
+});
+async function derivePass(value,salt){
+ const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},material,256);
+ return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+async function checkGate(create,button){
+ if(checking||s)return;
+ const field=$('pass'),repeat=$('repeat-pass'),error=$('pass-error'),value=field.value;
+ function fail(msg){error.textContent=msg;error.scrollIntoView?.({block:'nearest'})}
+ const name=create?$('charname').value.trim():'',cls=picked;
+ if(create&&!name){$('charname').focus();return fail('Bir karakter adı yaz.')}
+ if(!value)return fail('Şifreni yaz.');
+ if(repeat&&Array.from(value.trim()).length<8)return fail('En az 8 karakterlik bir şifre seç.');
+ if(repeat&&value!==repeat.value)return fail('Şifreler eşleşmiyor.');
+ checking=true;button.disabled=true;error.textContent='';
+ try{
+  if(!globalThis.crypto?.subtle)return fail('Şifre için oyunu HTTPS üzerinden aç.');
+  const key=create?null:$('login-hero').value;
+  const selected=create?null:heroes().find(h=>h.key===key);
+  if(!create&&!selected)return fail('Karakter bulunamadı.');
+  const old=create?null:JSON.parse(localStorage.getItem(key));
+  const lock=old?.gateLock;
+  if(Boolean(lock)===Boolean(repeat))return fail('Kayıt değişti. Giriş ekranını yeniden aç.');
+  const salt=lock?Uint8Array.from(atob(lock.salt),c=>c.charCodeAt(0)):crypto.getRandomValues(new Uint8Array(16));
+  const hash=await derivePass(value,salt);
+  if(field!==$('pass')||s||field.value!==value||repeat&&repeat.value!==value)return;
+  const nextLock={salt:btoa(String.fromCharCode(...salt)),hash};
+  if(create){
+   if(name!==$('charname').value.trim()||picked!==cls)return;
+   const norm=x=>x.normalize('NFC').toLocaleLowerCase('tr-TR');
+   if(heroes().some(h=>norm(h.name)===norm(name)))return fail('Bu isim kayıtlı. Başka bir ad seç.');
+   heroKey=localStorage.getItem(KEY)===null?KEY:PREFIX+crypto.randomUUID();
+   s=G.create(name,cls);s.gateLock=nextLock;
+   if(!save()){s=null;return fail('Kayıt yapılamadı. Depolama alanını kontrol et.')}
+  }else{
+   const latest=JSON.parse(localStorage.getItem(key));
+   if(!latest||JSON.stringify(latest.gateLock)!==JSON.stringify(lock))return fail('Kayıt değişti. Giriş ekranını yeniden aç.');
+   if(lock&&hash!==lock.hash)return fail('Şifre yanlış. Tekrar dene.');
+   const state=loadState(key);
+   if(!state)return fail('Kayıt açılamadı.');
+   if(!lock)state.gateLock=nextLock;
+   heroKey=key;s=state;
+   const before=s.farm?.stats.kills;
+   G.advance(s);
+   if(!save()){s=null;return fail('Kayıt güncellenemedi. Depolama alanını kontrol et.')}
+   if(before!==undefined&&(!s.farm||s.farm.stats.kills>before))toast('Çevrim dışı farm ilerlemesi işlendi.');
+  }
+  try{localStorage.setItem(LAST,heroKey)}catch{}
+  resetView();clearGate();render();
+ }catch{fail('Kayıt açılamadı. Tarayıcı depolama ayarlarını kontrol et.')}
+ finally{checking=false;button.disabled=false}
 }
 
 function welcome(){
@@ -47,12 +111,13 @@ function welcome(){
  if(reg)return `<section class="gate gate-form">${testMode?'':back}
  <div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Kayıt Ol</h2>
  <label for="charname">Karakter adı</label>
- <input id="charname" maxlength="24" placeholder="Karakterinin adını yaz" autocomplete="off" spellcheck="false">
+ <input id="charname" maxlength="24" placeholder="Karakterinin adını yaz" autocomplete="username" spellcheck="false">
+ ${passwordFields(true)}
  <div class="gate-label">Sınıfını seç</div>
  <div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" aria-pressed="${k===picked}" data-act="class:${k}"><span class="class-symbol">${c.icon}</span><span><b>${c.name}</b><small>${{warrior:'Kılıç · Yakın dövüş',archer:'Yay · Menzilli dövüş',mage:'Asa · Büyü'}[k]}</small></span><span class="check">${k===picked?'✓':''}</span></button>`).join('')}</div>
  <button class="gate-btn primary" data-act="create">Kaydol ve Oyuna Başla</button>${note}${testMode?btn('Normal profile dön','testexit','full'):''}</div></section>`;
  if(login)return `<section class="gate gate-form">${back}<div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Giriş Yap</h2>
- ${list.length?'<p>Karakterini seç</p>'+list.map(h=>`<button class="gate-hero" data-act="resume" data-hero="${esc(h.key)}"><span><b>${esc(h.name)}</b><small>${G.classes[h.cls].name} · Seviye ${h.level}</small></span>❯</button>`).join(''):'<p>Bu tarayıcıda henüz karakterin yok.</p>'}${register}${note}</div></section>`;
+ ${loginForm(list)}${register}${note}</div></section>`;
  return `<section class="gate gate-main"><div><div class="gate-kicker">DARK FANTASY · IDLE RPG</div><h1>IRON REALMS</h1><div class="gate-orn">◆</div></div>
  <div class="gate-actions">${list.length?`<button class="gate-btn primary" data-act="resume" data-hero="${esc(list[0].key)}">Devam Et<small>${esc(list[0].name)} · Sv. ${list[0].level}</small></button>`:''}
  <div class="gate-pair"><button class="gate-btn" data-act="login">Giriş Yap</button>${register}</div>${note}</div></section>`;
@@ -117,7 +182,7 @@ function initTestVaultWeapons(t){if(!t)return;if(!t.testVaultLegendaryDeliveryV1
 if(testMode&&s){initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}
 let testSwitchBusy=false;
 async function enterTest(){if(testMode||testSwitchBusy||!s)return;let code=prompt('Geliştirici test kodunu gir:');if(!code)return;testSwitchBusy=true;try{const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code.trim().toUpperCase()));const hex=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');if(hex!=='5cc719fe69106e975458280d8c02db5163b1bcf1eef9fcbb3cf9a6bcaf1c23be'){toast('Test kodu geçersiz.');return}G.advance(s);if(!save())throw Error('normal save');let copy=loadState(TEST_KEY);if(!copy){copy=testGrant(JSON.parse(JSON.stringify(s)));copy.farm=null;copy.history=null;localStorage.setItem(TEST_KEY,JSON.stringify(copy))}initTestScrolls(copy);initTestSwords(copy);initTestLinen(copy);initTestBows(copy);initTestVaultWeapons(copy);localStorage.setItem(TEST_KEY,JSON.stringify(copy));localStorage.setItem(MODE_KEY,'1');testMode=true;s=copy;resetView();render();toast('Geliştirici test profili açıldı.')}catch{toast('Test profili açılamadı.')}finally{testSwitchBusy=false}}
-function exitTest(){if(!testMode)return;if(s&&!save()){toast('Test kaydı yapılamadı.');return}try{localStorage.removeItem(MODE_KEY)}catch{toast('Normal profile dönülemedi.');return}testMode=false;s=loadState(heroKey);resetView();if(s){G.advance(s);save()}render();toast('Normal profile dönüldü.')}
+function exitTest(){if(!testMode)return;if(s&&!save()){toast('Test kaydı yapılamadı.');return}try{localStorage.removeItem(MODE_KEY)}catch{toast('Normal profile dönülemedi.');return}testMode=false;s=null;clearGate();resetView();if(s){G.advance(s);save()}render();toast('Normal karakterin için giriş yap.')}
 function report(){let a=s.history;if(!a)return '';return `<div class="panel"><div class="eyebrow">SON FARM RAPORU</div><p>${esc(a.reason)}</p><div class="stats"><div class="stat"><small>Kesilen</small><b>${fmt(a.kills)}</b></div><div class="stat"><small>Altın</small><b>${fmt(a.gold)}</b></div><div class="stat"><small>XP</small><b>${fmt(a.xp)}</b></div><div class="stat"><small>Item</small><b>${fmt(a.items)}</b></div><div class="stat"><small>Parşömen</small><b>${fmt(a.stones)}</b></div><div class="stat"><small>Pot</small><b>${a.hp||0}</b></div></div>${a.missed?`<p class="tiny red">${a.missed} ganimet envanter dolu olduğu için alınamadı.</p>`:''}</div>`}
 
 const percent=(n,max)=>Math.max(0,Math.min(100,max>0?n/max*100:0))+'%';
@@ -332,24 +397,14 @@ document.addEventListener('click',e=>{if((Date.now()<bagClickUntil&&e.target.clo
 if(!s){
  if(a==='home'){clearGate();render();return}
  if(a==='register'||a==='login'){location.hash=a==='register'?'kayit':'giris';return}
- if(a==='resume'){enterHero(b.dataset.hero);return}
- if(a==='testexit'){exitTest();return}
- if(a==='class'){picked=v;let val=$('charname').value;render();$('charname').value=val}
- if(a==='create'){
-  const n=$('charname').value.trim();
-  if(!n){toast('Bir karakter adı yaz.');$('charname').focus();return}
-  if(!testMode){
-   const norm=x=>x.normalize('NFC').toLocaleLowerCase('tr-TR');
-   if(heroes().some(h=>norm(h.name)===norm(n)))return toast('Bu isim kayıtlı. Başka bir ad seç.');
-   try{heroKey=localStorage.getItem(KEY)===null?KEY:PREFIX+crypto.randomUUID()}
-   catch{return toast('Tarayıcı kayıt alanına erişilemedi.')}
-  }
-  s=G.create(n,picked);
-  if(testMode){testGrant(s);initTestScrolls(s);initTestSwords(s);initTestLinen(s);initTestBows(s);initTestVaultWeapons(s)}
-  if(!save()){s=null;toast('Karakter kaydedilemedi. Depolama alanını kontrol et.');return}
-  if(!testMode)try{localStorage.setItem(LAST,heroKey)}catch{}
-  clearGate();resetView();render();
+ if(a==='resume'){chosen=b.dataset.hero;location.hash='giris';return}
+ if(a==='class'){
+  picked=v;
+  document.querySelectorAll('#classchoices button').forEach(c=>{
+   const on=c===b;c.classList.toggle('active',on);c.setAttribute('aria-pressed',String(on));c.querySelector('.check').textContent=on?'✓':'';
+  });
  }
+ if(a==='create'||a==='unlock')return checkGate(a==='create',b);
  return
 }
 

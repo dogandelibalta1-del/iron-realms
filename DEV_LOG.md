@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 19:54 — Karakter şifresi (2026122230)
+- index.html ve ui-v4.js aynı commit. Kayıtta en az 8 karakter ve tekrar, eski karakterde ilk girişte şifre belirleme, Giriş Yap ve Devam Et için yerel kontrol. Kayıt başına rastgele 16 bayt salt ve PBKDF2-SHA256 600000 tur. Şifre düz metin tutulmuyor. Yerel oyun verisi açık, sunucu doğrulaması veya kurtarma yok. Test profilinden kalıcı otomatik giriş kaldırıldı.
+- Node sözdizimi ve örnek DOM ile Web Crypto testleri geçti. Hatalı tekrar, yanlış ve doğru şifre, eski kayıtta altın korunması, farklı salt, ikinci karakter kontrol edildi. Gerçek iPhone testi bekliyor.
 ## 22 Aralık 2026 19:50 — Profil sadeleştirme (2026122229)
 - ui-v4.js ve index.html aynı commit. Kullanıcı isteğiyle profilden son farm raporu, geliştirici testi, sürüm ve sıfırlama kartları çıkarıldı. Normal profile dönüş korundu. Dünya ve savaş raporu ile otomatik güncellemeler sürüyor.
 - Node sözdizimi, kayıt geçişleri ve profil görünümü örnek DOM testleri geçti. Sırada iPhone kontrolü ve yeni profil içeriği kararı var.
