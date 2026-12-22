@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 — Gizemli Zindan (2026122239)
+- 30 üstü (31+) normal dünya canavarlarına %0,005 bağımsız anahtar drop'u, Talih ile %0,01. Tek yeni anahtar ve tek zindan; Sv. 40+ girişte envanterden 1 anahtar tüketilir. Aynı anda farm/maden yok, kazma ile giriş yok. 5 dakika, tek boss. Boss 18.000 HP / 230 saldırı / 100 savunma, 4.500 XP / 5.000 altın; mevcut premium XP/altın bonusları işler. Bu başlangıç denge değerleri ekipmanlı 40. seviye hedefiyle seçildi.
+- Boss zaferi tek kesimde sona erer, %100 1 Gizemli Zindan Sandığı. Dolu çantada kayıtlı bekleyen ödül Dünya'da alınabilir; ölüm/süre/iptal anahtarı iade etmez. Sandık Mystica'da 5 sn, sınıfa uygun/ortak +0 ekipman, %40 Nadir / %45 Destansı / %15 Efsanevi. Kasa ve yerel kayıt desteği; çevrim içi Pazar henüz bağlı değil. Elmas Market'te satılmaz. Geçici görseller: mevcut mağara boss'u, mor renkli mavi kutu ve SVG anahtar; yeni özgün görseller üretilmedi.
+- Motor ve UI sözdizimi, eski kayıt, oranlar, giriş kısıtları, tek zafer, süre, ödül ve Mystica testleri. Gerçek iPhone ve canlı Pages testi yapılmadı.
+
 ## 22 Aralık 2026 — Kutu ve Kanat HD görselleri (2026122238)
 - Onaylanan 2×2 görselden kırmızı, yeşil, mavi kutu ve Kanat ayrı 256×256 şeffaf WebP olarak çıkarıldı; toplam 107.568 bayt. Ortak chestArt ve wingArt üzerinden ganimet, envanter, kasa, Mystica, Elmas Market ve detay ekranlarına bağlandı. Eşya görselleri merkezlenir ve kırpılmaz.
 - Motor, kutu ödülleri ve drop oranları, Kanat fiyatı, +300 HP ve aktivasyon süresi, kayıt ve admin kasası değişmedi. JS sözdizimi, dört görsel eşleşmesi, diğer stok görselleri ve sürüm bağlantısı kontrol edildi. Fiziksel iPhone/Pages testi yapılmadı.
