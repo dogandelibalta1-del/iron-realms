@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 22 Aralık 2026 20:21 — Yerel admin kasası (2026122237)
+- game-v4.js, ui-v4.js ve index.html aynı commit. Yalnız admin adlı kayıtta özel kodla yerel kasa etkinleştirme. 100 × 40 yuva, katalog ve stoktan eksik türler bir kez eklenir. Normal kapasite 400. Sunucu yetkisi yok.
+- Node örnek DOM testleri yanlış kod, 155 ekipman + 28 stok, sayfa 100, kapasite, tekrar giriş ve normal hesap için geçti. Gerçek cihazda etkinleştirme bekliyor.
 ## 22 Aralık 2026 20:15 — Dünya haritası (2026122236)
 - Kullanıcı isteğiyle altı ayrı panoramik WebP, regions/ içinde plains, forest, cave, ice, fire, cursed. index.html kart ve bölge başlıklarını aynı görsellerle güncelliyor. Savaş ve kayıt kodu değişmedi.
 - Altı dosyanın Git SHA değerleri, görsel sırası ve örnek DOM ile altı kart ve bölgeye geçiş doğrulandı. iPhone kontrolü bekliyor.
