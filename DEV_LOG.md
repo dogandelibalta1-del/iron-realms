@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Gold Bar yalnız VIP İtemler (2026122406, 01:22)
+- Kullanıcı isteğiyle Elmas Mağazası sekmesindeki Gold Bar kartı kaldırıldı; yalnız VIP İtemler listesinden satın alınabilir. Elmas paketleri, 3.000 elmas fiyatı, 100.000.000 altın satış değeri ve mevcut külçeler korundu.
+- JS sözdizimi ve katalog/sekme kontrolleri başarılı. Canlı Pages ve gerçek cihaz henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Tüm menülerde logo ve para hizası (2026122405, 01:21)
 - Kullanıcının ekran görüntüsünde 101.063.735 altın satıra sığmıyordu. Ortak başlıkta logo tüm menüler için küçültüldü, altın/elmas kutusu genişletildi. Dünya çarkı aynı satırda korunur. Bakiyeler tek satırda tam sayı olarak gösterilir; gerekirse mevcut genişliğe göre yazı boyutu otomatik küçülür. Ekonomi ve kayıt değişmedi.
 - JS sözdizimi ve 9 statik/mock kontrol başarılı (100 milyon, çok uzun bakiye, ekran boyutu değişimi, küçük bakiyeye dönüş). Gerçek iPhone görünümü ve canlı Pages henüz doğrulanmadı.
