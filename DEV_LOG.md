@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Kader Çarkı (2026122401)
+- Kullanıcı onayıyla Dünya ekranı üstünde para göstergelerinin yanına altın çerçeveli çark kısayolu ve ayrı çark sayfası eklendi. Her gün Türkiye saati 00.00'da 1 ücretsiz hak, ücretli ek hak ve hak birikmesi yok. Sekiz ödül: seviye×500 altın %30, 10 can potu %22, 3 parşömen %16, 3 maden taşı %12, kırmızı/yeşil/mavi kutu %9/%6/%4, 1 Kutsama Taşı %1. Pot/parşömen kalitesi 20 seviye bandına göre, maden türleri eşit olasılıkla seçilir. Görsel dilimler eşit, gerçek ağırlıklar yardımda açık.
+- 5 saniyelik animasyon öncesi sonuç ve harcanan hak tek kayda yazılır. Yeniden açma tekrar çekiliş yapmaz. Ödül elle teslim alınır; envanter doluysa ertesi güne de korunur, teslimden sonra yeni gün hakkı kullanılabilir. Mevcut 999 ve VIP yuva kuralları geçerli. Yerel saat/yerel kayıt değişikliğine karşı tam güvenlik için ileride sunucu doğrulaması gerekir.
+- JS sözdizimi ve 53 motor/statik kontrol başarılı. Gerçek iPhone görünümü/animasyonu ve canlı Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Ganimet detayında görsel taşması (2026122344, 23:08)
 - Kullanıcının ekran görüntüsündeki Gizemli Zindan Anahtarı, #screen dışında bulunan ganimet detay kökünde eski #screen ile sınırlı görsel ölçülerini almıyordu. Ganimet detayına özel 108 px çerçeve, iç grid ve img/svg/sprite boyut sınırları eklendi. Görsel, isim, bilgiler ve Kapat düğmesi normal akışta ayrıldı; başlık ve alt düğme sabit, uzun içerik kendi alanında kayar. Diğer eşya panelleri, ganimet oranları ve motor değiştirilmedi.
 - JS sözdizimi ve 20 statik/mock kontrol geçti; anahtar, ekipman, pot, parşömen ve sandık detayları kontrol edildi. Gerçek iPhone görünümü ve Pages henüz doğrulanmadı.
