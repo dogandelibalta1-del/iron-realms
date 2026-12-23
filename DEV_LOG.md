@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Aktif farm harita ve canavar işareti (2026122309)
+- Dünya haritasında yalnız aktif savaş farmının bölge kartı (zindan dahil) yeşil çerçeve ve “Farm Yapılıyor” etiketi alır. Bölge içindeki ilgili canavar kartı ve savaş detayının üstünde “Bu canavarda farm yapılıyor” görünür. Üst otomatik farm paneli değişmedi.
+- Farm bitince/durdurulunca mevcut render döngüsü işaretleri kaldırır. Diğer bölge ve canavarlar değişmez; maden/pet farmı dünya etiketi oluşturmaz. Motor ve kayıtlar değişmedi.
+- JS sözdizimi, aktif harita/canavar, farklı bölge, zindan, farm yok durumu şablon testleri ve savaş detayının güncelleme kaynak kontrolü geçti. Fiziksel iPhone ve canlı Pages dağıtımı doğrulanmadı.
+
 ## 23 Aralık 2026 — 1.500 elmas fiyat düzeltmesi (2026122308)
 - Kullanıcı 1.500 elmasın fiyatını 170 TL olarak netleştirdi. Sadece bu fiyat değişti, diğer altı paket ve VIP fiyatları korunur. Gerçek ödeme pasif.
 - JS sözdizimi ve yedi paket fiyatı/şablonu testleri geçti. Canlı Pages ve fiziksel iPhone doğrulanmadı.
