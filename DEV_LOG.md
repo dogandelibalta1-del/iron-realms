@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Etkinliklerin saat sırası (2026122322)
+- Günlük etkinlik kartları artık kaynak dizisinin sırasından bağımsız olarak başlangıç saatine (eşitlikte bitiş saatine) göre küçükten büyüğe sıralanır. Mevcut 12–14, 18–20, 21–23 saatleri zaten kronolojikti; yeni etkinlik eklenirse de sıra otomatik korunur. Aktif etkinlik ve bekleyen ödül panelleri üstte kalır, saatler ve mekanikler değişmedi.
+- JS sözdizimi ve ters sıralı katalogdan doğru kronolojik liste üretimi, kaynak dizisinin değişmemesi test edildi. Fiziksel iPhone/Pages doğrulaması yapılmadı.
+
 ## 23 Aralık 2026 — Günlük etkinliklerin özgün görselleri (2026122321)
 - Kullanıcının oluşturduğu 3 kapak ve 3 istila canavarı ile kolajdan ayrılan Karanlığın Efendisi bossu, yeşil seçim sandığı ve mor etkinlik ödül sandığı ayrı WebP olarak event-hd/ dizinine eklendi. Yapay dama arka planı kaldırıldı; altı şeffaf sprite koyu zeminde kontrol edildi. Kapaklar 800×450; toplam 579.296 bayt, dokuz blob SHA doğrulandı. Kolajdan ayrılan üç öğenin kaynak çözünürlüğü daha düşük.
 - Etkinlik kartlarında 16:9 kapak ve okunaklı başlık/saat/seviye; savaş sahnesinde ilgili kapak loş arka plan ve özgün düşman: dalga 1–4 asker, 5–9 elit, 10 boss; Karanlığın Efendisi ayrı. Dalga görsel sınıflaması yalnız görsel, motor/düşman güçleri değişmedi. Hazine Odası dokuz seçim sandığı yeşil, Kadim Etkinlik Sandığı tüm ortak chestArt ekranlarında mor; diğer sandıklar aynı.
