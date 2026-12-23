@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Özel Kanat yuvası (2026122302)
+- Göğüslüğün sağındaki ayrılmış kutu Kanat yuvasına dönüştü. 13 ekipman yuvası; aktif Kanat simgesi ve süre detayına erişim, boş yuvadan çantadaki Kanadı seçme. Aktif Kanat artık çanta yuvası harcamaz, yedekler çantada kalır. Mevcut premium stok ve süre alanları korunur; eski aktif kayıtlar kendiliğinden yuvada görünür. 500 elmas, +300 HP, 30 gün ve aktif kasa aktarım engeli değişmedi.
+- JS sözdizimi ve motor testi: satın alma, ikinci kopya aktivasyonu, +300 HP, boşalan yuva, aktif transfer engeli, yedek kasa aktarımı, süre sonu, eski kayıt geçişi. Fiziksel iPhone ve Pages dağıtımı doğrulanmadı.
+ 
 ## 23 Aralık 2026 12:26 — Mystica tarzı Kuluçka Merkezi (2026122301)
 - Üstte tek yumurta yuvası, altta mevcut envanterin gerçek yuvaları ve adetleri. Yumurta seçme/sürükleme, başlamadan dokunarak geri alma; yumurta dışındaki eşyalar pasif. Başlat düğmesi seçim yoksa pasif; seçili yumurta yalnızca başlatınca tüketilir. Aktif kuluçkada yuva kilitli, ilerleme ve süre görünür.
 - 6 manuel 2 saatlik döngü, 12 saat toplam, offline ilerleme, tek yuva, pet ve mevcut kayıt kuralları korunur; game-v4.js değişmedi. Mystica ile ortak envanter ve sürükleme altyapısı genişletildi.
