@@ -2,6 +2,12 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Atölye ve Mitik silahlar (2026122331)
+- Kullanıcı isteği: 5 farklı parçadan 10'ar adet + bir başlangıç silahı, sabit %10 üretim başarısı. Başarıda +0 Mitik silah, başarısızlıkta tüm malzemeler tüketilir; ek altın veya Kutsama Taşı yok. Paslı Kılıç → Sonsuzluk Kılıcı, Eski Yay → Mitik Kıyamet Yayı (mevcut 90 seviye Kıyamet Yayı adından ayrılır), Eski Asa → Ebediyet Asası. 720 saldırı (+%20), seviye 100 kuşanma, kırmızı kalite 5, Efsanevi parşömenle +10'a kadar. Yalnız çantada kuşanılmamış +0 başlangıç silahı ve aktif çantadaki parçalar kabul edilir.
+- Buz Ejderi %10, Kara Ejder %8, Kadim Hükümdar %5 birer parça; Kadim Zindan Muhafızı ve Karanlığın Efendisi zaferinde garanti ikişer parça. Zindanda çanta doluysa parça Etkinlikler ödül kuyruğunda bekler. Normal boss oranları Talih Tılsımı ile mevcut kurala göre iki kat. Üretim sırasında aktif farm/işlem engeli, açık tüketim onayı ve kayıt başarısızsa geri alma. Mitikler normal canavar, Mystica ve etkinlik ekipman havuzlarına girmez.
+- Menü → Kadim Atölye, 6 yuva, otomatik parça sayısı, başlangıç silahı seçimi, sonuç, tarifler. Geçici mevcut silah görseli renk efekti ve CSS parça ikonları kullanıldı; özgün 8 görsel henüz üretilmedi. Katalog 158 ekipman + 40 stok türü; mevcut admin kasa tamamlaması 8 yeni türü kapsar. Yerel kayıt ve istemci RNG; çevrim dışı ekonomi hile korumalı değildir.
+- JS sözdizimi, mevcut katalog ve canavarların korunması, üç tarif, %10 sınırı, tüketim, kuşanma, eksik/kuşanılı/yükseltilmiş malzeme reddi, admin geçişi, etkinlik ödülü, taş ve sandık dışlama ve atölye şablonu testleri geçti. Oyun dengesi ve gerçek iPhone/Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Örs kuşanılan ekipman bölümünün kaldırılması (2026122330)
 - Kullanıcı isteğiyle Kadim Örs Eşyalarım panelinin altındaki KUŞANILAN EKİPMAN başlığı ve ekipman kartları kaldırıldı. Çanta ızgarası, sınıf kataloğu, yükseltme yuvaları ve mekanikleri korunur. Normal Envanter ekranındaki kuşanılan ekipmanlar aynı kalır; eşyalar silinmez veya çıkarılmaz.
 - JS sözdizimi, kuşanılı ekipmanlı karakterin örs çanta/katalog şablonları, oyun kaydının ve normal envanter fonksiyonlarının değişmediği test edildi. Canlı Pages ve fiziksel iPhone görünümü henüz doğrulanmadı.
