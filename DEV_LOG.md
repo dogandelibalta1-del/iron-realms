@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Günlük etkinliklerin özgün görselleri (2026122321)
+- Kullanıcının oluşturduğu 3 kapak ve 3 istila canavarı ile kolajdan ayrılan Karanlığın Efendisi bossu, yeşil seçim sandığı ve mor etkinlik ödül sandığı ayrı WebP olarak event-hd/ dizinine eklendi. Yapay dama arka planı kaldırıldı; altı şeffaf sprite koyu zeminde kontrol edildi. Kapaklar 800×450; toplam 579.296 bayt, dokuz blob SHA doğrulandı. Kolajdan ayrılan üç öğenin kaynak çözünürlüğü daha düşük.
+- Etkinlik kartlarında 16:9 kapak ve okunaklı başlık/saat/seviye; savaş sahnesinde ilgili kapak loş arka plan ve özgün düşman: dalga 1–4 asker, 5–9 elit, 10 boss; Karanlığın Efendisi ayrı. Dalga görsel sınıflaması yalnız görsel, motor/düşman güçleri değişmedi. Hazine Odası dokuz seçim sandığı yeşil, Kadim Etkinlik Sandığı tüm ortak chestArt ekranlarında mor; diğer sandıklar aynı.
+- JS sözdizimi, 16 görsel eşleştirme testi ve ortak sandık bağlantıları başarılı. Motor, kayıtlar, ödül ve giriş hakları değişmedi. Fiziksel iPhone ve Pages yayın görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Admin kasa eksiklerini tamamlama (2026122320)
 - Kullanıcı mevcut etkinleştirilmiş admin kasasında sonradan eklenenler dahil tüm eksik item türlerinin tamamlanmasını istedi. Eski tek seferlik grant sonrası 155 ekipman + 35 stok türü (190 tür) güncel katalog ile karşılaştırılır. Eksik ekipman +0, eksik stok 1 adet; dört yumurta, zindan anahtar/sandık, etkinlik sandığı dahil. Var olan aynı ID'nin + seviyesi ve adetleri, diğer eşya/altın/elmas/kayıtlar korunur.
 - Yetkilendirilmiş yerel admin-v1 rolü ve 100 sayfa (4000 yuva) korunur. Normal/test yüklemeleri ayrı; katalog değiştiğinde bir kez otomatik tamamlama, tüketilen itemler her açılışta yeniden verilmez. Yalnız etkinleştirilmiş normal admin kasasında “Eksik itemleri tamamla” düğmesi ile elle tekrar kontrol yapılabilir. Kapasite yetmezse kısmi ekleme yok.
