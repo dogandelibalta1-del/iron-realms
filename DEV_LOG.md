@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 12:26 — Mystica tarzı Kuluçka Merkezi (2026122301)
+- Üstte tek yumurta yuvası, altta mevcut envanterin gerçek yuvaları ve adetleri. Yumurta seçme/sürükleme, başlamadan dokunarak geri alma; yumurta dışındaki eşyalar pasif. Başlat düğmesi seçim yoksa pasif; seçili yumurta yalnızca başlatınca tüketilir. Aktif kuluçkada yuva kilitli, ilerleme ve süre görünür.
+- 6 manuel 2 saatlik döngü, 12 saat toplam, offline ilerleme, tek yuva, pet ve mevcut kayıt kuralları korunur; game-v4.js değişmedi. Mystica ile ortak envanter ve sürükleme altyapısı genişletildi.
+- Kaynak eşleşmeleri ve sürüm bağlantısı statik kontrol edildi; yerel JS çalıştırma, fiziksel iPhone ve canlı Pages testi bu oturumda yapılamadı.
+
 ## 23 Aralık 2026 — Karakter EXP dengesi (2026122242)
 - Mevcut seviye 1–10 EXP gereksinimleri korunur; 11–99 seviyelerinden bir sonraki seviyeye geçiş için gerekli EXP iki katına çıkarıldı. Mevcut karakter seviyesi ve birikmiş EXP korunur; canavar EXP ödülleri, Bilgelik Tılsımı ve pet EXP sistemi değişmedi.
 - Toplam Sv. 1→30 EXP: 179762; Sv. 1→100 EXP: 340587340. Tüm seviyelerin formülü, eski kayıt, canavar ve pet regresyonu motor testinde doğrulandı. Fiziksel iPhone/Pages testi yapılmadı.
