@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Arka plan ve panel görsel ayrımı (2026122315)
+- Kullanıcı onayıyla yeni menü arka planlarının koyu katmanı üstte %36, %28 konumunda %52, orta-alt bölgede %60 ve en altta %70 opaklığa getirildi. Sabit dekoratif backdrop'a 2px bulanıklık ve %20 doygunluk azaltma uygulandı. Eski arka planlar da aynı hafif filtreyi alır; giriş ekranı korunur.
+- Normal harita kartlarına ve panellere ayrıştırıcı gölge eklendi; aktif farm yeşil vurgusu, panel boyutları, özgün görseller, canavar portreleri, oyun motoru ve kayıtlar değiştirilmedi. Yeni görsel indirme veya animasyon eklenmedi.
+- CSS kapsamı, altı görsel URL'sinin korunması, giriş ekranı ve aktif farm hariç tutma kontrolleri geçti. Fiziksel iPhone görsel/performans testi ve canlı Pages doğrulaması henüz yapılmadı.
+
 ## 23 Aralık 2026 — Menüye özel arka planlar (2026122314)
 - Kullanıcı tarafından onaylanan görsel üretiminden erişilebilen 6 özgün ayrı arka plan Dünya, Eşya, Karakter ana sayfası, Market/NPC Market, Kadim Örs ve Mystica'ya bağlandı. 720×1280 WebP, toplam 906.762 bayt (yaklaşık 0,91 MB); altı dosyanın Git blob SHA'ları yerel dosyalarla eşleşti.
 - Arka plan mevcut sabit backdrop üzerinde menüye göre değişir, yalnız seçili menü görseli CSS ile yüklenir. Koyu okunabilirlik katmanı, önbellek ve mevcut 520px mobil çerçeve korunur; animasyon yok. Kalan yedi özgün görsel henüz üretilmedi; o menüler eski arka planı kullanır. Giriş ekranına, kartlara, motor ve kayıtlara dokunulmadı.
