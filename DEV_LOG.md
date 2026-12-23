@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Temalı otomatik farm paneli ve rapor konumu (2026122313)
+- Üst otomatik savaş farmı paneli aktif canavarın mevcut portresini, bulunduğu bölgenin arka planı/renkleri ve elit/boss vurgusunu kullanır. Kalan süre, zafer, savaş ekranına geçiş ve durdurma korunur; kullanıcının önceki tercihi gereği bölge adı ayrıca yazılmaz. Maden, pet ve etkinlik göstergeleri değişmedi.
+- Savaş ekranının altındaki Son Farm Raporu kaldırıldı; Karakter ana sayfasında korunur. Savaş günlüğü, aktif zafer sayısı ve zindan ödül talebi korunur. Motor ve kayıtlar değişmedi.
+- JS sözdizimi, 61 canavarın panel şablonu ve tema/portre eşleşmesi, farm yok/maden/pet durumları, rapor konumu ve mevcut kontroller testleri geçti. Fiziksel iPhone görünümü ve canlı Pages dağıtımı doğrulanmadı.
+
 ## 23 Aralık 2026 — Premium canavar kartları (2026122312)
 - Kullanıcının isteğiyle kart boyutları, portre ölçüleri ve mevcut yerleşim korunarak 6 bölge + zindan canavar listelerinin görsel dili iyileştirildi. Mevcut bölge görsellerinin düşük yoğunlukta kullanıldığı arka plan, bölgeye özel sis/ışık tonu, ince metal köşe işlemesi, portre çerçevesi, seviye/XP/altın renk ayrımı ve dairesel ok. Elit mor, boss kırmızı-altın; aktif farm yeşil çerçeve/etiketi korunur. Yeni görsel dosyası oluşturulmadı; mevcut varlıklar kullanıldı.
 - Motor, canavar değerleri, ödüller ve oyuncu kayıtları değişmedi. JS sözdizimi, tüm bölgelerin kart şablonları, doğru istatistikler ve aktif/pasif farm kontrolleri geçti. Fiziksel iPhone ve canlı Pages görünümü doğrulanmadı.
