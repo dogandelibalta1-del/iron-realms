@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Örs sonuç yuvasında enerji (2026122318)
+- Kullanıcı onayıyla 2 saniyelik yükseltme enerjisi, parıltı ve kıvılcım yalnız sağdaki soru işaretli sonuç yuvasına taşındı. Sol item/parşömen/Kutsama Taşı sabit; soru işareti altın renkte hafifçe titreşir. Başarı/yanma efektleri, süre, işlem kilidi, maliyetler ve motor aynı.
+- JS sözdizimi, şarjın yalnız sonuç yuvasında olması, malzeme kilidi, başarı ve yanma şablonları, iki saniye ve DOM koruması testleri geçti. Fiziksel iPhone ve canlı Pages görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — İki silahın isim değişikliği (2026122317)
 - Kullanıcı yalnız doğrudan tanrı ifadesi geçen iki ismin değişmesini, diğer tüm isimlerin korunmasını istedi. sword19 artık Demirkıran, staff19 artık Kadim Kristal. ID, seviye, güç, kalite, sprite, drop ve yükseltme değerleri değişmedi. Eski yerel savaş kayıtlarındaki iki isim yükleme sırasında güncellenir.
 - Katalog karşılaştırması, diğer isimlerin korunması, mevcut +7/+4 ekipmanların envanter/kasada kalması ve eski günlük metinlerinin dönüşümü test edildi. Canlı Pages henüz doğrulanmadı.
