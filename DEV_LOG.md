@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Savaş ve Kadim Örs efektleri (2026122316)
+- Savaş motorunun gerçek vuruş, kritik, pot iyileşmesi, öldürme ve başarılı ekipman drop verileri yerel, 24 kayıtla sınırlı WeakMap akışında tutulur; kayıt dosyası veya ekonomi değişmez. Canavar ekranında beyaz hasar, turuncu kritik, yeşil HP, kısa vuruş/ölüm-yeniden doğma ve kalite renkli ganimet bildirimi. Offline birikmiş eski efektler oynatılmaz.
+- Kadim Örs: mevcut yükseltme sonucu ve maliyet bir kez işlenip forgeReveal olarak kayda alınır; 2 sn boyunca eski item giriş yuvasında enerji/kıvılcım, buton ve sürükleme kilidi. Sonuç süresi dolunca gösterilir; başarı sonucu altın ışık, başarısızlıkta kırmızı yanma/kaybolma. Yenilemede kayıtlı sonuç tekrar zar atılmadan gösterilir. Mevcut motorun başarısızlıkta yakma kuralı ve başarı oranları değişmedi. Hareket azaltma tercihi dikkate alındı.
+- JS sözdizimi, eski/yeni motorun aynı RNG ile savaş durumu eşitliği, hasar/ölüm/iyileşme/drop, başarılı/yanan yükseltme, tek maliyet ve 2 saniye sonuç kilidi testleri geçti. Fiziksel iPhone animasyon görünümü ve canlı Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Arka plan ve panel görsel ayrımı (2026122315)
 - Kullanıcı onayıyla yeni menü arka planlarının koyu katmanı üstte %36, %28 konumunda %52, orta-alt bölgede %60 ve en altta %70 opaklığa getirildi. Sabit dekoratif backdrop'a 2px bulanıklık ve %20 doygunluk azaltma uygulandı. Eski arka planlar da aynı hafif filtreyi alır; giriş ekranı korunur.
 - Normal harita kartlarına ve panellere ayrıştırıcı gölge eklendi; aktif farm yeşil vurgusu, panel boyutları, özgün görseller, canavar portreleri, oyun motoru ve kayıtlar değiştirilmedi. Yeni görsel indirme veya animasyon eklenmedi.
