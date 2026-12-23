@@ -243,7 +243,7 @@ for(const m of mobs)if(!m.legacy&&m.level<=30){
 const chances=[100,95,85,75,65,50,25,15,8,5],bonus=[0,5,10,15,22,30,40,55,70,90,120],session=7200000,extendedSession=18000000,step=2000;
 // Apply each band to the level reached: 2–30, 31–50, 51–70, 71–90, 91–100.
 const levelPower=l=>Math.max(0,Math.min(l,30)-1)*5+Math.max(0,Math.min(l,50)-30)*7+Math.max(0,Math.min(l,70)-50)*9+Math.max(0,Math.min(l,90)-70)*11+Math.max(0,Math.min(l,100)-90)*13;
-const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+levelPower(s.level)+equippedRating(s,'hp')+(activeSupplyAt(s,wingKey,false)?wingHp:0)+petBonus(s).hp,xpNeed=l=>Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000);
+const cls=s=>classes[s.cls],hpMax=s=>cls(s).hp+levelPower(s.level)+equippedRating(s,'hp')+(activeSupplyAt(s,wingKey,false)?wingHp:0)+petBonus(s).hp,xpNeed=l=>(Math.floor(Math.floor(28*l**1.65+1.15*l*l)*(l<=30?10000:(150+15*(l-31))**2)/10000))*(l>10?2:1);
 // All equipment gets fixed cumulative points on each existing positive stat; rare, epic and legendary share the same increments.
 const commonUpgradeBonus=[0,2,4,6,8,12,16,22,28,38,48],advancedUpgradeBonus=[0,4,8,12,16,24,32,48,64,96,128],rareUpgradeBonus=[0,6,12,18,24,36,48,72,96,144,192];
 const entry=(s,uid)=>s.items.find(x=>x.uid===uid),rating=(i,k)=>{const r=i&&byId[i.id],base=r?.[k]||0;if(!base)return 0;return r.tier===0?base+commonUpgradeBonus[i.up]:r.tier===1?base+advancedUpgradeBonus[i.up]:base+rareUpgradeBonus[i.up]};

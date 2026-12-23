@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Karakter EXP dengesi (2026122242)
+- Mevcut seviye 1–10 EXP gereksinimleri korunur; 11–99 seviyelerinden bir sonraki seviyeye geçiş için gerekli EXP iki katına çıkarıldı. Mevcut karakter seviyesi ve birikmiş EXP korunur; canavar EXP ödülleri, Bilgelik Tılsımı ve pet EXP sistemi değişmedi.
+- Toplam Sv. 1→30 EXP: 179762; Sv. 1→100 EXP: 340587340. Tüm seviyelerin formülü, eski kayıt, canavar ve pet regresyonu motor testinde doğrulandı. Fiziksel iPhone/Pages testi yapılmadı.
+
 ## 23 Aralık 2026 — Tek sıralı alt navigasyon (2026122241)
 - Dünya, Eşya, Karakter, Market ve Menü tek sıra; diğer dokuz bölüm ayrı tam sayfa Menü listesinde (Kadim Örs, Pazar, Madenler, Mystica, Kasa, Elmas Mağazası, Evcil Hayvanlar, Kuluçka Merkezi, Profil). Eski atlas indeksleri korunur; yeni menü/özel girişler SVG simge. Karakter ana sayfasında istatistikler ve aktif pet özeti, pet ve kuluçka yönetimi doğrudan Menü üzerinden. Aktif eğitim bağlantısı, alt bar seçili durumu, geri dönüş ve kuluçka durum satırı korunur.
 - Alt boşluk 76px + iPhone safe area; motor ve kayıt sistemi değişmedi. JS sözdizimi, beş alt sekme, dokuz liste bağlantısı, atlas indeksleri ve pet yönlendirmesi kontrol edildi. Fiziksel iPhone/Pages testi yapılmadı.
