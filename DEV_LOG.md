@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Canavar listesinin kaydırma konumu (2026122323)
+- Kullanıcı bölgedeki canavara girip geri dönünce listenin başa atmasını istemedi. Canavar kartına dokunulduğunda bölge, canavar, kaydırma ve kartın ekrana göre konumu bellekte tutulur. Aynı bölgeye geri dönünce tıklanan kart önceki ekran konumuna getirilir; farm paneli yüksekliği değişse de kart referansı korunur. Kart yoksa önceki kaydırma değeri kullanılır. Yeni savaş/bölge ve diğer menüler normal şekilde üstten açılır; geçici konum hesap değişince temizlenir.
+- JS sözdizimi ve 7 gezinme/konum senaryosu test edildi. Oyun motoru/kayıtlar değişmedi. Gerçek iPhone ve canlı Pages kaydırma testi henüz yapılmadı.
+
 ## 23 Aralık 2026 — Etkinliklerin saat sırası (2026122322)
 - Günlük etkinlik kartları artık kaynak dizisinin sırasından bağımsız olarak başlangıç saatine (eşitlikte bitiş saatine) göre küçükten büyüğe sıralanır. Mevcut 12–14, 18–20, 21–23 saatleri zaten kronolojikti; yeni etkinlik eklenirse de sıra otomatik korunur. Aktif etkinlik ve bekleyen ödül panelleri üstte kalır, saatler ve mekanikler değişmedi.
 - JS sözdizimi ve ters sıralı katalogdan doğru kronolojik liste üretimi, kaynak dizisinin değişmemesi test edildi. Fiziksel iPhone/Pages doğrulaması yapılmadı.
