@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Örs kuşanılan ekipman bölümünün kaldırılması (2026122330)
+- Kullanıcı isteğiyle Kadim Örs Eşyalarım panelinin altındaki KUŞANILAN EKİPMAN başlığı ve ekipman kartları kaldırıldı. Çanta ızgarası, sınıf kataloğu, yükseltme yuvaları ve mekanikleri korunur. Normal Envanter ekranındaki kuşanılan ekipmanlar aynı kalır; eşyalar silinmez veya çıkarılmaz.
+- JS sözdizimi, kuşanılı ekipmanlı karakterin örs çanta/katalog şablonları, oyun kaydının ve normal envanter fonksiyonlarının değişmediği test edildi. Canlı Pages ve fiziksel iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Menü, zindan anahtarı ve elmas ikonları (2026122329)
 - Kullanıcının onayladığı 5 menü ikonu tek görselden ayrıldı, koyu arka plan temizlendi; mevcut 9 bağımsız anahtar/elmas/paket görseliyle birlikte 14 şeffaf WebP olarak icons-hd/ dizinine eklendi. Menü ikonları 144×144, elmas 128×128, anahtar ve paketler 192×192. Toplam 215.992 bayt; 14 blob SHA yerel dosyalarla eşleşti, koyu zemin önizlemesi kontrol edildi.
 - Menü, Elmas Mağazası, Evcil Hayvanlar, Kuluçka Merkezi ve Etkinlikler ikonları çizim yerine yeni görselleri kullanır. Zindan anahtarı ortak supplyArt üzerinden, elmas HUD ve VIP fiyatlarında, 250/500/750/1000/1500/2000/3000 paketlerinin her biri ayrı görselle gösterilir. Altın ve önceki on menü ikonu korunur. Paket fiyatları, ödeme kapalı durumu, oyun motoru ve kayıtlar değişmedi.
