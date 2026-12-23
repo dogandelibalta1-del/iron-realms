@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Karakter oluşturma görsel tasarımı (2026122326)
+- Kullanıcının onayladığı üç karakter ve kale salonu yeni görsel üretilmeden class-hd/ dizinine eklendi. Dama desenli RGB arka planlar alfa kanallı WebP'ye dönüştürüldü, koyu zemin üzerinde kontrol edildi. Üç karakter 384×576, salon 720×1280; toplam 265.012 bayt. Dört blob SHA doğrulandı.
+- Yalnız 2/2 karakter oluşturma ekranında sınıflar yan yana üç dikey kart, sınıfa özel renkler ve seçili kart altın çerçeve/işaret; arka planda loş kale salonu. Sınıf adı, kısa açıklama, karakter adı alanı, seçim işleyicisi ve oluşturma butonu korundu. Görseller şimdilik sadece karakter oluşturma ekranında; profil/ekipman görselleri değiştirilmedi.
+- JS sözdizimi, üç seçimin ARIA durumu ve dosya bağlantısı, kayıt/giriş ekranlarının etkilenmemesi şablon testleri geçti. Motor ve kayıt mantığı değişmedi. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — İki aşamalı kayıt ve karakter oluşturma (2026122325)
 - Kullanıcı isteğiyle önce kullanıcı adı, şifre ve şifre tekrarı ile yerel hesap oluşturulur (1/2); ardından Savaşçı/Okçu/Sihirbaz seçimi ve ayrı karakter adıyla oyuna başlanır (2/2). İlk aşama PBKDF2 şifre özetli bekleyen hesap olarak saklanır, oyun verisi yalnız ikinci aşamada oluşturulur. Sayfa yenilenir veya çıkış yapılırsa aynı hesapla girişte karakter oluşturma ekranı açılır.
 - Eski kayıtlar aynı kullanıcı adı/şifre ile açılır; accountName yoksa eski karakter adı kullanıcı adı kabul edilir. Admin kontrolü kullanıcı adına göre, mevcut admin-v1 rolü korunur. Karakter adı admin seçilerek rol alınamaz. Hesap adı ve karakter adı ayrı; ikisi de yerel olarak kendi alanında benzersiz. Profil hesap işlemleri kullanıcı adını gösterir. Şifre kurtarma ve sunucu hesabı henüz yok.

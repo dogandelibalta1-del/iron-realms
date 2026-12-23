@@ -196,11 +196,11 @@ function welcome(){
  const back='<button class="gate-back" data-act="home">‹ &nbsp; Giriş ekranı</button>';
  const note='<small class="local-note">Karakterler yalnızca bu tarayıcıda saklanır.</small>';
  const register='<button class="gate-btn primary" data-act="register">Kayıt Ol</button>';
- if(pendingAccount)return `<section class="gate gate-form"><button class="gate-back" data-act="pendinglogout">‹ &nbsp; Çıkış Yap</button>
+ if(pendingAccount)return `<section class="gate gate-form character-creation"><button class="gate-back" data-act="pendinglogout">‹ &nbsp; Çıkış Yap</button>
  <div class="gate-box"><div class="gate-kicker">IRON REALMS · 2/2</div><h2>Karakter Oluştur</h2>
  <p class="muted">Hesabın hazır, ${esc(pendingAccount.accountName)}. Macerana başlamak için sınıfını ve karakter adını seç.</p>
  <div class="gate-label">Sınıfını seç</div>
- <div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" aria-pressed="${k===picked}" data-act="class:${k}"><span class="class-symbol">${c.icon}</span><span><b>${c.name}</b><small>${{warrior:'Kılıç · Yakın dövüş',archer:'Yay · Menzilli dövüş',mage:'Asa · Büyü'}[k]}</small></span><span class="check">${k===picked?'✓':''}</span></button>`).join('')}</div>
+ <div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" aria-pressed="${k===picked}" data-act="class:${k}"><span class="class-art"><img src="./class-hd/${k}.webp?v=2026122326" alt="" decoding="async" draggable="false"></span><span class="class-info"><b>${c.name}</b><small>${{warrior:'Yakın dövüş',archer:'Menzilli',mage:'Büyü'}[k]}</small></span><span class="check" aria-hidden="true">${k===picked?'✓':''}</span></button>`).join('')}</div>
  <label for="character-name">Karakter adı</label><input id="character-name" type="text" maxlength="24" placeholder="Karakter adını yaz" autocomplete="off" autocorrect="off" spellcheck="false" required>
  <p role="alert" id="character-error"></p><button class="gate-btn primary" data-act="createcharacter">Karakteri Oluştur ve Başla</button>${note}</div></section>`;
  if(reg)return `<section class="gate gate-form">${testMode?'':back}
