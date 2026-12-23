@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Hükümdar yeni görseli (2026122327)
+- Kullanıcının seçtiği ikinci, mor enerjili Kadim Hükümdar görseli yeni görsel üretilmeden gerçek alfa kanallı 432×432 WebP'ye dönüştürüldü (92.380 bayt). cursed-hd/cursed-9.webp değiştirildi; yalnız bu bossun görsel URL sürümü artırıldı. Ortak monsterArt sayesinde liste, savaş ve aktif farm panelinde kullanılır.
+- Blob SHA yerel dosyayla eşleşti. JS sözdizimi ve 64 diğer canavarın görsel bağlantısının değişmediği doğrulandı. Motor, güç, drop ve kayıtlar aynı. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Karakter oluşturma görsel tasarımı (2026122326)
 - Kullanıcının onayladığı üç karakter ve kale salonu yeni görsel üretilmeden class-hd/ dizinine eklendi. Dama desenli RGB arka planlar alfa kanallı WebP'ye dönüştürüldü, koyu zemin üzerinde kontrol edildi. Üç karakter 384×576, salon 720×1280; toplam 265.012 bayt. Dört blob SHA doğrulandı.
 - Yalnız 2/2 karakter oluşturma ekranında sınıflar yan yana üç dikey kart, sınıfa özel renkler ve seçili kart altın çerçeve/işaret; arka planda loş kale salonu. Sınıf adı, kısa açıklama, karakter adı alanı, seçim işleyicisi ve oluşturma butonu korundu. Görseller şimdilik sadece karakter oluşturma ekranında; profil/ekipman görselleri değiştirilmedi.
