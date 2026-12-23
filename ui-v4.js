@@ -3,13 +3,13 @@
 'use strict';
 const G=IR,$=id=>document.getElementById(id),KEY='iron-realms-v4',TEST_KEY='iron-realms-v4-test',MODE_KEY='iron-realms-test-mode',fmt=n=>Math.floor(n).toLocaleString('tr-TR'),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let testMode=false;const activeKey=()=>testMode?TEST_KEY:heroKey;
-function loadState(key){try{let a=JSON.parse(localStorage.getItem(key));if(a&&G.classes[a.cls]&&Array.isArray(a.items)){G.migrate(a);if(key!==TEST_KEY&&G.adminVault(a))G.completeAdminVault(a);if(key===KEY&&!a.localDiamondGrantV1&&!localStorage.getItem('iron-local-grant-v1')){let h=2166136261;for(const ch of String(a.name).trim().toLocaleLowerCase('tr-TR'))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;if(h===4228654947){a.diamonds+=50000;a.localDiamondGrantV1=true;try{localStorage.setItem(KEY,JSON.stringify(a));localStorage.setItem('iron-local-grant-v1','1')}catch{}}}return a}}catch{}return null}
+function loadState(key){try{let a=JSON.parse(localStorage.getItem(key));if(a&&G.classes[a.cls]&&Array.isArray(a.items)){G.migrate(a);if(key!==TEST_KEY&&G.adminVault(a))G.completeAdminVault(a);if(key===KEY&&!a.localDiamondGrantV1&&!localStorage.getItem('iron-local-grant-v1')){let h=2166136261;for(const ch of String(a.accountName??a.name).trim().toLocaleLowerCase('tr-TR'))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;if(h===4228654947){a.diamonds+=50000;a.localDiamondGrantV1=true;try{localStorage.setItem(KEY,JSON.stringify(a));localStorage.setItem('iron-local-grant-v1','1')}catch{}}}return a}}catch{}return null}
 const PREFIX=KEY+'-hero-', LAST=KEY+'-last';
-let heroKey=KEY,s=null;
+let heroKey=KEY,s=null,pendingAccount=null;
 const SESSION=KEY+'-session-v1';
 let sessionRecord=null;
-function remember(){
- const record=JSON.stringify({key:heroKey,salt:s.gateLock.salt,id:crypto.randomUUID()});
+function remember(state=s||pendingAccount){
+ const record=JSON.stringify({key:heroKey,salt:state.gateLock.salt,id:crypto.randomUUID()});
  localStorage.setItem(SESSION,record);
  sessionRecord=record;
 }
@@ -19,9 +19,11 @@ function restore(){
   if(!raw)return;
   const data=JSON.parse(raw);
   if(!data?.id||!data.salt||!heroes().some(h=>h.key===data.key&&h.locked))return;
-  const state=loadState(data.key);
+  const rawState=JSON.parse(localStorage.getItem(data.key));
+  const state=isPendingAccount(rawState)?rawState:loadState(data.key);
   if(!state?.gateLock?.hash||state.gateLock.salt!==data.salt)return;
-  heroKey=data.key;s=state;sessionRecord=raw;
+  heroKey=data.key;sessionRecord=raw;
+  if(isPendingAccount(state)){pendingAccount=state;s=null}else{s=state;pendingAccount=null}
   if(location.hash)clearGate();
  }catch{}
 }
@@ -31,7 +33,7 @@ function sessionCurrent(){
 function syncSession(){
  try{
   if(localStorage.getItem(SESSION)===sessionRecord)return;
-  s=null;sessionRecord=null;location.reload();
+  s=null;pendingAccount=null;sessionRecord=null;location.reload();
  }catch{}
 }
 window.addEventListener('storage',e=>{if(e.key===SESSION||e.key===null)syncSession()});
@@ -45,6 +47,7 @@ function signOut(){
 }
 restore();
 
+function isPendingAccount(a){return !!(a?.characterPending===true&&typeof a.accountName==='string'&&a.accountName&&a.gateLock?.hash&&a.gateLock?.salt)}
 function heroes(){
  const list=[];
  try{
@@ -53,7 +56,8 @@ function heroes(){
    if(key!==KEY&&!key?.startsWith(PREFIX))continue;
    try{
     const a=JSON.parse(localStorage.getItem(key));
-    if(a&&Object.hasOwn(G.classes,a.cls)&&Array.isArray(a.items))list.push({key,locked:!!a.gateLock,name:String(a.name),cls:a.cls,level:Number(a.level)||1});
+    if(isPendingAccount(a))list.push({key,locked:true,name:a.accountName,characterName:null,pending:true});
+    else if(a&&Object.hasOwn(G.classes,a.cls)&&Array.isArray(a.items))list.push({key,locked:!!a.gateLock,name:String(a.accountName??a.name),characterName:String(a.name),cls:a.cls,level:Number(a.level)||1});
    }catch{}
   }
   const last=localStorage.getItem(LAST);
@@ -61,7 +65,7 @@ function heroes(){
  }catch{}
  return list;
 }
-function gatePage(){return testMode?'kayit':location.hash.slice(1)}
+function gatePage(){return pendingAccount?'karakter':testMode?'kayit':location.hash.slice(1)}
 function clearGate(){history.replaceState(null,'',location.pathname+location.search);window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{if(!s){render();window.scrollTo(0,0)}});
 let checking=false;
@@ -96,10 +100,10 @@ document.addEventListener('change',e=>{
  if(!s&&e.target.id==='login-hero')syncLogin(findUser(e.target.value.trim()));
 });
 document.addEventListener('keydown',e=>{
- if(s||e.key!=='Enter'||e.isComposing||!['pass','repeat-pass'].includes(e.target.id))return;
+ if(s||e.key!=='Enter'||e.isComposing||!['pass','repeat-pass','character-name'].includes(e.target.id))return;
  e.preventDefault();
  if(e.target.id==='pass'&&$('repeat-pass'))$('repeat-pass').focus();
- else document.querySelector('.gate [data-act="unlock"],.gate [data-act="create"]')?.click();
+ else document.querySelector('.gate [data-act="unlock"],.gate [data-act="create"],.gate [data-act="createcharacter"]')?.click();
 });
 async function derivePass(value,salt){
  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
@@ -107,11 +111,11 @@ async function derivePass(value,salt){
  return btoa(String.fromCharCode(...new Uint8Array(bits)));
 }
 async function checkGate(create,button){
- if(checking||s)return;
+ if(checking||s||pendingAccount)return;
  const field=$('pass'),repeat=$('repeat-pass'),error=$('pass-error'),value=field.value;
  function fail(msg){error.textContent=msg;error.scrollIntoView?.({block:'nearest'})}
- const input=$(create?'charname':'login-hero'),name=input.value.trim(),cls=picked;
- if(!name){input.focus();return fail('Kullanıcı adını yaz.')}
+ const input=$(create?'charname':'login-hero'),name=input.value.trim();
+ if(!name||name.length>24){input.focus();return fail('1–24 karakterlik bir kullanıcı adı yaz.')}
  const selected=create?null:findUser(name);
  if(!create&&syncLogin(selected))return;
  if(!value)return fail('Şifreni yaz.');
@@ -130,19 +134,27 @@ async function checkGate(create,button){
   if(name!==input.value.trim()||field!==$('pass')||s||field.value!==value||repeat&&repeat.value!==value)return;
   const nextLock={salt:btoa(String.fromCharCode(...salt)),hash};
   if(create){
-   if(name!==$('charname').value.trim()||picked!==cls)return;
-
-   if(heroes().some(h=>norm(h.name)===norm(name)))return fail('Bu isim kayıtlı. Başka bir ad seç.');
+   if(name!==$('charname').value.trim()||gatePage()!=='kayit')return;
+   if(heroes().some(h=>norm(h.name)===norm(name)))return fail('Bu kullanıcı adı kayıtlı. Başka bir ad seç.');
    heroKey=localStorage.getItem(KEY)===null?KEY:PREFIX+crypto.randomUUID();
-   s=G.create(name,cls);s.gateLock=nextLock;
-   if(!save()){s=null;return fail('Kayıt yapılamadı. Depolama alanını kontrol et.')}
+   const account={accountName:name,characterPending:true,gateLock:nextLock};
+   localStorage.setItem(heroKey,JSON.stringify(account));
+   pendingAccount=account;picked='warrior';
+   try{localStorage.setItem(LAST,heroKey);remember(account)}catch{sessionRecord=null;toast('Oturum saklanamadı. Tekrar giriş gerekebilir.')}
+   clearGate();render();return;
   }else{
    const latest=JSON.parse(localStorage.getItem(key));
    if(!latest||JSON.stringify(latest.gateLock)!==JSON.stringify(lock))return fail('Kayıt değişti. Giriş ekranını yeniden aç.');
    if(lock&&hash!==lock.hash)return fail('Kullanıcı adı veya şifre yanlış.');
+   if(isPendingAccount(latest)){
+    heroKey=key;pendingAccount=latest;picked='warrior';
+    try{localStorage.setItem(LAST,heroKey);remember(latest)}catch{sessionRecord=null;toast('Oturum saklanamadı. Tekrar giriş gerekebilir.')}
+    clearGate();render();return;
+   }
    const state=loadState(key);
    if(!state)return fail('Kayıt açılamadı.');
    if(!lock)state.gateLock=nextLock;
+   state.accountName=state.accountName??state.name;
    heroKey=key;s=state;
    const before=s.farm?.stats.kills;
    G.advance(s);
@@ -155,19 +167,48 @@ async function checkGate(create,button){
  finally{checking=false;button.disabled=false}
 }
 
+function createCharacter(button){
+ if(!pendingAccount||s||checking||!sessionCurrent())return;
+ const field=$('character-name'),error=$('character-error'),name=field.value.trim(),cls=picked,account=pendingAccount;
+ const fail=msg=>{error.textContent=msg;error.scrollIntoView?.({block:'nearest'})};
+ if(!name||name.length>24){field.focus();return fail('1–24 karakterlik bir karakter adı yaz.')}
+ if(!Object.hasOwn(G.classes,cls))return fail('Bir sınıf seç.');
+ if(heroes().some(h=>h.key!==heroKey&&h.characterName&&norm(h.characterName)===norm(name)))return fail('Bu karakter adı kullanılıyor.');
+ if(!sessionCurrent())return fail('Oturum değişti. Yeniden giriş yap.');
+ button.disabled=true;
+ try{
+  const latest=JSON.parse(localStorage.getItem(heroKey));
+  if(!isPendingAccount(latest)||latest.accountName!==account.accountName||JSON.stringify(latest.gateLock)!==JSON.stringify(account.gateLock))return fail('Hesap değişti. Yeniden giriş yap.');
+  const state=G.create(name,cls);state.accountName=account.accountName;state.gateLock=account.gateLock;
+  s=state;
+  if(!save()){s=null;return fail('Karakter kaydedilemedi. Depolama alanını kontrol et.')}
+  pendingAccount=null;resetView();clearGate();render();
+ }catch{if(pendingAccount)s=null;fail('Karakter oluşturulamadı.')}
+ finally{button.disabled=false}
+}
+function leavePendingAccount(){
+ if(!pendingAccount)return;
+ try{if(sessionCurrent())localStorage.removeItem(SESSION)}catch{return toast('Oturum kapatılamadı.')}
+ pendingAccount=null;sessionRecord=null;clearGate();render();
+}
 function welcome(){
  const reg=gatePage()==='kayit',login=gatePage()==='giris';
  const back='<button class="gate-back" data-act="home">‹ &nbsp; Giriş ekranı</button>';
  const note='<small class="local-note">Karakterler yalnızca bu tarayıcıda saklanır.</small>';
  const register='<button class="gate-btn primary" data-act="register">Kayıt Ol</button>';
- if(reg)return `<section class="gate gate-form">${testMode?'':back}
- <div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Kayıt Ol</h2>
- <label for="charname">Kullanıcı adı</label>
- <input id="charname" maxlength="24" placeholder="Kullanıcı adını yaz" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false">
- ${passwordFields(true)}
+ if(pendingAccount)return `<section class="gate gate-form"><button class="gate-back" data-act="pendinglogout">‹ &nbsp; Çıkış Yap</button>
+ <div class="gate-box"><div class="gate-kicker">IRON REALMS · 2/2</div><h2>Karakter Oluştur</h2>
+ <p class="muted">Hesabın hazır, ${esc(pendingAccount.accountName)}. Macerana başlamak için sınıfını ve karakter adını seç.</p>
  <div class="gate-label">Sınıfını seç</div>
  <div id="classchoices">${Object.entries(G.classes).map(([k,c])=>`<button class="class-card ${k===picked?'active':''}" aria-pressed="${k===picked}" data-act="class:${k}"><span class="class-symbol">${c.icon}</span><span><b>${c.name}</b><small>${{warrior:'Kılıç · Yakın dövüş',archer:'Yay · Menzilli dövüş',mage:'Asa · Büyü'}[k]}</small></span><span class="check">${k===picked?'✓':''}</span></button>`).join('')}</div>
- <button class="gate-btn primary" data-act="create">Kaydol ve Oyuna Başla</button>${note}${testMode?btn('Normal profile dön','testexit','full'):''}</div></section>`;
+ <label for="character-name">Karakter adı</label><input id="character-name" type="text" maxlength="24" placeholder="Karakter adını yaz" autocomplete="off" autocorrect="off" spellcheck="false" required>
+ <p role="alert" id="character-error"></p><button class="gate-btn primary" data-act="createcharacter">Karakteri Oluştur ve Başla</button>${note}</div></section>`;
+ if(reg)return `<section class="gate gate-form">${testMode?'':back}
+ <div class="gate-box"><div class="gate-kicker">IRON REALMS · 1/2</div><h2>Kayıt Ol</h2>
+ <label for="charname">Kullanıcı adı</label>
+ <input id="charname" type="text" name="username" maxlength="24" placeholder="Kullanıcı adını yaz" autocapitalize="none" autocorrect="off" autocomplete="username" spellcheck="false">
+ ${passwordFields(true)}
+ <button class="gate-btn primary" data-act="create">Kayıt Ol</button>${note}${testMode?btn('Normal profile dön','testexit','full'):''}</div></section>`;
  if(login)return `<section class="gate gate-form">${back}<div class="gate-box"><div class="gate-kicker">IRON REALMS</div><h2>Giriş Yap</h2>
  ${loginForm()}${register}${note}</div></section>`;
  return `<section class="gate gate-main"><div><div class="gate-kicker">DARK FANTASY · IDLE RPG</div><h1>IRON REALMS</h1><div class="gate-orn">◆</div></div>
@@ -346,7 +387,7 @@ function selectedItems(){return bulkSource().filter(i=>bulkSelected.has(bulkId(i
 function clearBulk(){bulkMode=false;bulkSelected.clear()}
 function bulkControls(items){const selected=selectedItems(),n=selected.length,selling=tab==='shop',stored=vaultMode==='stored',free=Math.max(0,stored?G.bagFree(s):G.vaultCapacity(s)-G.vaultUsed(s)),total=selling?selected.reduce((a,i)=>a+G.sellPrice(i),0):0,plan=selling||!n?null:G.bulkVaultPlan(s,selected.map(bulkId),!stored),blocked=!!plan&&!plan.ok;return `<div class="bulk-toolbar">${btn(bulkMode?'Seçimi kapat':'Toplu seç','bulktoggle',bulkMode?'active':'',!bulkMode&&!items.length)}${bulkMode?`${btn(tab==='vault'&&stored?'Sayfayı seç':'Tümünü seç','bulkall','',!items.length)}${btn('Temizle','bulkclear','',!n)}`:''}</div>${bulkMode?`<div class="bulk-summary"><div class="row"><b>${n} eşya seçildi</b><span class="${blocked?'red':'gold'}">${selling?fmt(total)+' altın':free+' boş yuva'}</span></div>${blocked?'<p class="tiny red">Seçilen eşyaların tamamı için yer yok.</p>':''}${btn(selling?'Seçilenleri sat':stored?'Seçilenleri envantere al':'Seçilenleri kasaya koy','bulkcommit','primary full',!n||blocked)}</div>`:''}`}
 async function activateOwnerVault(){
- if(!s||testMode||tab!=='vault'||s.name!=='admin'||G.adminVault(s))return;
+ if(!s||testMode||tab!=='vault'||(s.accountName??s.name)!=='admin'||G.adminVault(s))return;
  const state=s,code=prompt('Admin kasası etkinleştirme kodunu gir.');
  if(!code)return;
  try{
@@ -368,7 +409,7 @@ function completeOwnerVault(){
  if(!save()){s=state;return toast('Kasa kaydedilemedi.')}
  vaultMode='stored';vaultPage=0;clearBulk();detailUid=null;supplyDetail=null;render();toast(count?count+' eksik item kasaya eklendi.':'Kasada tüm item türleri mevcut.');
 }
-function vault(){const stored=vaultMode==='stored',items=bulkSource(),entries=stored?vaultPageEntries():[...supplyEntries(false),...G.bagItems(s)];return `<div class="row vault-heading"><h2 class="title">${G.adminVault(s)?'Admin Kasası':'Kasa'}</h2><b class="gold vault-count">${G.vaultUsed(s)}/${G.vaultCapacity(s)}</b></div>${!testMode&&s.name==='admin'&&!G.adminVault(s)?btn('Admin kasasını etkinleştir','activatevault','full'):!testMode&&G.adminVault(s)?btn('Eksik itemleri tamamla','completeadminvault','full'):''}${G.vaultUsed(s)>G.vaultCapacity(s)?'<p class="tiny gold">Eski eşyaların korundu. İlk kasa sayfalarından eşya aldıkça fazla eşyalar görünür; limit altına inene kadar yeni eşya koyamazsın.</p>':''}<div class="trade-tabs">${btn('Kasadakiler','vaultmode:stored',stored?'active':'')}${btn('Kasaya koy','vaultmode:bag',!stored?'active':'')}</div><div class="panel compact-bag">${stored?`<div class="vault-pager"><button data-act="vaultpage:${vaultPage-1}" aria-label="Önceki sayfa" ${vaultPage===0?'disabled':''}>‹</button><b>Sayfa ${vaultPage+1}/${G.vaultCapacity(s)/40}</b><button data-act="vaultpage:${vaultPage+1}" aria-label="Sonraki sayfa" ${vaultPage>=G.vaultCapacity(s)/40-1?'disabled':''}>›</button></div>`:`<div class="row"><div class="eyebrow">ENVANTERDEN SEÇ</div><small>${G.bagUsed(s)}/${G.bagCapacity(s)}</small></div>`}${bulkControls(items)}${!stored&&entries.some(i=>i.supply&&i.copy==='a')?'<p class="tiny muted">Aktif eşyalar kasaya konulamaz; tümünü seç işlemi bunları atlar.</p>':''}${stored&&entries.some(i=>i.supply&&i.copy==='a')?'<p class="tiny gold">Eski aktif eşyalar boş yuva olduğunda envantere geri alınır.</p>':''}<div class="inventory-tiles" style="margin-top:10px">${entries.map(i=>i.supply?supplyTile(i.supply,stored,i.copy):tile(i,bulkMode?'bulkpick':'detail')).join('')}${emptyTiles(40-entries.length)}</div></div>${detail()}`}
+function vault(){const stored=vaultMode==='stored',items=bulkSource(),entries=stored?vaultPageEntries():[...supplyEntries(false),...G.bagItems(s)];return `<div class="row vault-heading"><h2 class="title">${G.adminVault(s)?'Admin Kasası':'Kasa'}</h2><b class="gold vault-count">${G.vaultUsed(s)}/${G.vaultCapacity(s)}</b></div>${!testMode&&(s.accountName??s.name)==='admin'&&!G.adminVault(s)?btn('Admin kasasını etkinleştir','activatevault','full'):!testMode&&G.adminVault(s)?btn('Eksik itemleri tamamla','completeadminvault','full'):''}${G.vaultUsed(s)>G.vaultCapacity(s)?'<p class="tiny gold">Eski eşyaların korundu. İlk kasa sayfalarından eşya aldıkça fazla eşyalar görünür; limit altına inene kadar yeni eşya koyamazsın.</p>':''}<div class="trade-tabs">${btn('Kasadakiler','vaultmode:stored',stored?'active':'')}${btn('Kasaya koy','vaultmode:bag',!stored?'active':'')}</div><div class="panel compact-bag">${stored?`<div class="vault-pager"><button data-act="vaultpage:${vaultPage-1}" aria-label="Önceki sayfa" ${vaultPage===0?'disabled':''}>‹</button><b>Sayfa ${vaultPage+1}/${G.vaultCapacity(s)/40}</b><button data-act="vaultpage:${vaultPage+1}" aria-label="Sonraki sayfa" ${vaultPage>=G.vaultCapacity(s)/40-1?'disabled':''}>›</button></div>`:`<div class="row"><div class="eyebrow">ENVANTERDEN SEÇ</div><small>${G.bagUsed(s)}/${G.bagCapacity(s)}</small></div>`}${bulkControls(items)}${!stored&&entries.some(i=>i.supply&&i.copy==='a')?'<p class="tiny muted">Aktif eşyalar kasaya konulamaz; tümünü seç işlemi bunları atlar.</p>':''}${stored&&entries.some(i=>i.supply&&i.copy==='a')?'<p class="tiny gold">Eski aktif eşyalar boş yuva olduğunda envantere geri alınır.</p>':''}<div class="inventory-tiles" style="margin-top:10px">${entries.map(i=>i.supply?supplyTile(i.supply,stored,i.copy):tile(i,bulkMode?'bulkpick':'detail')).join('')}${emptyTiles(40-entries.length)}</div></div>${detail()}`}
 function forgeFarmReady(action,uid=null){if(!s.farm)return true;farmDialog={action,uid};return false}
 function farmDialogView(){return farmDialog?`<div class="farm-dialog-overlay"><div class="farm-dialog-backdrop" data-act="farmdialogcancel"></div><section class="farm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="farm-dialog-title" aria-describedby="farm-dialog-text"><div class="farm-dialog-symbol" aria-hidden="true">⚒️</div><div class="eyebrow">KADİM ÖRS</div><h3 id="farm-dialog-title">Aktif farm devam ediyor</h3><p id="farm-dialog-text">Item yükseltmek için önce aktif farmı durdurmalısın. Farmı durdurup devam etmek ister misin?</p><div class="farm-dialog-actions">${btn('Vazgeç','farmdialogcancel')}${btn('Farmı durdur','farmdialogaccept','primary')}</div></section></div>`:''}
 let forgeRevealTimer=null;
@@ -440,7 +481,7 @@ function profile(){
 }
 function openAccount(){
  const box=$('account-box');
- $('account-name').textContent=s.name;
+ $('account-name').textContent=s.accountName??s.name;
  $('account-info').textContent=G.classes[s.cls].name+' · Seviye '+s.level;
  $('account-form').reset();$('account-error').textContent='';
  box.showModal();
@@ -591,9 +632,12 @@ if(a==='signout'){signOut();return}
 if(a==='account'&&s&&!testMode){openAccount();return}
 if(a==='closeaccount'){$('account-box').close();return}
 if(!s){
+ if(a==='pendinglogout')return leavePendingAccount();
+ if(a==='createcharacter')return createCharacter(b);
+ if(pendingAccount&&a!=='class')return;
  if(a==='home'){clearGate();render();return}
  if(a==='register'||a==='login'){location.hash=a==='register'?'kayit':'giris';return}
- if(a==='class'){
+ if(a==='class'&&pendingAccount&&Object.hasOwn(G.classes,v)){
   picked=v;
   document.querySelectorAll('#classchoices button').forEach(c=>{
    const on=c===b;c.classList.toggle('active',on);c.setAttribute('aria-pressed',String(on));c.querySelector('.check').textContent=on?'✓':'';

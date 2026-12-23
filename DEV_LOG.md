@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — İki aşamalı kayıt ve karakter oluşturma (2026122325)
+- Kullanıcı isteğiyle önce kullanıcı adı, şifre ve şifre tekrarı ile yerel hesap oluşturulur (1/2); ardından Savaşçı/Okçu/Sihirbaz seçimi ve ayrı karakter adıyla oyuna başlanır (2/2). İlk aşama PBKDF2 şifre özetli bekleyen hesap olarak saklanır, oyun verisi yalnız ikinci aşamada oluşturulur. Sayfa yenilenir veya çıkış yapılırsa aynı hesapla girişte karakter oluşturma ekranı açılır.
+- Eski kayıtlar aynı kullanıcı adı/şifre ile açılır; accountName yoksa eski karakter adı kullanıcı adı kabul edilir. Admin kontrolü kullanıcı adına göre, mevcut admin-v1 rolü korunur. Karakter adı admin seçilerek rol alınamaz. Hesap adı ve karakter adı ayrı; ikisi de yerel olarak kendi alanında benzersiz. Profil hesap işlemleri kullanıcı adını gösterir. Şifre kurtarma ve sunucu hesabı henüz yok.
+- JS sözdizimi, eski/yeni/bekleyen hesap listeleme, iki form ayrımı, karakter oluşturma/kaydetme, başarısız kayıtta bekleyen hesabın korunması, bekleyen oturumu geri yükleme ve admin uyumluluğu mock testleri geçti. Fiziksel iPhone ve canlı Pages doğrulanmadı. Yeni hesap başına bir karakter.
+
 ## 23 Aralık 2026 — Buz Ejderi şeffaf görsel değişimi (2026122324)
 - Kullanıcının son onayladığı mevcut şeffaf Buz Ejderhası PNG'si yeni görsel üretilmeden 432×432 WebP'ye optimize edildi (103.714 bayt, gerçek alfa kanalı). frozen-hd/frozen-9.webp değiştirildi ve monsterArt URL sürümü güncellendi; liste, savaş ve farm kartlarında ortak varlık kullanılır.
 - Blob SHA yerel dosyayla eşleşti. JS sözdizimi ve yalnız tek canavarın görsel URL'sinin değiştiği, diğer 64 canavarın korunduğu doğrulandı. Motor, güçler, drop ve kayıtlar aynı. Fiziksel iPhone/Pages görünümü henüz doğrulanmadı.

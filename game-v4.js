@@ -344,7 +344,7 @@ const hourglassRemaining=(s,now=Date.now())=>Math.max(0,(s.hourglassExpiry||0)-M
 const farmDuration=(s,now=Date.now())=>hourglassRemaining(s,now)>0?extendedSession:session;
 function buyHourglass(s,n=1){return buyPremiumStock(s,hourglassKey,hourglassPrice,n)}
 function activateHourglass(s,now=Date.now()){now=Math.max(now,s.premiumClock||0);if(supplyCount(s,hourglassKey)<1||hourglassRemaining(s,now)>0)return false;changeSupply(s,hourglassKey,-1);s.hourglassExpiry=now+premiumDuration;s.premiumClock=now;syncBagSlots(s);return true}
-const adminVault=s=>s.name==='admin'&&s.localVaultRole==='admin-v1';
+const adminVault=s=>(s.accountName??s.name)==='admin'&&s.localVaultRole==='admin-v1';
 const vaultCapacity=s=>adminVault(s)?4000:vaultLimit;
 // Only the already activated local admin vault may use catalog completion.
 const adminVaultCatalogStamp=()=>['v2',...catalog.map(r=>r.id),...supplyKeys].join('|');
@@ -362,7 +362,7 @@ function fillAdminVault(s){
  return count;
 }
 function grantAdminVault(s){
- if(s.name!=='admin'||adminVault(s))return false;
+ if((s.accountName??s.name)!=='admin'||adminVault(s))return false;
  if(fillAdminVault(s)===null)return false;
  s.localVaultRole='admin-v1';
  return true;
