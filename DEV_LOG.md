@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Gizemli Zindan kapak görseli ve sade liste (2026122328)
+- Kullanıcının onayladığı mor/turkuaz kristalli zindan girişi mevcut görselden 800×450 WebP olarak optimize edildi (79.780 bayt, SHA doğrulandı). Dünya haritasındaki Gizemli Zindan kartına diğer bölgelerle aynı ölçülerde, okunaklı koyu geçişli kapak olarak bağlandı.
+- Bölgeye girildiğinde TEK GİRİŞ · 5 DAKİKA, anahtar ve garanti sandık açıklamalarından oluşan büyük dungeonGate paneli kaldırıldı. Başlık, geri düğmesi ve Kadim Zindan Muhafızı kartı kalır; kazanılmış ama henüz alınmamış sandığın teslim paneli ödül kaybını önlemek için yalnız gerektiğinde korunur. Savaş, anahtar şartı, süre, drop ve kayıtlar değişmedi.
+- JS sözdizimi, dünya/zindan/diğer bölge/savaş şablonları ve bekleyen ödül görünümü testleri başarılı. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Hükümdar yeni görseli (2026122327)
 - Kullanıcının seçtiği ikinci, mor enerjili Kadim Hükümdar görseli yeni görsel üretilmeden gerçek alfa kanallı 432×432 WebP'ye dönüştürüldü (92.380 bayt). cursed-hd/cursed-9.webp değiştirildi; yalnız bu bossun görsel URL sürümü artırıldı. Ortak monsterArt sayesinde liste, savaş ve aktif farm panelinde kullanılır.
 - Blob SHA yerel dosyayla eşleşti. JS sözdizimi ve 64 diğer canavarın görsel bağlantısının değişmediği doğrulandı. Motor, güç, drop ve kayıtlar aynı. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
