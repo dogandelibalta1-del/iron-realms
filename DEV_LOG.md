@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — 999 yığın sınırı ve VIP ayrı yuvalar (2026122341)
+- Kullanıcı isteğiyle tüm birikebilen eşyalarda yuva başına en fazla 999; 1000. adet yeni yuvaya gider. Elmas mağazası VIP ürünlerinin tamamı (Altın Kazma, üç tılsım, Kanat, Yedek Çanta, Kadim Kum Saati ve Kutsama Taşı) ayrı yuva kaplar; 10'lu Kutsama Taşı paketi 10 yuva ister. Aktif süre/kuşanma ve ekipman sistemi korunur.
+- Ortak stok toplamları korunur, yığınlar otomatik doldurulur; eski kayıtlar kayıpsız bölünür. Envanter ve kasa kapasitesi, alışveriş/ganimet, toplu ve tek yığın aktarımı, atölye/örs/Mystica gösterimi güncellendi. Eski kapasite fazlası görünür; yeni test parşömeni stoğu yer varsa kasaya da dağıtılır. Motor JS sözdizimi ve 37 birim/statik kontrol geçti. Gerçek iPhone ve canlı Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Karanlığın Efendisi ayrı savaş ekranı (2026122340, 21:20)
 - Karanlığın Efendisi girişinde etkinlik listesi yerine bağımsız eventbattle sayfası açılır. Aktif boss listede tekrar gösterilmez; Savaşa dön düğmesi ve Dünya/Maden aktif etkinlik bağlantısı mevcut savaşı ikinci hak tüketmeden açar. Etkinliklere geri dönmek savaşı sonlandırmaz; bırakma mevcut onayla yapılır. Savaş sonunda aynı sayfada sonuç ve ödül yönlendirmesi gösterilir. Can, süre ve pot alanları mevcut düğümler üzerinden güncellenir. Boss görseli daha büyük ve sade zeminde; kapak resmi listede korunur.
 - Canavar İstilası ve Kadim Hazine Odası mevcut akışta, motor, günlük hak, ödül, beş dakika süresi ve kayıt formatı değişmedi. JS sözdizimi ve 19 motor/statik/mock kontrol başarılı. Gerçek iPhone ve Pages yayını henüz doğrulanmadı.

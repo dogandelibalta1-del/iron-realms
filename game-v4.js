@@ -323,12 +323,22 @@ const bagLimit=40,vaultLimit=400,supplyKeys=[...mythicParts.map(p=>p.key),...mer
 const supplyCount=(s,k,stored=false)=>stored?(s.vaultSupplies?.[k]||0):scrollKeys.includes(k)?(s[k]||0):(s.pots[k]||0);
 function changeSupply(s,k,n,stored=false){if(stored)s.vaultSupplies[k]=(s.vaultSupplies[k]||0)+n;else if(scrollKeys.includes(k))s[k]=(s[k]||0)+n;else s.pots[k]=(s.pots[k]||0)+n}
 const bagItems=s=>s.items.filter(i=>!Object.values(s.equip).includes(i.uid));
-const separateSupply=k=>premiumKeys.includes(k);
-const activeSupplyAt=(s,k,stored=false)=>separateSupply(k)&&supplyCount(s,k,stored)>0&&(s.premiumExpiry?.[k]||0)>0&&s.premiumLocations?.[k]===(stored?'vault':'bag');
-function supplyCopies(s,k,stored=false){const n=supplyCount(s,k,stored);if(n<=0)return [];if(!separateSupply(k))return [''];const active=activeSupplyAt(s,k,stored);return [...(active&&(stored||k!==wingKey)?['a']:[]),...Array.from({length:n-(active?1:0)},(_,j)=>String(j+1))]}
-const supplySlots=(s,stored=false)=>supplyKeys.reduce((n,k)=>n+(separateSupply(k)?supplyCount(s,k,stored)-Number(!stored&&k===wingKey&&activeSupplyAt(s,k,false)):Number(supplyCount(s,k,stored)>0)),0);
+const stackLimit=999;
+const separateSupply=k=>premiumKeys.includes(k)||[bagKey,hourglassKey,blessingKey].includes(k);
+const activeSupplyAt=(s,k,stored=false)=>premiumKeys.includes(k)&&supplyCount(s,k,stored)>0&&(s.premiumExpiry?.[k]||0)>0&&s.premiumLocations?.[k]===(stored?'vault':'bag');
+function supplyCopies(s,k,stored=false){const n=supplyCount(s,k,stored);if(n<=0)return [];if(!separateSupply(k))return Array.from({length:Math.ceil(n/stackLimit)},(_,j)=>j===0?'':String(j+1));const active=activeSupplyAt(s,k,stored);return [...(active&&(stored||k!==wingKey)?['a']:[]),...Array.from({length:n-(active?1:0)},(_,j)=>String(j+1))]}
+const supplySlots=(s,stored=false)=>supplyKeys.reduce((n,k)=>n+(separateSupply(k)?supplyCount(s,k,stored)-Number(!stored&&k===wingKey&&activeSupplyAt(s,k,false)):Math.ceil(supplyCount(s,k,stored)/stackLimit)),0);
 const bagUsed=s=>bagItems(s).length+supplySlots(s);
 const supplySlotKey=(k,copy='')=>'s:'+k+(copy?':'+copy:'');
+function supplyStackCount(s,k,stored=false,copy='',reserved=0){
+ const n=Math.max(0,supplyCount(s,k,stored)-reserved);
+ if(separateSupply(k)){const copies=supplyCopies(s,k,stored);return copies.indexOf(copy)>=0&&copies.indexOf(copy)<copies.length-reserved?1:0}
+ const index=copy===''?0:Number(copy)-1;if(!Number.isSafeInteger(index)||index<0||copy==='1')return 0;
+ return Math.max(0,Math.min(stackLimit,n-index*stackLimit))
+}
+function supplyNewSlots(s,k,stored=false,n=1){const before=supplyCount(s,k,stored);return separateSupply(k)?n:Math.ceil((before+n)/stackLimit)-Math.ceil(before/stackLimit)}
+function stackTailOpen(s,k){const n=supplyCount(s,k);return separateSupply(k)||!n||n%stackLimit===0||bagSlotOpen(s,supplySlotKey(k,supplyCopies(s,k).at(-1)))}
+
 const bagTick=new WeakMap();
 const combatVisuals=new WeakMap();
 function combatFx(s){return combatVisuals.get(s)||{seq:0,events:[]}}
@@ -410,15 +420,15 @@ function removeRetiredCombatData(s){
  if(Array.isArray(s.logs))s.logs=s.logs.filter(l=>! /^(Güçlü Darbe|Çifte Vuruş|Yıkıcı Darbe|Keskin Ok|Çoklu Atış|Delici Ok|Ateş Topu|Buz Patlaması|Meteor):/.test(l));
 }
 function migrate(s,now=Date.now()){if(Array.isArray(s.logs))s.logs=s.logs.map(t=>typeof t==='string'?t.replaceAll('Tanrıkıran','Demirkıran').replaceAll('Tanrı Gözü','Kadim Kristal'):t);initEvents(s);initPets(s);if(!Number.isSafeInteger(s.pendingDungeonChests)||s.pendingDungeonChests<0)s.pendingDungeonChests=0;const hadLateRoster=!!s.farm?.lateRosterV1;if(s.farm&&lateOldHp[s.farm.id]&&!s.farm.lateRosterV1){s.farm.ehp=Math.max(1,Math.min(preBalanceHp[s.farm.id],Math.round(s.farm.ehp/lateOldHp[s.farm.id]*preBalanceHp[s.farm.id])));s.farm.lateRosterV1=true;}if(!s.mining||!(s.mining.key==='mine'||oreKeys.includes(s.mining.key))||!Number.isFinite(s.mining.next)||!Number.isFinite(s.mining.end)||s.farm)s.mining=null;if(s.mining&&s.mining.key!=='mine'){s.mining.key='mine';}if(s.farm?.id===7&&!s.farm.forestBossV1){if(!hadLateRoster)s.farm.ehp=Math.max(1,Math.min(preBalanceHp[7],Math.round(s.farm.ehp/383*preBalanceHp[7])));s.farm.forestBossV1=true;}if(s.farm?.id===3&&!s.farm.plainsBossV1){s.farm.ehp=Math.max(1,Math.min(preBalanceHp[3],Math.round(s.farm.ehp/109*preBalanceHp[3])));s.farm.plainsBossV1=true;}if(s.farm&&preBalanceHp[s.farm.id]&&!s.farm.monsterBalanceV1){const m=mobs[s.farm.id];s.farm.ehp=Math.max(1,Math.min(m.hp,Math.round(s.farm.ehp/preBalanceHp[m.id]*m.hp)));s.farm.monsterBalanceV1=true;}if(!s.pots||typeof s.pots!=='object')s.pots={};for(const k of [...[...potionKeys,...pickaxeKeys,...oreKeys,...chestKeys,dungeonKey,...eggKeys,talismanKey,wisdomKey,fortuneKey,wingKey,bagKey,hourglassKey,blessingKey],...mythicParts.map(p=>p.key)])if(!Number.isSafeInteger(s.pots[k])||s.pots[k]<0)s.pots[k]=0;if(s.pickaxeEquipped!==true){s.pickaxeEquipped=false;if(s.mining&&supplyCount(s,pickaxeKey)===1){changeSupply(s,pickaxeKey,-1);delete s.equip.weapon;s.pickaxeEquipped=true;}}s.pickaxeType=s.pickaxeEquipped&&pickaxeKeys.includes(s.pickaxeType)?s.pickaxeType:s.pickaxeEquipped?pickaxeKey:null;if(!Number.isSafeInteger(s.diamonds)||s.diamonds<0)s.diamonds=0;if(s.mining&&!s.pickaxeEquipped)s.mining=null;if(s.pickaxeEquipped&&s.farm)stop(s,'Kazma ile savaş yapılamaz.');if(s.autoHpPotion!==null&&potions[s.autoHpPotion]?.stat!=='hp')s.autoHpPotion='hp';if(!Array.isArray(s.vault))s.vault=[];if(!s.vaultSupplies)s.vaultSupplies={hp:0,stone:0};removeRetiredCombatData(s);for(const k of supplyKeys)if(!Number.isFinite(s.vaultSupplies[k]))s.vaultSupplies[k]=0;for(const k of scrollKeys)if(!Number.isFinite(s[k]))s[k]=0;initPremium(s,now);if(!Number.isSafeInteger(s.bagExpiry)||s.bagExpiry<0)s.bagExpiry=0;if(!Number.isSafeInteger(s.hourglassExpiry)||s.hourglassExpiry<0)s.hourglassExpiry=0;syncBagSlots(s);clampHp(s);return s}
-function canAddSupply(s,k,stored=false,n=1){return supplyKeys.includes(k)&&Number.isSafeInteger(n)&&n>0&&(separateSupply(k)?n<=(stored?vaultCapacity(s)-vaultUsed(s):bagFree(s)):(stored?(supplyCount(s,k,true)>0||vaultUsed(s)<vaultCapacity(s)):(supplyCount(s,k)>0?bagSlotOpen(s,'s:'+k):bagFree(s)>0)))}
+function canAddSupply(s,k,stored=false,n=1){if(!supplyKeys.includes(k)||!Number.isSafeInteger(n)||n<=0||!Number.isSafeInteger(supplyCount(s,k,stored)+n))return false;const needed=supplyNewSlots(s,k,stored,n),free=Math.max(0,stored?vaultCapacity(s)-vaultUsed(s):bagFree(s));return needed<=free&&(stored||stackTailOpen(s,k))}
 function addSupply(s,k,n){if(!canAddSupply(s,k,false,n))return false;changeSupply(s,k,n);return true}
 function transferItem(s,uid,toVault){if(toVault){const i=entry(s,uid);if(!i||Object.values(s.equip).includes(uid)||vaultUsed(s)>=vaultCapacity(s))return false;s.items=s.items.filter(x=>x.uid!==uid);s.vault.push(i)}else{const i=s.vault.find(x=>x.uid===uid);if(!i||bagFree(s)<=0)return false;s.vault=s.vault.filter(x=>x.uid!==uid);s.items.push(i)}return true}
 function transferSupply(s,k,n,toVault,copy=null){if(!supplyKeys.includes(k)||!Number.isSafeInteger(n)||n<=0||supplyCount(s,k,!toVault)<n||!Number.isSafeInteger(supplyCount(s,k,toVault)+n)||!canAddSupply(s,k,toVault,n))return false;
  const from=toVault?'bag':'vault',to=toVault?'vault':'bag';
  if(toVault&&activeSupplyAt(s,k,false)&&(copy==='a'||copy===null&&n>supplyCount(s,k)-1))return false;
- if(separateSupply(k)&&copy!==null&&(n!==1||!supplyCopies(s,k,!toVault).includes(copy)))return false;
+ if(copy!==null&&(!supplyCopies(s,k,!toVault).includes(copy)||n>supplyStackCount(s,k,!toVault,copy)))return false;
  if(separateSupply(k)&&toVault&&copy!==null&&copy!=='a')removeSpareSlot(s,k,copy);
- if(separateSupply(k)&&premiumLocation(s,k)===from&&(copy==='a'||copy===null&&n===supplyCount(s,k,!toVault)))s.premiumLocations[k]=to;
+ if(premiumKeys.includes(k)&&premiumLocation(s,k)===from&&(copy==='a'||copy===null&&n===supplyCount(s,k,!toVault)))s.premiumLocations[k]=to;
  changeSupply(s,k,-n,!toVault);changeSupply(s,k,n,toVault);syncBagSlots(s);return true
 }
 function removeSpareSlot(s,k,copy){const slots=syncBagSlots(s),last=supplyCopies(s,k).filter(c=>c!=='a').at(-1),a=slots.indexOf(supplySlotKey(k,copy)),b=slots.indexOf(supplySlotKey(k,last));if(a>=0){slots[a]=null;if(b>=0&&b!==a)slots[b]=supplySlotKey(k,copy)}}
@@ -432,8 +442,8 @@ function equip(s,uid,target){
  if(!allowed.includes(slot))return false;
  if(current===slot)return true;
  const freed=!current&&bagSlotOpen(s,'i:'+uid)?1:0,axe=r.slot==='weapon'&&s.pickaxeEquipped?equippedPickaxe(s):null;
- const needed=(s.equip[slot]?1:0)+(axe&&(separateSupply(axe)||!supplyCount(s,axe))?1:0);
- if(needed>bagFree(s)+freed||axe&&s.mining||axe&&!separateSupply(axe)&&supplyCount(s,axe)>0&&!bagSlotOpen(s,'s:'+axe))return false;
+ const needed=(s.equip[slot]?1:0)+(axe?supplyNewSlots(s,axe):0);
+ if(needed>bagFree(s)+freed||axe&&s.mining||axe&&!stackTailOpen(s,axe))return false;
  if(axe){s.pickaxeEquipped=false;s.pickaxeType=null;changeSupply(s,axe,1);if(axe===goldPickaxeKey)s.premiumLocations[axe]='bag';}
  if(current)delete s.equip[current];s.equip[slot]=uid;clampHp(s);return true
 }
@@ -486,7 +496,7 @@ function vipBundleError(s){
  const free=bagFree(s);let needed=0;
  for(const [k,n] of vipBundleContents){
   if(!Number.isSafeInteger(supplyCount(s,k)+n)||!canAddSupply(s,k,false,n))return 'Envanterinde yeterli boş yuva yok.';
-  needed+=separateSupply(k)?n:Number(supplyCount(s,k)===0);
+  needed+=supplyNewSlots(s,k,false,n);
  }
  return needed>free?'Envanterinde yeterli boş yuva yok.':'';
 }
@@ -498,7 +508,7 @@ function buyVipBundle(s){
 function buyPremium(s,k,now=Date.now(),n=1){if(!premiumKeys.includes(k))return false;now=Math.max(now,s.premiumClock||0);initPremium(s,now);expirePremium(s,now);const price=premiumPrice(k);if(!buyPremiumStock(s,k,price,n))return false;if(!Number.isFinite(s.premiumExpiry[k]))s.premiumExpiry[k]=0;s.premiumClock=now;return true}
 function buyGoldPickaxe(s,now=Date.now(),n=1){return buyPremium(s,goldPickaxeKey,now,n)}
 function buyTalisman(s,now=Date.now(),n=1){return buyPremium(s,talismanKey,now,n)}
-function equipPickaxe(s,k=pickaxeKey){if(!pickaxeKeys.includes(k)||s.farm||s.mining||s.eventBattle||supplyCount(s,k)<1||equippedPickaxe(s)===k||k===goldPickaxeKey&&!premiumInBag(s,k))return false;const previous=equippedPickaxe(s),extra=(previous&&(separateSupply(previous)||!supplyCount(s,previous))?1:0)+(s.equip.weapon?1:0)-(separateSupply(k)?Number(bagSlotOpen(s,supplySlotKey(k,'a'))):Number(supplyCount(s,k)===1&&bagSlotOpen(s,'s:'+k)));if(extra>bagFree(s)||previous&&!separateSupply(previous)&&supplyCount(s,previous)>0&&!bagSlotOpen(s,'s:'+previous))return false;changeSupply(s,k,-1);if(previous){changeSupply(s,previous,1);if(previous===goldPickaxeKey)s.premiumLocations[previous]='bag'}if(k===goldPickaxeKey)s.premiumLocations[k]='equipped';delete s.equip.weapon;s.pickaxeEquipped=true;s.pickaxeType=k;return true}
+function equipPickaxe(s,k=pickaxeKey){if(!pickaxeKeys.includes(k)||s.farm||s.mining||s.eventBattle||supplyCount(s,k)<1||equippedPickaxe(s)===k||k===goldPickaxeKey&&!premiumInBag(s,k))return false;const previous=equippedPickaxe(s),extra=(previous?supplyNewSlots(s,previous):0)+(s.equip.weapon?1:0)-(separateSupply(k)?Number(bagSlotOpen(s,supplySlotKey(k,'a'))):Number(supplyCount(s,k)%stackLimit===1&&bagSlotOpen(s,supplySlotKey(k,supplyCopies(s,k).at(-1)))));if(extra>bagFree(s)||previous&&!stackTailOpen(s,previous))return false;changeSupply(s,k,-1);if(previous){changeSupply(s,previous,1);if(previous===goldPickaxeKey)s.premiumLocations[previous]='bag'}if(k===goldPickaxeKey)s.premiumLocations[k]='equipped';delete s.equip.weapon;s.pickaxeEquipped=true;s.pickaxeType=k;return true}
 function unequipPickaxe(s){const k=equippedPickaxe(s);if(!k||s.mining||!canAddSupply(s,k))return false;changeSupply(s,k,1);if(k===goldPickaxeKey)s.premiumLocations[k]='bag';s.pickaxeEquipped=false;s.pickaxeType=null;return true}
 function startMining(s,now=Date.now()){if(s.farm||s.mining||s.petFarm||s.eventBattle||!s.pickaxeEquipped||equippedPickaxe(s)===goldPickaxeKey&&!premiumActive(s,goldPickaxeKey,now))return false;const duration=farmDuration(s,now);s.mining={key:'mine',duration,next:now+miningStep,end:now+duration,attempts:0,found:0,missed:0};return true}
 function stopMining(s,reason='Madencilik durduruldu.'){if(!s.mining)return false;s.miningHistory={...s.mining,reason};s.mining=null;return true}
@@ -506,7 +516,7 @@ function advanceMining(s,now=Date.now(),rng=Math.random){const m=s.mining;if(!m)
 function openChest(s,key,rng=Math.random,now=Date.now()){
  if(s.pendingOreReward)return {error:'Önce bekleyen ödülü al.'};
  if(!chestKeys.includes(key)||supplyCount(s,key)<1)return {error:'Envanterinde bu kutu yok.'};
- if(supplyCount(s,key)>1&&bagFree(s)<=0)return {error:'Envanterinde ödül için boş yuva aç.'};
+ if(supplyCount(s,key)%stackLimit!==1&&bagFree(s)<=0)return {error:'Envanterinde ödül için boş yuva aç.'};
  const c=chests[key];let roll=rng()*100,tier=c.odds.findLastIndex(v=>v>0);
  for(let j=0;j<c.odds.length;j++){if(roll<c.odds[j]){tier=j;break}roll-=c.odds[j]}
  const pool=catalog.filter(r=>r.tier===tier&&(r.cls===s.cls||r.cls==='all')),r=pool[Math.max(0,Math.min(pool.length-1,Math.floor(rng()*pool.length)))];
@@ -514,7 +524,7 @@ function openChest(s,key,rng=Math.random,now=Date.now()){
  changeSupply(s,key,-1);
  s.pendingOreReward={kind:'item',id:r.id,tier,chest:key,readyAt:now+3000};return {ok:true};
 }
-function breakOre(s,key,rng=Math.random,now=Date.now()){if(s.pendingOreReward)return {error:'Önce bekleyen ödülü al.'};const o=ores.find(x=>x.key===key),n=o?supplyCount(s,key):0;if(!o||n<1)return {error:'Envanterinde bu taş yok.'};if(n>1&&bagFree(s)<=0)return {error:'Envanterinde ödül için boş yuva aç.'};
+function breakOre(s,key,rng=Math.random,now=Date.now()){if(s.pendingOreReward)return {error:'Önce bekleyen ödülü al.'};const o=ores.find(x=>x.key===key),n=o?supplyCount(s,key):0;if(!o||n<1)return {error:'Envanterinde bu taş yok.'};if(n%stackLimit!==1&&bagFree(s)<=0)return {error:'Envanterinde ödül için boş yuva aç.'};
 let roll=rng()*o.odds.reduce((a,b)=>a+b,0),tier=o.odds.findLastIndex(v=>v>0);for(let j=0;j<5;j++){if(roll<o.odds[j]){tier=j;break}roll-=o.odds[j]}
 const pool=catalog.filter(x=>x.tier===tier);const id=pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))].id;const reward={kind:'item',id,tier};
 changeSupply(s,key,-1);
@@ -637,13 +647,13 @@ function bulkVaultPlan(s,ids,toVault){
   }else{if(!source.some(i=>i.uid===id&&byId[i.id]))return fail;equipment.push(id)}
  }
  let needed=equipment.length,valid=true;
- for(const [k,copies] of groups){const n=separateSupply(k)?copies.length:supplyCount(s,k,!toVault);needed+=separateSupply(k)?n:Number(supplyCount(s,k,toVault)===0);if(!canAddSupply(s,k,toVault,n)||!Number.isSafeInteger(supplyCount(s,k,toVault)+n))valid=false}
+ for(const [k,copies] of groups){const n=copies.reduce((sum,c)=>sum+supplyStackCount(s,k,!toVault,c),0);needed+=supplyNewSlots(s,k,toVault,n);if(!canAddSupply(s,k,toVault,n)||!Number.isSafeInteger(supplyCount(s,k,toVault)+n))valid=false}
  return {ok:valid&&needed<=free,free,needed,equipment,groups}
 }
 function transferVaultBulk(s,ids,toVault){
  const p=bulkVaultPlan(s,ids,toVault);if(!p.ok)return false;
  // Prevalidated capacity and source. Highest spare index first keeps other selected copies stable.
- for(const [k,copies] of p.groups){if(separateSupply(k)){const ordered=copies.slice().sort((a,b)=>(b==='a'?0:Number(b))-(a==='a'?0:Number(a)));for(const c of ordered)if(!transferSupply(s,k,1,toVault,c))throw Error('Kasa aktarım doğrulaması uyuşmadı.')}else if(!transferSupply(s,k,supplyCount(s,k,!toVault),toVault))throw Error('Kasa yığını doğrulaması uyuşmadı.')}
+ for(const [k,copies] of p.groups){if(separateSupply(k)){const ordered=copies.slice().sort((a,b)=>(b==='a'?0:Number(b))-(a==='a'?0:Number(a)));for(const c of ordered)if(!transferSupply(s,k,1,toVault,c))throw Error('Kasa aktarım doğrulaması uyuşmadı.')}else if(!transferSupply(s,k,copies.reduce((sum,c)=>sum+supplyStackCount(s,k,!toVault,c),0),toVault))throw Error('Kasa yığını doğrulaması uyuşmadı.')}
  if(p.equipment.length&&!transferMany(s,p.equipment,toVault))throw Error('Kasa ekipman doğrulaması uyuşmadı.');
  syncBagSlots(s);return true
 }
@@ -651,5 +661,5 @@ function restoreVaultPremium(s,now){for(const k of premiumKeys)if(premiumActive(
 function supplySellPrice(k){return merchantKeys.includes(k)?Math.max(1,Math.floor(shopPrices[k]*0.5)):0}
 function sellSupply(s,k,n){const price=supplySellPrice(k),total=price*n;if(!price||!Number.isSafeInteger(n)||n<=0||supplyCount(s,k)<n||!Number.isSafeInteger(total)||!Number.isSafeInteger(s.gold+total))return false;changeSupply(s,k,-n);s.gold+=total;return true}
 function buySupply(s,k,n){if(k===pickaxeKey&&(n!==1||ownsPickaxe(s,k)))return false;if(!merchantBuyKeys.includes(k)||!Object.prototype.hasOwnProperty.call(shopPrices,k)||!Number.isSafeInteger(n)||n<=0)return false;const price=shopPrices[k]*n;if(!Number.isSafeInteger(price)||!Number.isSafeInteger(supplyCount(s,k)+n)||!Number.isFinite(s.gold)||s.gold<price||!canAddSupply(s,k))return false;if(!addSupply(s,k,n))return false;s.gold-=price;return true}
-return {mythicParts,mythicRecipes,mythicChance,mythicError,craftMythic,combatFx,dailyEvents,eventChest,eventWindow,eventEntryError,startEvent,pickEventChest,finishEventBattle,claimEventReward,petTypes,eggKeys,petCycle,petCycles,petMaxLevel,petTick,petXpPerTick,petByEgg,petXpNeed,activePet,petStats,petBonus,startIncubation,continueIncubation,hatchPet,selectPet,startPetFarm,stopPetFarm,dungeonKey,dungeonChest,dungeonDuration,dungeonMinLevel,dungeonKeyChance,dungeonMap,dungeonBoss,dungeonEntryError,claimDungeonChest,wingKey,wingPrice,wingHp,compactBag,vaultSupplyId,vaultSupplyMovable,bulkVaultPlan,transferVaultBulk,wisdomKey,fortuneKey,talismanKeys,premiumPrice,vipBundlePrice,vipBundleContents,vipBundleRetail,vipBundleError,buyVipBundle,buyPremium,monsterRewards,separateSupply,supplyCopies,supplySlotKey,blessingKey,blessingPrice,blessingPack,blessingMultiplier,buyBlessing,upgradeChance,hourglassKey,hourglassPrice,hourglassRemaining,farmDuration,buyHourglass,activateHourglass,extendedSession,bagKey,bagPrice,bagRemaining,bagCapacity,bagDisplayLimit,bagFree,bagSlotOpen,syncBagSlots,buyBag,activateBag,premiumKeys,premiumDuration,talismanKey,talismanPrice,ownsPremium,remainingPremium,premiumActive,premiumLocation,premiumInBag,activatePremium,dropChance,buyTalisman,chests,chestKeys,openChest,monsterDamage,ores,oreKeys,merchantKeys,merchantBuyKeys,pickaxeKey,miningStep,miningChance,pickaxeKeys,goldPickaxeKey,goldPickaxePrice,equippedPickaxe,ownsPickaxe,oreWeight,buyGoldPickaxe,equipPickaxe,unequipPickaxe,startMining,stopMining,advanceMining,breakOre,collectOre,classes,slots,slotIcons,isJewelry,canWear,equipPositions,slotLabel,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,sellMany,supplySellPrice,sellSupply,transferMany,buySupply,shopPrices,bagLimit,vaultLimit,vaultCapacity,adminVault,grantAdminVault,completeAdminVault,supplyKeys,potionKeys,potions,scrollKeys,scrollNames,supplyNames,supplyCount,bagItems,bagUsed,vaultUsed,migrate,canAddSupply,transferItem,transferSupply,unequip,log};
+return {mythicParts,mythicRecipes,mythicChance,mythicError,craftMythic,combatFx,dailyEvents,eventChest,eventWindow,eventEntryError,startEvent,pickEventChest,finishEventBattle,claimEventReward,petTypes,eggKeys,petCycle,petCycles,petMaxLevel,petTick,petXpPerTick,petByEgg,petXpNeed,activePet,petStats,petBonus,startIncubation,continueIncubation,hatchPet,selectPet,startPetFarm,stopPetFarm,dungeonKey,dungeonChest,dungeonDuration,dungeonMinLevel,dungeonKeyChance,dungeonMap,dungeonBoss,dungeonEntryError,claimDungeonChest,wingKey,wingPrice,wingHp,compactBag,vaultSupplyId,vaultSupplyMovable,bulkVaultPlan,transferVaultBulk,wisdomKey,fortuneKey,talismanKeys,premiumPrice,vipBundlePrice,vipBundleContents,vipBundleRetail,vipBundleError,buyVipBundle,buyPremium,monsterRewards,separateSupply,supplyCopies,supplySlotKey,supplyStackCount,supplyNewSlots,stackLimit,blessingKey,blessingPrice,blessingPack,blessingMultiplier,buyBlessing,upgradeChance,hourglassKey,hourglassPrice,hourglassRemaining,farmDuration,buyHourglass,activateHourglass,extendedSession,bagKey,bagPrice,bagRemaining,bagCapacity,bagDisplayLimit,bagFree,bagSlotOpen,syncBagSlots,buyBag,activateBag,premiumKeys,premiumDuration,talismanKey,talismanPrice,ownsPremium,remainingPremium,premiumActive,premiumLocation,premiumInBag,activatePremium,dropChance,buyTalisman,chests,chestKeys,openChest,monsterDamage,ores,oreKeys,merchantKeys,merchantBuyKeys,pickaxeKey,miningStep,miningChance,pickaxeKeys,goldPickaxeKey,goldPickaxePrice,equippedPickaxe,ownsPickaxe,oreWeight,buyGoldPickaxe,equipPickaxe,unequipPickaxe,startMining,stopMining,advanceMining,breakOre,collectOre,classes,slots,slotIcons,isJewelry,canWear,equipPositions,slotLabel,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,sellMany,supplySellPrice,sellSupply,transferMany,buySupply,shopPrices,bagLimit,vaultLimit,vaultCapacity,adminVault,grantAdminVault,completeAdminVault,supplyKeys,potionKeys,potions,scrollKeys,scrollNames,supplyNames,supplyCount,bagItems,bagUsed,vaultUsed,migrate,canAddSupply,transferItem,transferSupply,unequip,log};
 })();
