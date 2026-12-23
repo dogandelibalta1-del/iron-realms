@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Menü, zindan anahtarı ve elmas ikonları (2026122329)
+- Kullanıcının onayladığı 5 menü ikonu tek görselden ayrıldı, koyu arka plan temizlendi; mevcut 9 bağımsız anahtar/elmas/paket görseliyle birlikte 14 şeffaf WebP olarak icons-hd/ dizinine eklendi. Menü ikonları 144×144, elmas 128×128, anahtar ve paketler 192×192. Toplam 215.992 bayt; 14 blob SHA yerel dosyalarla eşleşti, koyu zemin önizlemesi kontrol edildi.
+- Menü, Elmas Mağazası, Evcil Hayvanlar, Kuluçka Merkezi ve Etkinlikler ikonları çizim yerine yeni görselleri kullanır. Zindan anahtarı ortak supplyArt üzerinden, elmas HUD ve VIP fiyatlarında, 250/500/750/1000/1500/2000/3000 paketlerinin her biri ayrı görselle gösterilir. Altın ve önceki on menü ikonu korunur. Paket fiyatları, ödeme kapalı durumu, oyun motoru ve kayıtlar değişmedi.
+- JS sözdizimi, beş yeni/on eski menü eşlemesi, yedi paket bağlantısı ve fiyat/ödeme durumu, anahtar/elmas bağlantıları test edildi. Canlı Pages ve fiziksel iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Gizemli Zindan kapak görseli ve sade liste (2026122328)
 - Kullanıcının onayladığı mor/turkuaz kristalli zindan girişi mevcut görselden 800×450 WebP olarak optimize edildi (79.780 bayt, SHA doğrulandı). Dünya haritasındaki Gizemli Zindan kartına diğer bölgelerle aynı ölçülerde, okunaklı koyu geçişli kapak olarak bağlandı.
 - Bölgeye girildiğinde TEK GİRİŞ · 5 DAKİKA, anahtar ve garanti sandık açıklamalarından oluşan büyük dungeonGate paneli kaldırıldı. Başlık, geri düğmesi ve Kadim Zindan Muhafızı kartı kalır; kazanılmış ama henüz alınmamış sandığın teslim paneli ödül kaybını önlemek için yalnız gerektiğinde korunur. Savaş, anahtar şartı, süre, drop ve kayıtlar değişmedi.
