@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Menüye özel arka planlar (2026122314)
+- Kullanıcı tarafından onaylanan görsel üretiminden erişilebilen 6 özgün ayrı arka plan Dünya, Eşya, Karakter ana sayfası, Market/NPC Market, Kadim Örs ve Mystica'ya bağlandı. 720×1280 WebP, toplam 906.762 bayt (yaklaşık 0,91 MB); altı dosyanın Git blob SHA'ları yerel dosyalarla eşleşti.
+- Arka plan mevcut sabit backdrop üzerinde menüye göre değişir, yalnız seçili menü görseli CSS ile yüklenir. Koyu okunabilirlik katmanı, önbellek ve mevcut 520px mobil çerçeve korunur; animasyon yok. Kalan yedi özgün görsel henüz üretilmedi; o menüler eski arka planı kullanır. Giriş ekranına, kartlara, motor ve kayıtlara dokunulmadı.
+- JS sözdizimi, 12 menü eşlemesi, CSS dosya yolları ve altı WebP blob bütünlüğü doğrulandı. Fiziksel iPhone ve canlı Pages görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Temalı otomatik farm paneli ve rapor konumu (2026122313)
 - Üst otomatik savaş farmı paneli aktif canavarın mevcut portresini, bulunduğu bölgenin arka planı/renkleri ve elit/boss vurgusunu kullanır. Kalan süre, zafer, savaş ekranına geçiş ve durdurma korunur; kullanıcının önceki tercihi gereği bölge adı ayrıca yazılmaz. Maden, pet ve etkinlik göstergeleri değişmedi.
 - Savaş ekranının altındaki Son Farm Raporu kaldırıldı; Karakter ana sayfasında korunur. Savaş günlüğü, aktif zafer sayısı ve zindan ödül talebi korunur. Motor ve kayıtlar değişmedi.
