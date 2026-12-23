@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Admin Mitik üretim test stoğu (2026122335)
+- Kullanıcı isteğiyle yalnızca etkinleştirilmiş yerel admin kasasına tek seferlik stok tamamlama eklendi: 5 Mitik parçanın her biri en az 400 adet, Paslı Kılıç +0 toplam en az 10 adet. Mevcut yüksek stoklar korunur. Normal hesaplara ve etkinleştirilmemiş admin hesabına uygulanmaz.
+- Mevcut kasa tamamlama yolu üzerinden kayıt yüklenirken veya Eksik itemleri tamamla düğmesiyle çalışır. adminMythicTestStockV1 işareti tekrar dağıtımı önler; tüketim sonrası otomatik 400/10'a yenilenmez. Kapasite ön kontrolü, benzersiz UID, diğer stoklar ve kayıt korunur.
+- JS motor yükleme ve mevcut admin yükseltme, miktar, kapasite, tekrar çalıştırma, normal hesap, eksik katalog ve yüksek stok testleri geçti. Yerel oyuncu kaydına doğrudan erişim yok; yeni sürüm cihazda yüklenince uygulanır. Canlı Pages/iPhone henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Mystica işlem süresi (2026122334, 20:03)
 - Kullanıcı isteğiyle Mystica taş kırma ve sandık açma süresi 5 saniyeden 3 saniyeye indirildi. Motorun readyAt değeri, görsel önizleme zamanlaması ve yardım metni uyumlu güncellendi. Önceden kaydedilmiş bekleyen ödüllerin hazır olma zamanı korunur. Ödül havuzları, oranlar ve diğer üretim süreleri değişmedi.
 - JS sözdizimi ve 44 deterministik taş/sandık testi geçti: ödüller eski sürümle aynı, 2999 ms'de alınamaz, 3000 ms'de alınır, ikinci kez alınamaz. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.

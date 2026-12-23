@@ -374,10 +374,31 @@ function grantAdminVault(s){
  s.localVaultRole='admin-v1';
  return true;
 }
+// One-time stock for the existing activated local admin's crafting tests.
 function completeAdminVault(s,force=false){
  if(!adminVault(s))return null;
- if(!force&&s.adminVaultCatalogStamp===adminVaultCatalogStamp())return 0;
- return fillAdminVault(s);
+ const refresh=force||s.adminVaultCatalogStamp!==adminVaultCatalogStamp();
+ const grant=!s.adminMythicTestStockV1;
+ if(!refresh&&!grant)return 0;
+ const existing=new Set(s.vault.map(i=>i.id));
+ const swordCount=s.vault.filter(i=>i.id==='sword01'&&i.up===0).length;
+ const extraSwords=grant?Math.max(0,10-swordCount):0;
+ const regularEquipment=refresh?catalog.filter(r=>!existing.has(r.id)):[],regularStock=refresh?supplyKeys.filter(k=>!supplyCount(s,k,true)):[];
+ const missingSword=regularEquipment.some(r=>r.id==='sword01')?1:0;
+ const moreSwords=Math.max(0,extraSwords-missingSword);
+ const extraStacks=grant?mythicParts.filter(p=>!supplyCount(s,p.key,true)&&!regularStock.includes(p.key)).length:0;
+ const needed=regularEquipment.length+regularStock.length+moreSwords+extraStacks;
+ if(needed&&vaultUsed(s)+needed>vaultCapacity(s))return null;
+ let count=refresh?fillAdminVault(s):0;
+ if(count===null)return null;
+ if(grant){
+  for(const p of mythicParts){const missing=Math.max(0,400-supplyCount(s,p.key,true));if(missing)changeSupply(s,p.key,missing,true)}
+  const used=new Set([...s.items,...s.vault].map(i=>i.uid));
+  for(let j=0;j<moreSwords;j++){let uid;do{uid='i'+(++s.seq)}while(used.has(uid));used.add(uid);s.vault.push({uid,id:'sword01',up:0})}
+  s.adminMythicTestStockV1=true;
+  count+=moreSwords+extraStacks;
+ }
+ return count;
 }
 const vaultUsed=s=>(s.vault||[]).length+supplySlots(s,true);
 // One-time conversion by deleting retired potion stocks after refund; old records remain compatible.
