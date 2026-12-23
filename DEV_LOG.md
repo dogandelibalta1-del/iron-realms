@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Zindan Muhafızı yeni görseli (2026122343)
+- Kullanıcının onayladığı son tasarım (zincirli, mor rünlü taş zırhlı muhafız) 640×640 şeffaf WebP olarak cave-hd/dungeon-guardian.webp dosyasına eklendi. Görselin Git blob SHA değeri yerel dosyayla birebir doğrulandı. Yalnız zindan bossu yeni görseli kullanır; mağara bossunun eski cave-9.webp dosyası korunur. Savaş, canavar listesi ve aktif farm görselleri ortak monsterArt üzerinden güncellenir. Motor, güç, ganimet ve kayıt değişmedi.
+- JS sözdizimi, iki bossun ayrı görsel yolu ve dosya bütünlüğü kontrolleri başarılı. Canlı Pages ve gerçek cihaz henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Atölye bilgi kutuları kaldırıldı (2026122342, 21:27)
 - Kullanıcının isteğiyle yalnız Kadim Atölye ana panelindeki Başarı ve Gerekli kutuları kaldırıldı; Birleştir düğmesi doğrudan üretim yuvalarının altında. ? yardımı, onay penceresi, %10 oran, 5×10 malzeme, üretim efekti ve diğer ekranlar değişmedi.
 - JS sözdizimi ve statik kapsam kontrolleri geçti. Canlı Pages ve gerçek iPhone henüz doğrulanmadı.
