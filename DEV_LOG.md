@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — VIP İtemler ve Elmas Mağazası (2026122304)
+- Mevcut Elmas Mağazası iki sekmeye ayrıldı: VIP İtemler (mevcut 8 ürün, elmas fiyatları ve satın alma akışı korunur), Elmas Mağazası (gerçek para ile elmas satışına hazırlık). Menü girişi VIP sekmesini, üstteki + doğrudan elmas sekmesini açar.
+- Taslak paketler: 500, 1.000, 2.500, 5.000, 10.000. Fiyatlar kullanıcı tarafından belirlenmedi; satın alma düğmeleri pasif, gerçek para işlemi ve elmas kredilendirme yok. Gerçek ödeme ve sunucu tarafı doğrulama/hesap bakiyesi bağlanmadan satış açılmamalı. Motor ve kayıtlar değişmedi.
+- JS sözdizimi, iki sekme şablonu, 8 VIP ürün, 5 pasif paket ve üst + yönlendirme kaynak kontrolü geçti. Fiziksel iPhone ve Pages yayını doğrulanmadı.
+
 ## 23 Aralık 2026 — Dünya ekranı ve para göstergesi (2026122303)
 - Dünya haritasının altındaki Son Farm Raporu, Karakter ana sayfasında mevcut karakter ve pet bilgilerinin altına taşındı. Savaş ekranındaki anlık/son rapor ve zindan ödülü bağlantısı korunur.
 - Altın ve elmas aynı kompakt altın çerçeveli iki satırlı HUD içinde; mevcut ikonlar, gerçek bakiye, elmas mağazası bağlantısı ve küçük ekran uyumu korunur. Raporun altı gerçek istatistiği daha kompakt gösterilir. Oyun motoru ve kayıtlar değişmedi.
