@@ -282,7 +282,7 @@ mobs.push({id:dungeonBoss,map:dungeonMap,name:'Kadim Zindan Muhafızı',icon:'�
 const mythicParts=[{"key":"mythicGuardian","name":"Kadim Muhafız Özü","source":"Kadim Zindan Muhafızı","mob":64,"chance":1,"qty":2,"color":"#55d7cf","symbol":"◈","need":10},{"key":"mythicFrost","name":"Buz Ejderi Pençesi","source":"Buz Ejderi","mob":15,"chance":0.1,"qty":1,"color":"#8bd5ff","symbol":"❄","need":10},{"key":"mythicFire","name":"Kara Ejderha Pulu","source":"Kara Ejder","mob":19,"chance":0.08,"qty":1,"color":"#ff9265","symbol":"◆","need":10},{"key":"mythicSovereign","name":"Hükümdarın Kristali","source":"Kadim Hükümdar","mob":23,"chance":0.05,"qty":1,"color":"#c690ff","symbol":"✧","need":10},{"key":"mythicSoul","name":"Kadim Ruh Parçası","source":"Karanlığın Efendisi","chance":1,"qty":2,"color":"#f4cf78","symbol":"✦","need":10}];
 const mythicRecipes={sword01:'mythic-sword',bow01:'mythic-bow',staff01:'mythic-staff'},mythicChance=.10;
 for(const [id,name,cls] of [['mythic-sword','Sonsuzluk Kılıcı','warrior'],['mythic-bow','Mitik Kıyamet Yayı','archer'],['mythic-staff','Ebediyet Asası','mage']]){
- const r={id,name,cls,slot:'weapon',level:100,atk:720,def:0,tier:5,sprite:19,icon:classes[cls].icon,craftOnly:true};catalog.push(r);byId[id]=r;
+ const r={id,name,cls,slot:'weapon',level:1,atk:720,def:0,tier:5,sprite:19,icon:classes[cls].icon,craftOnly:true};catalog.push(r);byId[id]=r;
 }
 for(const p of mythicParts){supplyNames[p.key]=p.name;if(p.mob!==undefined)mobs[p.mob].drops.push({kind:p.key,chance:p.chance,qty:p.qty})}
 const petTypes={
@@ -426,7 +426,7 @@ function unequip(s,slot){if(slot==='weapon'&&s.pickaxeEquipped)return unequipPic
 function add(s,id){if(!byId[id]||bagFree(s)<=0)return;const it={uid:'i'+(++s.seq),id,up:0};s.items.push(it);return it}
 function create(name,c,now=Date.now()){if(!classes[c])throw Error('Geçersiz sınıf');let s={name:String(name).trim().slice(0,24)||'Maceracı',cls:c,level:1,xp:0,gold:100,diamonds:0,bagExpiry:0,hourglassExpiry:0,premiumExpiry:{},premiumClock:0,hp:classes[c].hp,pots:Object.fromEntries([...potionKeys,...pickaxeKeys,...chestKeys,dungeonKey,...eggKeys,talismanKey,wisdomKey,fortuneKey,wingKey,bagKey,hourglassKey,blessingKey,...mythicParts.map(p=>p.key)].map(k=>[k,k==='hp'?20:0])),stone:0,stone1:0,stone2:0,stone3:0,stone4:0,seq:0,items:[],equip:{},vault:[],vaultSupplies:{hp:0,stone:0,stone1:0,stone2:0,stone3:0,stone4:0},kills:0,pendingDungeonChests:0,pets:[],petSeq:0,activePetUid:null,incubation:null,petFarm:null,petHistory:null,logs:[],farm:null,autoHp:40,autoHpPotion:'hp',history:null,mining:null,miningHistory:null,pickaxeEquipped:false,pickaxeType:null};add(s,catalog.find(r=>r.cls===c&&r.slot==='weapon').id);return s}
 function equip(s,uid,target){
- const it=entry(s,uid),r=it&&byId[it.id];if(!canWear(s,r)||r.craftOnly&&s.level<r.level)return false;
+ const it=entry(s,uid),r=it&&byId[it.id];if(!canWear(s,r))return false;
  const allowed=equipPositions(r),current=Object.keys(s.equip).find(k=>s.equip[k]===uid);
  const slot=target||current||allowed.find(k=>!s.equip[k])||allowed[0];
  if(!allowed.includes(slot))return false;

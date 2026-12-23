@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Mitik silahlarda seviye şartı kaldırıldı (2026122337, 20:15)
+- Kullanıcının isteğiyle Sonsuzluk Kılıcı, Mitik Kıyamet Yayı ve Ebediyet Asası artık 1. seviyeden itibaren kuşanılabilir. Motor ve envanter düğmesindeki 100 seviye engeli kaldırıldı, eşya detayları ve katalogda seviye şartı olmadığı gösterilir. Sınıf uyumu, 720 saldırı, kalite, üretim ve diğer eşyaların kuralları korunur. Mevcut kayıtlar değişmeden çalışır.
+- JS sözdizimi ve 78 doğrulama geçti: üç silah, üç sınıf, dört seviye, kuşanma yuvası, katalog ve üretim korunumu. Canlı Pages ve fiziksel iPhone henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Atölye adet seçimi ve farm uyarısı (2026122336)
 - Parça seçiminde adet sorulur; 1 ile eldeki miktar ve 10'a kalan ihtiyaç arasındaki tam sayı kabul edilir, varsayılan eksik miktardır. Parçalar kademeli tamamlanabilir, seçilen adet yuvada küçük n/10 rozetiyle görünür. Çantadan yalnız seçilen miktar görsel olarak ayrılır; yuvaya dokununca iade edilir, gerçek tüketim yalnız üretimde olur.
 - Beş parça 10'ar adet ve +0 başlangıç silahı seçilince Birleştir düğmesi aktif farm sırasında da tıklanabilir. Mevcut motor engeli korunur; tıklamada durdurma uyarısı verilir, üretim başlamaz ve malzeme harcanmaz. %10 ve 2 saniye efekt değişmedi.
