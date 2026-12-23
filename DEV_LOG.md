@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Karanlığın Efendisi ayrı savaş ekranı (2026122340, 21:20)
+- Karanlığın Efendisi girişinde etkinlik listesi yerine bağımsız eventbattle sayfası açılır. Aktif boss listede tekrar gösterilmez; Savaşa dön düğmesi ve Dünya/Maden aktif etkinlik bağlantısı mevcut savaşı ikinci hak tüketmeden açar. Etkinliklere geri dönmek savaşı sonlandırmaz; bırakma mevcut onayla yapılır. Savaş sonunda aynı sayfada sonuç ve ödül yönlendirmesi gösterilir. Can, süre ve pot alanları mevcut düğümler üzerinden güncellenir. Boss görseli daha büyük ve sade zeminde; kapak resmi listede korunur.
+- Canavar İstilası ve Kadim Hazine Odası mevcut akışta, motor, günlük hak, ödül, beş dakika süresi ve kayıt formatı değişmedi. JS sözdizimi ve 19 motor/statik/mock kontrol başarılı. Gerçek iPhone ve Pages yayını henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Yardım pencerelerinde kaydırma sıfırlanması (2026122339, 21:11)
 - Kadim Örs ve Kadim Atölye yardım pencerelerinde aktif farm/VIP kaynaklı periyodik render sırasında DOM yeniden oluşturuluyor ve okuma konumu sıfırlanıyordu. Aynı yardım açıkken mevcut düğüm korunur; arka plandaki motor, kayıt ve HUD güncellemesi devam eder. Aynı ortak düzeltme Madenler ve Mystica yardımına da uygulandı.
 - Yardım penceresi güvenli ekran alanına sığar; başlık, kapatma ve alt düğme sabit, yalnız açıklamalar kayar. Arka sayfanın kayması engellenir. Kapatıp tekrar açınca baştan başlar. Metinler, oranlar, oyun kaydı ve mekanikler değişmedi.
