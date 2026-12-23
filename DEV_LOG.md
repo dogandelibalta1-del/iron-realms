@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Ganimet detayında görsel taşması (2026122344, 23:08)
+- Kullanıcının ekran görüntüsündeki Gizemli Zindan Anahtarı, #screen dışında bulunan ganimet detay kökünde eski #screen ile sınırlı görsel ölçülerini almıyordu. Ganimet detayına özel 108 px çerçeve, iç grid ve img/svg/sprite boyut sınırları eklendi. Görsel, isim, bilgiler ve Kapat düğmesi normal akışta ayrıldı; başlık ve alt düğme sabit, uzun içerik kendi alanında kayar. Diğer eşya panelleri, ganimet oranları ve motor değiştirilmedi.
+- JS sözdizimi ve 20 statik/mock kontrol geçti; anahtar, ekipman, pot, parşömen ve sandık detayları kontrol edildi. Gerçek iPhone görünümü ve Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Zindan Muhafızı yeni görseli (2026122343)
 - Kullanıcının onayladığı son tasarım (zincirli, mor rünlü taş zırhlı muhafız) 640×640 şeffaf WebP olarak cave-hd/dungeon-guardian.webp dosyasına eklendi. Görselin Git blob SHA değeri yerel dosyayla birebir doğrulandı. Yalnız zindan bossu yeni görseli kullanır; mağara bossunun eski cave-9.webp dosyası korunur. Savaş, canavar listesi ve aktif farm görselleri ortak monsterArt üzerinden güncellenir. Motor, güç, ganimet ve kayıt değişmedi.
 - JS sözdizimi, iki bossun ayrı görsel yolu ve dosya bütünlüğü kontrolleri başarılı. Canlı Pages ve gerçek cihaz henüz doğrulanmadı.
