@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — İki silahın isim değişikliği (2026122317)
+- Kullanıcı yalnız doğrudan tanrı ifadesi geçen iki ismin değişmesini, diğer tüm isimlerin korunmasını istedi. sword19 artık Demirkıran, staff19 artık Kadim Kristal. ID, seviye, güç, kalite, sprite, drop ve yükseltme değerleri değişmedi. Eski yerel savaş kayıtlarındaki iki isim yükleme sırasında güncellenir.
+- Katalog karşılaştırması, diğer isimlerin korunması, mevcut +7/+4 ekipmanların envanter/kasada kalması ve eski günlük metinlerinin dönüşümü test edildi. Canlı Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Savaş ve Kadim Örs efektleri (2026122316)
 - Savaş motorunun gerçek vuruş, kritik, pot iyileşmesi, öldürme ve başarılı ekipman drop verileri yerel, 24 kayıtla sınırlı WeakMap akışında tutulur; kayıt dosyası veya ekonomi değişmez. Canavar ekranında beyaz hasar, turuncu kritik, yeşil HP, kısa vuruş/ölüm-yeniden doğma ve kalite renkli ganimet bildirimi. Offline birikmiş eski efektler oynatılmaz.
 - Kadim Örs: mevcut yükseltme sonucu ve maliyet bir kez işlenip forgeReveal olarak kayda alınır; 2 sn boyunca eski item giriş yuvasında enerji/kıvılcım, buton ve sürükleme kilidi. Sonuç süresi dolunca gösterilir; başarı sonucu altın ışık, başarısızlıkta kırmızı yanma/kaybolma. Yenilemede kayıtlı sonuç tekrar zar atılmadan gösterilir. Mevcut motorun başarısızlıkta yakma kuralı ve başarı oranları değişmedi. Hareket azaltma tercihi dikkate alındı.
