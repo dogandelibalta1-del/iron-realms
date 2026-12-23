@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Atölye bilgi kutuları kaldırıldı (2026122342, 21:27)
+- Kullanıcının isteğiyle yalnız Kadim Atölye ana panelindeki Başarı ve Gerekli kutuları kaldırıldı; Birleştir düğmesi doğrudan üretim yuvalarının altında. ? yardımı, onay penceresi, %10 oran, 5×10 malzeme, üretim efekti ve diğer ekranlar değişmedi.
+- JS sözdizimi ve statik kapsam kontrolleri geçti. Canlı Pages ve gerçek iPhone henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — 999 yığın sınırı ve VIP ayrı yuvalar (2026122341)
 - Kullanıcı isteğiyle tüm birikebilen eşyalarda yuva başına en fazla 999; 1000. adet yeni yuvaya gider. Elmas mağazası VIP ürünlerinin tamamı (Altın Kazma, üç tılsım, Kanat, Yedek Çanta, Kadim Kum Saati ve Kutsama Taşı) ayrı yuva kaplar; 10'lu Kutsama Taşı paketi 10 yuva ister. Aktif süre/kuşanma ve ekipman sistemi korunur.
 - Ortak stok toplamları korunur, yığınlar otomatik doldurulur; eski kayıtlar kayıpsız bölünür. Envanter ve kasa kapasitesi, alışveriş/ganimet, toplu ve tek yığın aktarımı, atölye/örs/Mystica gösterimi güncellendi. Eski kapasite fazlası görünür; yeni test parşömeni stoğu yer varsa kasaya da dağıtılır. Motor JS sözdizimi ve 37 birim/statik kontrol geçti. Gerçek iPhone ve canlı Pages henüz doğrulanmadı.
