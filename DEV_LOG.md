@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Gold Bar (2026122403)
+- Kullanıcı isteğiyle Gold Bar eklendi: Elmas Mağazası sekmesinde satılır, NPC Market → Eşya sat bölümünde her biri tam 100.000.000 altın karşılığında tüketilir. Elmas fiyatı kullanıcı tarafından belirtilmediğinden geçici olarak 1.000 elmas seçildi. Her külçe ayrı envanter/kasa yuvası kaplar, süresizdir, kasaya aktarılabilir. Normal marketten satın alınamaz; VIP pakete ve drop tablolarına dahil edilmedi. Altın külçesi için ortak SVG ikon ve detay/alış/satış ekranları eklendi.
+- Satın alma/satış kaydı başarısızsa işlem geri alınır; bakiye, kapasite ve güvenli sayı sınırları kontrol edilir. Mevcut kayıtlar korunur. Gerçek para alımı hâlâ kapalı; ekonomi yerel prototiptir. JS sözdizimi ve 22 birim/statik kontrol geçti. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Üst başlık ve Kader Çarkı hizalaması (2026122402)
 - Kullanıcı ekran görüntüsündeki üst başlıkta tema iki kolonlu grid kullanırken üç bağımsız çocuk eklendiğinden para kutusu alt satıra düşüyordu. Logo solda, para ve çark sağda aynı sarmalayıcı ve tek satırda; dar ekranlarda boyutlar küçülür. Çark yalnız Dünya ekranında görünür. Çark sayfasında Dünya alt sekmesi seçili.
 - Çark 300 px ile sınırlı, ödüller eşit ölçüde ve adetler ×N biçiminde. Dilimler dönerken ödül içerikleri aynı süre/eğriyle ters yönde döner, böylece dönüşte ve sonuçta dik kalır; merkez ve işaretçi sabit. Motor, ödüller, günlük hak, kayıt ve 5 saniye süresi değişmedi.
