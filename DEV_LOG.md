@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Buz Ejderi şeffaf görsel değişimi (2026122324)
+- Kullanıcının son onayladığı mevcut şeffaf Buz Ejderhası PNG'si yeni görsel üretilmeden 432×432 WebP'ye optimize edildi (103.714 bayt, gerçek alfa kanalı). frozen-hd/frozen-9.webp değiştirildi ve monsterArt URL sürümü güncellendi; liste, savaş ve farm kartlarında ortak varlık kullanılır.
+- Blob SHA yerel dosyayla eşleşti. JS sözdizimi ve yalnız tek canavarın görsel URL'sinin değiştiği, diğer 64 canavarın korunduğu doğrulandı. Motor, güçler, drop ve kayıtlar aynı. Fiziksel iPhone/Pages görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Canavar listesinin kaydırma konumu (2026122323)
 - Kullanıcı bölgedeki canavara girip geri dönünce listenin başa atmasını istemedi. Canavar kartına dokunulduğunda bölge, canavar, kaydırma ve kartın ekrana göre konumu bellekte tutulur. Aynı bölgeye geri dönünce tıklanan kart önceki ekran konumuna getirilir; farm paneli yüksekliği değişse de kart referansı korunur. Kart yoksa önceki kaydırma değeri kullanılır. Yeni savaş/bölge ve diğer menüler normal şekilde üstten açılır; geçici konum hesap değişince temizlenir.
 - JS sözdizimi ve 7 gezinme/konum senaryosu test edildi. Oyun motoru/kayıtlar değişmedi. Gerçek iPhone ve canlı Pages kaydırma testi henüz yapılmadı.
