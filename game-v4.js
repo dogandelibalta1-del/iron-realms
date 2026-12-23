@@ -316,8 +316,8 @@ function changeSupply(s,k,n,stored=false){if(stored)s.vaultSupplies[k]=(s.vaultS
 const bagItems=s=>s.items.filter(i=>!Object.values(s.equip).includes(i.uid));
 const separateSupply=k=>premiumKeys.includes(k);
 const activeSupplyAt=(s,k,stored=false)=>separateSupply(k)&&supplyCount(s,k,stored)>0&&(s.premiumExpiry?.[k]||0)>0&&s.premiumLocations?.[k]===(stored?'vault':'bag');
-function supplyCopies(s,k,stored=false){const n=supplyCount(s,k,stored);if(n<=0)return [];if(!separateSupply(k))return [''];const active=activeSupplyAt(s,k,stored);return [...(active?['a']:[]),...Array.from({length:n-(active?1:0)},(_,j)=>String(j+1))]}
-const supplySlots=(s,stored=false)=>supplyKeys.reduce((n,k)=>n+(separateSupply(k)?supplyCount(s,k,stored):Number(supplyCount(s,k,stored)>0)),0);
+function supplyCopies(s,k,stored=false){const n=supplyCount(s,k,stored);if(n<=0)return [];if(!separateSupply(k))return [''];const active=activeSupplyAt(s,k,stored);return [...(active&&(stored||k!==wingKey)?['a']:[]),...Array.from({length:n-(active?1:0)},(_,j)=>String(j+1))]}
+const supplySlots=(s,stored=false)=>supplyKeys.reduce((n,k)=>n+(separateSupply(k)?supplyCount(s,k,stored)-Number(!stored&&k===wingKey&&activeSupplyAt(s,k,false)):Number(supplyCount(s,k,stored)>0)),0);
 const bagUsed=s=>bagItems(s).length+supplySlots(s);
 const supplySlotKey=(k,copy='')=>'s:'+k+(copy?':'+copy:'');
 const bagTick=new WeakMap();
