@@ -253,12 +253,12 @@ const clampHp=s=>{s.hp=Math.min(s.hp,hpMax(s))};
 const log=(s,t)=>{s.logs.unshift(t);s.logs=s.logs.slice(0,16)};
 const scrollKeys=['stone','stone1','stone2','stone3','stone4'],scrollNames=['Sıradan','Gelişmiş','Nadir','Destansı','Efsanevi'],potionKeys=['hp','hp1','hp2','hp3','hp4'],potionSuffix=['Damlası','Özü','İksiri','Nektarı','Eliksiri'],potionAmount=[50,150,350,750,1500],potionPrices=[300,600,1500,3000,7000],potions=Object.fromEntries(potionKeys.map((k,j)=>[k,{name:'Yaşam '+potionSuffix[j],stat:'hp',amount:potionAmount[j],price:potionPrices[j],sprite:j}])),supplyNames={...Object.fromEntries(potionKeys.map(k=>[k,potions[k].name])),...Object.fromEntries(scrollKeys.map((k,j)=>[k,scrollNames[j]+' Geliştirme Parşömeni']))};
 const ores=[
-{key:'ore0',dropWeight:1600,name:'Kuvars Taşı',level:1,color:'#e0e5eb',gold:5,odds:[8,0,0,0,0]},
-{key:'ore1',dropWeight:600,name:'Zümrüt Taşı',level:15,color:'#43a66b',gold:20,odds:[5,3,0,0,0]},
-{key:'ore2',dropWeight:250,name:'Safir Taşı',level:30,color:'#4289d9',gold:50,odds:[2,5,1,0,0]},
-{key:'ore3',dropWeight:110,name:'Ametist Taşı',level:50,color:'#a371df',gold:120,odds:[0,3,5,1,0]},
-{key:'ore4',dropWeight:45,name:'Yakut Taşı',level:70,color:'#d64c50',gold:300,odds:[0,0,5,4,1]},
-{key:'ore5',dropWeight:15,name:'Kadim Altın Taş',level:90,color:'#e3b94f',gold:750,odds:[0,0,2,7,3]}];
+{key:'ore0',dropWeight:1600,name:'Kuvars Taşı',level:1,color:'#e0e5eb',gold:5,odds:[100,0,0,0,0]},
+{key:'ore1',dropWeight:600,name:'Zümrüt Taşı',level:15,color:'#43a66b',gold:20,odds:[85,15,0,0,0]},
+{key:'ore2',dropWeight:250,name:'Safir Taşı',level:30,color:'#4289d9',gold:50,odds:[50,45,5,0,0]},
+{key:'ore3',dropWeight:110,name:'Ametist Taşı',level:50,color:'#a371df',gold:120,odds:[10,60,28,2,0]},
+{key:'ore4',dropWeight:45,name:'Yakut Taşı',level:70,color:'#d64c50',gold:300,odds:[0,20,65,14,1]},
+{key:'ore5',dropWeight:15,name:'Kadim Altın Taş',level:90,color:'#e3b94f',gold:750,odds:[0,0,65,30,5]}];
 const oreKeys=ores.map(o=>o.key),merchantKeys=[...potionKeys,...scrollKeys],pickaxeKey='pickaxe',goldPickaxeKey='goldPickaxe',pickaxeKeys=[pickaxeKey,goldPickaxeKey],goldPickaxePrice=600,talismanKey='luckTalisman',talismanPrice=750,wisdomKey='wisdomTalisman',fortuneKey='fortuneTalisman',wingKey='lifeWings',wingPrice=300,wingHp=300,bagKey='spareBag',bagPrice=250,hourglassKey='ancientHourglass',hourglassPrice=750,blessingKey='blessingStone',blessingPrice=350,blessingPack=10,blessingMultiplier=1.25,premiumDuration=30*86400000,miningStep=60000,miningChance=.30;
 Object.assign(supplyNames,{pickaxe:'Demir Kazma',goldPickaxe:'Altın Kazma',luckTalisman:'Talih Tılsımı',wisdomTalisman:'Bilgelik Tılsımı',fortuneTalisman:'Bereket Tılsımı',lifeWings:'Kanat',spareBag:'Yedek Çanta',ancientHourglass:'Kadim Kum Saati',blessingStone:'Kutsama Taşı'},Object.fromEntries(ores.map(o=>[o.key,o.name])));
 // Treasure boxes: one designated source in each region, two per color.
