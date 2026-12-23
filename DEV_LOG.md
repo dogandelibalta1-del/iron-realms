@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — VIP fiyatları ve VIP Paket (2026122305)
+- Onaylanan fiyatlar: Altın Kazma 600, Talih ve Bilgelik 750'şer, Bereket 500, Kanat 300, Yedek Çanta 250, Kadim Kum Saati 750, Kutsama Taşı ×10 350 elmas. Toplam 4.250.
+- VIP Paket 3.000 elmas (1.250 tasarruf, yaklaşık %29). 7 farklı süreli ürün 1'er adet ve 10 Kutsama Taşı. Ayrı kart ve onay ekranı. Kapasite ve bakiye önceden topluca doğrulanır; hiçbir ürün eksik teslim edilmez. Aktif ürün süreleri değişmez, yeni ürünler otomatik aktifleştirilmez. Gerçek para ödeme altyapısı değişmedi.
+- JS sözdizimi, 8 tekli fiyat, paket stok/bakiye, dolu envanter atomik ret, aktif kanat süresi, paket kartı testleri geçti. Fiziksel iPhone ve Pages yayını doğrulanmadı.
+
 ## 23 Aralık 2026 — VIP İtemler ve Elmas Mağazası (2026122304)
 - Mevcut Elmas Mağazası iki sekmeye ayrıldı: VIP İtemler (mevcut 8 ürün, elmas fiyatları ve satın alma akışı korunur), Elmas Mağazası (gerçek para ile elmas satışına hazırlık). Menü girişi VIP sekmesini, üstteki + doğrudan elmas sekmesini açar.
 - Taslak paketler: 500, 1.000, 2.500, 5.000, 10.000. Fiyatlar kullanıcı tarafından belirlenmedi; satın alma düğmeleri pasif, gerçek para işlemi ve elmas kredilendirme yok. Gerçek ödeme ve sunucu tarafı doğrulama/hesap bakiyesi bağlanmadan satış açılmamalı. Motor ve kayıtlar değişmedi.
