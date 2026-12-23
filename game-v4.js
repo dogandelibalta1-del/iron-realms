@@ -491,13 +491,13 @@ function openChest(s,key,rng=Math.random,now=Date.now()){
  const pool=catalog.filter(r=>r.tier===tier&&(r.cls===s.cls||r.cls==='all')),r=pool[Math.max(0,Math.min(pool.length-1,Math.floor(rng()*pool.length)))];
  if(!r)return {error:'Ödül bulunamadı.'};
  changeSupply(s,key,-1);
- s.pendingOreReward={kind:'item',id:r.id,tier,chest:key,readyAt:now+5000};return {ok:true};
+ s.pendingOreReward={kind:'item',id:r.id,tier,chest:key,readyAt:now+3000};return {ok:true};
 }
 function breakOre(s,key,rng=Math.random,now=Date.now()){if(s.pendingOreReward)return {error:'Önce bekleyen ödülü al.'};const o=ores.find(x=>x.key===key),n=o?supplyCount(s,key):0;if(!o||n<1)return {error:'Envanterinde bu taş yok.'};if(n>1&&bagFree(s)<=0)return {error:'Envanterinde ödül için boş yuva aç.'};
 let roll=rng()*o.odds.reduce((a,b)=>a+b,0),tier=o.odds.findLastIndex(v=>v>0);for(let j=0;j<5;j++){if(roll<o.odds[j]){tier=j;break}roll-=o.odds[j]}
 const pool=catalog.filter(x=>x.tier===tier);const id=pool[Math.min(pool.length-1,Math.floor(rng()*pool.length))].id;const reward={kind:'item',id,tier};
 changeSupply(s,key,-1);
-s.pendingOreReward={...reward,ore:key,readyAt:now+5000};return {ok:true}}
+s.pendingOreReward={...reward,ore:key,readyAt:now+3000};return {ok:true}}
 function collectOre(s,now=Date.now()){const r=s.pendingOreReward;if(!r||now<r.readyAt)return {error:'Ödül henüz hazır değil.'};if(r.kind==='item'){if(!add(s,r.id))return {error:'Envanter dolu. Yer açıp tekrar dene.'}}else if(r.kind==='supply'){if(!addSupply(s,r.key,r.qty))return {error:'Envanter dolu. Yer açıp tekrar dene.'}}else if(r.kind==='gold')s.gold+=r.qty;else return {error:'Geçersiz ödül.'};s.lastOreReward={...r};delete s.pendingOreReward;return r}
 
 const dailyEvents=Object.freeze([

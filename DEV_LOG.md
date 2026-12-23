@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Mystica işlem süresi (2026122334, 20:03)
+- Kullanıcı isteğiyle Mystica taş kırma ve sandık açma süresi 5 saniyeden 3 saniyeye indirildi. Motorun readyAt değeri, görsel önizleme zamanlaması ve yardım metni uyumlu güncellendi. Önceden kaydedilmiş bekleyen ödüllerin hazır olma zamanı korunur. Ödül havuzları, oranlar ve diğer üretim süreleri değişmedi.
+- JS sözdizimi ve 44 deterministik taş/sandık testi geçti: ödüller eski sürümle aynı, 2999 ms'de alınamaz, 3000 ms'de alınır, ikinci kez alınamaz. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Atölye sade örs düzeni (2026122333)
 - Kullanıcı isteğiyle açıklamalı üretim kartları ve tarif paneli kaldırıldı. Beş manuel parça yuvası, bir başlangıç silahı yuvası ve sağda ayrı ? sonuç yuvası; mobilde 3×2 girdi düzeni, geniş ekranda tek sıra. Kutularda isim ve açıklama yok; yardım sağ üstte. Alt bölüm tam çanta ızgarası, kuşanılan ekipman yok. Çantadan dokunarak seçim, dolu yuvaya dokunarak geri alma; her parça 10 adet olarak ayrılır.
 - Birleştirme onayında mevcut motor sonucu bir kez hesaplar, tüketim ve sonuç 2 saniyelik workshopReveal ile birlikte kaydedilir. Sonuç kutusunda Kadim Örs ile aynı enerji efekti; süre sonunda başarıda item, başarısızlıkta yanma ve tekrar ?. Yükleme sırasında bekleyen sonuç geri açılır; işlem sırasında diğer tıklamalar engellenir. Başarılı item zaten çantaya kaydedilmiştir, sonuç kutusuna dokununca çanta görünümüne alınır; menüden ayrılma da görünür hale getirir. %10, 50 parça, başlangıç silahı ve diğer motor kuralları değişmedi.
