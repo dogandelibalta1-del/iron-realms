@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — VIP Paket kompakt ürün görünümü (2026122306)
+- VIP Paket ayrı büyük kart yerine 9. ürün olarak aynı VIP envanter ızgarasına eklendi. Özgün altın sandık SVG simgesi, diğer ürünlerle aynı boyut, fiyat 3.000 elmas.
+- Ürün veya soru işareti her bakiyede detay ekranını açar; 8 ürün/adet, 4.250 normal fiyat, 1.250 tasarruf, süre bilgisi ve satın alma düğmesi. Yeterli bakiye/yer varsa mevcut ayrı onay ekranı açılır. Ödeme ve oyun motoru değişmedi.
+- JS sözdizimi, aynı ızgara, sıfır bakiyede detay, içerik/fiyat ve uygun bakiyede satın alma düğmesi testleri geçti. Fiziksel iPhone ve canlı Pages yayını doğrulanmadı.
+
 ## 23 Aralık 2026 — VIP fiyatları ve VIP Paket (2026122305)
 - Onaylanan fiyatlar: Altın Kazma 600, Talih ve Bilgelik 750'şer, Bereket 500, Kanat 300, Yedek Çanta 250, Kadim Kum Saati 750, Kutsama Taşı ×10 350 elmas. Toplam 4.250.
 - VIP Paket 3.000 elmas (1.250 tasarruf, yaklaşık %29). 7 farklı süreli ürün 1'er adet ve 10 Kutsama Taşı. Ayrı kart ve onay ekranı. Kapasite ve bakiye önceden topluca doğrulanır; hiçbir ürün eksik teslim edilmez. Aktif ürün süreleri değişmez, yeni ürünler otomatik aktifleştirilmez. Gerçek para ödeme altyapısı değişmedi.
