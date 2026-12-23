@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Günlük Etkinlikler (2026122310)
+- Menü → Etkinlikler: Türkiye saati 12–14 Canavar İstilası (Sv10+, 10 dalga, 5 dk), 18–20 Kadim Hazine Odası (Sv20+, 9 sandıktan 3 ücretsiz seçim), 21–23 Karanlığın Efendisi (Sv30+, 5 dk boss). Her biri günde 1 giriş, 00.00 yenileme; VIP ekstra hak yok. Savaş etkinliği farm/maden/pet eğitimiyle çakışmaz; hazine normal farmı durdurmaz. Girişte hak düşer, savaş başladıktan sonra 5 dk hakkı korunur. Hazine pencere sonunda kapanır.
+- İlk denge: istila dalga başına seviye×30 altın ve ×20 XP, 5+ dalgada ekipman, 10 dalgada Yeşil Kutu; boss zaferinde seviye×250 altın ve ×150 XP + Kadim Etkinlik Sandığı (Mystica, %45/%45/%10 son üç kalite). Hazine seçimi kalıcı önceden karıştırılmış 9 ödül; altın, parşömen, maden, kutu, nadir seviye uyumlu ekipman. Ödüller çanta doluysa bekler. Savaş gücü seviyeye göre ilk taslak, mevcut ekipman/HP/otomatik pot ve kritik geçerli. Özel etkinlik görselleri henüz yok; mevcut zindan canavarı ve kutu görseli kullanılır.
+- JS sözdizimi, saat/yenileme, seviye, tek giriş, üç farklı sandık, savaş bitişi, ödül talebi, dolu çanta, eski kayıt ve UI şablon testleri geçti. Gerçek cihaz, canlı Pages ve kapsamlı savaş dengesi doğrulanmadı. Yerel saat ve kayıt düzenleme sunucusuz kesin engellenemez.
+ 
 ## 23 Aralık 2026 — Aktif farm harita ve canavar işareti (2026122309)
 - Dünya haritasında yalnız aktif savaş farmının bölge kartı (zindan dahil) yeşil çerçeve ve “Farm Yapılıyor” etiketi alır. Bölge içindeki ilgili canavar kartı ve savaş detayının üstünde “Bu canavarda farm yapılıyor” görünür. Üst otomatik farm paneli değişmedi.
 - Farm bitince/durdurulunca mevcut render döngüsü işaretleri kaldırır. Diğer bölge ve canavarlar değişmez; maden/pet farmı dünya etiketi oluşturmaz. Motor ve kayıtlar değişmedi.
