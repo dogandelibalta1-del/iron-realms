@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Çark ve para kutusunun yeri (2026122407, 01:25)
+- Kullanıcı isteğiyle ortak başlıkta sıralama logo → Kader Çarkı → altın/elmas kutusu olarak değiştirildi. Çark yalnız Dünya ekranında görünür; diğer menülerde para kutusu sağda kalır. Görsel boyutlar, bakiye sığdırma, tıklama işlevleri ve oyun kayıtları değişmedi.
+- HTML sıra ve eylem kontrolleri başarılı; canlı Pages ve iPhone henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Gold Bar yalnız VIP İtemler (2026122406, 01:22)
 - Kullanıcı isteğiyle Elmas Mağazası sekmesindeki Gold Bar kartı kaldırıldı; yalnız VIP İtemler listesinden satın alınabilir. Elmas paketleri, 3.000 elmas fiyatı, 100.000.000 altın satış değeri ve mevcut külçeler korundu.
 - JS sözdizimi ve katalog/sekme kontrolleri başarılı. Canlı Pages ve gerçek cihaz henüz doğrulanmadı.
