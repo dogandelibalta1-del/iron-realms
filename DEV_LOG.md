@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Elmas paketi TL fiyatları (2026122307)
+- Kullanıcının el yazısı listesine göre 7 paket: 250/40 TL, 500/70 TL, 750/100 TL, 1.000/130 TL, 1.500/180 TL, 2.000/220 TL, 3.000/300 TL. Üzeri düzeltilmiş 1.500 elmas fiyatı 180 TL olarak okundu; gerekirse kullanıcı teyidiyle güncellenebilir.
+- Eski taslak paketler kaldırıldı; fiyatlar mağazada gösterilir. Satın alma butonları pasif, gerçek ödeme ve bakiye yükleme yok. VIP ürünleri ve oyun motoru değişmedi.
+- JS sözdizimi, yedi paket ve fiyat şablonu, pasif ödeme butonları testleri geçti. Fiziksel iPhone ve canlı Pages yayını doğrulanmadı.
+
 ## 23 Aralık 2026 — VIP Paket kompakt ürün görünümü (2026122306)
 - VIP Paket ayrı büyük kart yerine 9. ürün olarak aynı VIP envanter ızgarasına eklendi. Özgün altın sandık SVG simgesi, diğer ürünlerle aynı boyut, fiyat 3.000 elmas.
 - Ürün veya soru işareti her bakiyede detay ekranını açar; 8 ürün/adet, 4.250 normal fiyat, 1.250 tasarruf, süre bilgisi ve satın alma düğmesi. Yeterli bakiye/yer varsa mevcut ayrı onay ekranı açılır. Ödeme ve oyun motoru değişmedi.
