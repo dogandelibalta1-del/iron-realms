@@ -346,18 +346,31 @@ function buyHourglass(s,n=1){return buyPremiumStock(s,hourglassKey,hourglassPric
 function activateHourglass(s,now=Date.now()){now=Math.max(now,s.premiumClock||0);if(supplyCount(s,hourglassKey)<1||hourglassRemaining(s,now)>0)return false;changeSupply(s,hourglassKey,-1);s.hourglassExpiry=now+premiumDuration;s.premiumClock=now;syncBagSlots(s);return true}
 const adminVault=s=>s.name==='admin'&&s.localVaultRole==='admin-v1';
 const vaultCapacity=s=>adminVault(s)?4000:vaultLimit;
-function grantAdminVault(s){
- if(s.name!=='admin'||adminVault(s))return false;
+// Only the already activated local admin vault may use catalog completion.
+const adminVaultCatalogStamp=()=>['v2',...catalog.map(r=>r.id),...supplyKeys].join('|');
+function fillAdminVault(s){
  const have=new Set(s.vault.map(i=>i.id)),used=new Set([...s.items,...s.vault].map(i=>i.uid));
  const equipment=catalog.filter(r=>!have.has(r.id)),stock=supplyKeys.filter(k=>!supplyCount(s,k,true));
- if(vaultUsed(s)+equipment.length+stock.length>4000)return false;
+ const count=equipment.length+stock.length;
+ if(count&&vaultUsed(s)+count>4000)return null;
  for(const r of equipment){
   let uid;do{uid='i'+(++s.seq)}while(used.has(uid));
   used.add(uid);s.vault.push({uid,id:r.id,up:0});
  }
  for(const k of stock)changeSupply(s,k,1,true);
+ s.adminVaultCatalogStamp=adminVaultCatalogStamp();
+ return count;
+}
+function grantAdminVault(s){
+ if(s.name!=='admin'||adminVault(s))return false;
+ if(fillAdminVault(s)===null)return false;
  s.localVaultRole='admin-v1';
  return true;
+}
+function completeAdminVault(s,force=false){
+ if(!adminVault(s))return null;
+ if(!force&&s.adminVaultCatalogStamp===adminVaultCatalogStamp())return 0;
+ return fillAdminVault(s);
 }
 const vaultUsed=s=>(s.vault||[]).length+supplySlots(s,true);
 // One-time conversion by deleting retired potion stocks after refund; old records remain compatible.
@@ -596,5 +609,5 @@ function restoreVaultPremium(s,now){for(const k of premiumKeys)if(premiumActive(
 function supplySellPrice(k){return merchantKeys.includes(k)?Math.max(1,Math.floor(shopPrices[k]*0.5)):0}
 function sellSupply(s,k,n){const price=supplySellPrice(k),total=price*n;if(!price||!Number.isSafeInteger(n)||n<=0||supplyCount(s,k)<n||!Number.isSafeInteger(total)||!Number.isSafeInteger(s.gold+total))return false;changeSupply(s,k,-n);s.gold+=total;return true}
 function buySupply(s,k,n){if(k===pickaxeKey&&(n!==1||ownsPickaxe(s,k)))return false;if(!merchantBuyKeys.includes(k)||!Object.prototype.hasOwnProperty.call(shopPrices,k)||!Number.isSafeInteger(n)||n<=0)return false;const price=shopPrices[k]*n;if(!Number.isSafeInteger(price)||!Number.isSafeInteger(supplyCount(s,k)+n)||!Number.isFinite(s.gold)||s.gold<price||!canAddSupply(s,k))return false;if(!addSupply(s,k,n))return false;s.gold-=price;return true}
-return {combatFx,dailyEvents,eventChest,eventWindow,eventEntryError,startEvent,pickEventChest,finishEventBattle,claimEventReward,petTypes,eggKeys,petCycle,petCycles,petMaxLevel,petTick,petXpPerTick,petByEgg,petXpNeed,activePet,petStats,petBonus,startIncubation,continueIncubation,hatchPet,selectPet,startPetFarm,stopPetFarm,dungeonKey,dungeonChest,dungeonDuration,dungeonMinLevel,dungeonKeyChance,dungeonMap,dungeonBoss,dungeonEntryError,claimDungeonChest,wingKey,wingPrice,wingHp,compactBag,vaultSupplyId,vaultSupplyMovable,bulkVaultPlan,transferVaultBulk,wisdomKey,fortuneKey,talismanKeys,premiumPrice,vipBundlePrice,vipBundleContents,vipBundleRetail,vipBundleError,buyVipBundle,buyPremium,monsterRewards,separateSupply,supplyCopies,supplySlotKey,blessingKey,blessingPrice,blessingPack,blessingMultiplier,buyBlessing,upgradeChance,hourglassKey,hourglassPrice,hourglassRemaining,farmDuration,buyHourglass,activateHourglass,extendedSession,bagKey,bagPrice,bagRemaining,bagCapacity,bagDisplayLimit,bagFree,bagSlotOpen,syncBagSlots,buyBag,activateBag,premiumKeys,premiumDuration,talismanKey,talismanPrice,ownsPremium,remainingPremium,premiumActive,premiumLocation,premiumInBag,activatePremium,dropChance,buyTalisman,chests,chestKeys,openChest,monsterDamage,ores,oreKeys,merchantKeys,merchantBuyKeys,pickaxeKey,miningStep,miningChance,pickaxeKeys,goldPickaxeKey,goldPickaxePrice,equippedPickaxe,ownsPickaxe,oreWeight,buyGoldPickaxe,equipPickaxe,unequipPickaxe,startMining,stopMining,advanceMining,breakOre,collectOre,classes,slots,slotIcons,isJewelry,canWear,equipPositions,slotLabel,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,sellMany,supplySellPrice,sellSupply,transferMany,buySupply,shopPrices,bagLimit,vaultLimit,vaultCapacity,adminVault,grantAdminVault,supplyKeys,potionKeys,potions,scrollKeys,scrollNames,supplyNames,supplyCount,bagItems,bagUsed,vaultUsed,migrate,canAddSupply,transferItem,transferSupply,unequip,log};
+return {combatFx,dailyEvents,eventChest,eventWindow,eventEntryError,startEvent,pickEventChest,finishEventBattle,claimEventReward,petTypes,eggKeys,petCycle,petCycles,petMaxLevel,petTick,petXpPerTick,petByEgg,petXpNeed,activePet,petStats,petBonus,startIncubation,continueIncubation,hatchPet,selectPet,startPetFarm,stopPetFarm,dungeonKey,dungeonChest,dungeonDuration,dungeonMinLevel,dungeonKeyChance,dungeonMap,dungeonBoss,dungeonEntryError,claimDungeonChest,wingKey,wingPrice,wingHp,compactBag,vaultSupplyId,vaultSupplyMovable,bulkVaultPlan,transferVaultBulk,wisdomKey,fortuneKey,talismanKeys,premiumPrice,vipBundlePrice,vipBundleContents,vipBundleRetail,vipBundleError,buyVipBundle,buyPremium,monsterRewards,separateSupply,supplyCopies,supplySlotKey,blessingKey,blessingPrice,blessingPack,blessingMultiplier,buyBlessing,upgradeChance,hourglassKey,hourglassPrice,hourglassRemaining,farmDuration,buyHourglass,activateHourglass,extendedSession,bagKey,bagPrice,bagRemaining,bagCapacity,bagDisplayLimit,bagFree,bagSlotOpen,syncBagSlots,buyBag,activateBag,premiumKeys,premiumDuration,talismanKey,talismanPrice,ownsPremium,remainingPremium,premiumActive,premiumLocation,premiumInBag,activatePremium,dropChance,buyTalisman,chests,chestKeys,openChest,monsterDamage,ores,oreKeys,merchantKeys,merchantBuyKeys,pickaxeKey,miningStep,miningChance,pickaxeKeys,goldPickaxeKey,goldPickaxePrice,equippedPickaxe,ownsPickaxe,oreWeight,buyGoldPickaxe,equipPickaxe,unequipPickaxe,startMining,stopMining,advanceMining,breakOre,collectOre,classes,slots,slotIcons,isJewelry,canWear,equipPositions,slotLabel,catalog,byId,maps,mobs,chances,bonus,session,step,hpMax,xpNeed,atk,def,entry,rating,create,equip,start,stop,advance,potion,cost,upgrade,sell,sellPrice,sellMany,supplySellPrice,sellSupply,transferMany,buySupply,shopPrices,bagLimit,vaultLimit,vaultCapacity,adminVault,grantAdminVault,completeAdminVault,supplyKeys,potionKeys,potions,scrollKeys,scrollNames,supplyNames,supplyCount,bagItems,bagUsed,vaultUsed,migrate,canAddSupply,transferItem,transferSupply,unequip,log};
 })();

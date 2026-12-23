@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Admin kasa eksiklerini tamamlama (2026122320)
+- Kullanıcı mevcut etkinleştirilmiş admin kasasında sonradan eklenenler dahil tüm eksik item türlerinin tamamlanmasını istedi. Eski tek seferlik grant sonrası 155 ekipman + 35 stok türü (190 tür) güncel katalog ile karşılaştırılır. Eksik ekipman +0, eksik stok 1 adet; dört yumurta, zindan anahtar/sandık, etkinlik sandığı dahil. Var olan aynı ID'nin + seviyesi ve adetleri, diğer eşya/altın/elmas/kayıtlar korunur.
+- Yetkilendirilmiş yerel admin-v1 rolü ve 100 sayfa (4000 yuva) korunur. Normal/test yüklemeleri ayrı; katalog değiştiğinde bir kez otomatik tamamlama, tüketilen itemler her açılışta yeniden verilmez. Yalnız etkinleştirilmiş normal admin kasasında “Eksik itemleri tamamla” düğmesi ile elle tekrar kontrol yapılabilir. Kapasite yetmezse kısmi ekleme yok.
+- JS sözdizimi, 190 tür, sekiz eksik item senaryosu, mevcut eşya/miktar koruması, tekrar yüklemede çift ekleme olmaması, manuel kontrol, rol/test izolasyonu ve dolu kasa testi geçti. Hesap kayıtları cihazda yerel olduğu için gerçek admin kasası uzaktan okunamadı; güncel sürüm cihazda açıldığında tamamlanacak. Canlı Pages/iPhone henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Evcil hayvan ve yumurta HD görselleri (2026122319)
 - Kullanıcının onayladığı dört ayrı pet ve dört ayrı yumurta görseli şeffaf WebP olarak pet-hd/ dizinine eklendi. Petler 384×384, yumurtalar 256×256, toplam 303.938 bayt; sekiz Git blob SHA değeri yerel dosyalarla eşleşti. Görseller kırpılmadan ortalanır.
 - Ortak eggArt/supplyArt ve petArt üzerinden envanter, kasa, drop, kuluçka, evcil hayvan listesi ve savaş refakatçisi güncellendi. Mevcut yuva ölçüleri ve evrim çerçeveleri, 40 seviye, süre, drop oranları, güçler ve kayıtlar korunur. Her evrimde aynı temel pet çizimi kullanılır; ayrı evrim görselleri üretilmedi.
