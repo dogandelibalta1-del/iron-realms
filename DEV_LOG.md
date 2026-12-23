@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — 1.500 elmas fiyat düzeltmesi (2026122308)
+- Kullanıcı 1.500 elmasın fiyatını 170 TL olarak netleştirdi. Sadece bu fiyat değişti, diğer altı paket ve VIP fiyatları korunur. Gerçek ödeme pasif.
+- JS sözdizimi ve yedi paket fiyatı/şablonu testleri geçti. Canlı Pages ve fiziksel iPhone doğrulanmadı.
+
 ## 23 Aralık 2026 — Elmas paketi TL fiyatları (2026122307)
 - Kullanıcının el yazısı listesine göre 7 paket: 250/40 TL, 500/70 TL, 750/100 TL, 1.000/130 TL, 1.500/180 TL, 2.000/220 TL, 3.000/300 TL. Üzeri düzeltilmiş 1.500 elmas fiyatı 180 TL olarak okundu; gerekirse kullanıcı teyidiyle güncellenebilir.
 - Eski taslak paketler kaldırıldı; fiyatlar mağazada gösterilir. Satın alma butonları pasif, gerçek ödeme ve bakiye yükleme yok. VIP ürünleri ve oyun motoru değişmedi.
