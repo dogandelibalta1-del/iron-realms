@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Sekiz Mitik eşya görseli (2026122332)
+- Kullanıcının son onayladığı 4×2 görselden 5 sade üretim parçası ve 3 kırmızı enerjili Mitik silah ayrıldı. Yarı saydam açık renk arka plan kalıntıları temizlendi, koyu oyun zemini önizlemesi kontrol edildi; 192×192 gerçek alfa kanallı WebP dosyaları mythic-hd/ dizinine eklendi (toplam 90.398 bayt, sekiz blob SHA doğrulandı). Silahlar mevcut envanter yönüne uygun sol alttan sağ üste.
+- Geçici CSS parça sembolleri ve eski silah sprite'ları ortak supplyArt/art fonksiyonlarında özgün görsellerle değiştirildi. Kadim Atölye, çanta, kasa, boss drop detayları, Kadim Örs ve ilgili eşya ekranları ortak görselleri kullanır. +5/+7/+9/+10 parlama sınıfları ve kırmızı kalite çerçevesi korunur. Yeni görsel üretilmedi; motor, %10 üretim, saldırı, fiyat, drop ve kayıtlar değişmedi.
+- JS sözdizimi, 790 silah/ekipman ve yükseltme görünümü karşılaştırması, beş parça bağlantısı ve ortak görsel yönlendirmesi test edildi. Canlı Pages ve fiziksel iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Atölye ve Mitik silahlar (2026122331)
 - Kullanıcı isteği: 5 farklı parçadan 10'ar adet + bir başlangıç silahı, sabit %10 üretim başarısı. Başarıda +0 Mitik silah, başarısızlıkta tüm malzemeler tüketilir; ek altın veya Kutsama Taşı yok. Paslı Kılıç → Sonsuzluk Kılıcı, Eski Yay → Mitik Kıyamet Yayı (mevcut 90 seviye Kıyamet Yayı adından ayrılır), Eski Asa → Ebediyet Asası. 720 saldırı (+%20), seviye 100 kuşanma, kırmızı kalite 5, Efsanevi parşömenle +10'a kadar. Yalnız çantada kuşanılmamış +0 başlangıç silahı ve aktif çantadaki parçalar kabul edilir.
 - Buz Ejderi %10, Kara Ejder %8, Kadim Hükümdar %5 birer parça; Kadim Zindan Muhafızı ve Karanlığın Efendisi zaferinde garanti ikişer parça. Zindanda çanta doluysa parça Etkinlikler ödül kuyruğunda bekler. Normal boss oranları Talih Tılsımı ile mevcut kurala göre iki kat. Üretim sırasında aktif farm/işlem engeli, açık tüketim onayı ve kayıt başarısızsa geri alma. Mitikler normal canavar, Mystica ve etkinlik ekipman havuzlarına girmez.
