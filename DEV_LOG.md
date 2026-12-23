@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Üst başlık ve Kader Çarkı hizalaması (2026122402)
+- Kullanıcı ekran görüntüsündeki üst başlıkta tema iki kolonlu grid kullanırken üç bağımsız çocuk eklendiğinden para kutusu alt satıra düşüyordu. Logo solda, para ve çark sağda aynı sarmalayıcı ve tek satırda; dar ekranlarda boyutlar küçülür. Çark yalnız Dünya ekranında görünür. Çark sayfasında Dünya alt sekmesi seçili.
+- Çark 300 px ile sınırlı, ödüller eşit ölçüde ve adetler ×N biçiminde. Dilimler dönerken ödül içerikleri aynı süre/eğriyle ters yönde döner, böylece dönüşte ve sonuçta dik kalır; merkez ve işaretçi sabit. Motor, ödüller, günlük hak, kayıt ve 5 saniye süresi değişmedi.
+- JS sözdizimi ve 39 statik/mock kontrol geçti: sekiz sonuç yönü, ters dönüş, işaretçi, durumlar, başlık yapısı. Gerçek cihaz ve canlı Pages henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Kader Çarkı (2026122401)
 - Kullanıcı onayıyla Dünya ekranı üstünde para göstergelerinin yanına altın çerçeveli çark kısayolu ve ayrı çark sayfası eklendi. Her gün Türkiye saati 00.00'da 1 ücretsiz hak, ücretli ek hak ve hak birikmesi yok. Sekiz ödül: seviye×500 altın %30, 10 can potu %22, 3 parşömen %16, 3 maden taşı %12, kırmızı/yeşil/mavi kutu %9/%6/%4, 1 Kutsama Taşı %1. Pot/parşömen kalitesi 20 seviye bandına göre, maden türleri eşit olasılıkla seçilir. Görsel dilimler eşit, gerçek ağırlıklar yardımda açık.
 - 5 saniyelik animasyon öncesi sonuç ve harcanan hak tek kayda yazılır. Yeniden açma tekrar çekiliş yapmaz. Ödül elle teslim alınır; envanter doluysa ertesi güne de korunur, teslimden sonra yeni gün hakkı kullanılabilir. Mevcut 999 ve VIP yuva kuralları geçerli. Yerel saat/yerel kayıt değişikliğine karşı tam güvenlik için ileride sunucu doğrulaması gerekir.
