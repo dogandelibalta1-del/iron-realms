@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Evcil hayvan ve yumurta HD görselleri (2026122319)
+- Kullanıcının onayladığı dört ayrı pet ve dört ayrı yumurta görseli şeffaf WebP olarak pet-hd/ dizinine eklendi. Petler 384×384, yumurtalar 256×256, toplam 303.938 bayt; sekiz Git blob SHA değeri yerel dosyalarla eşleşti. Görseller kırpılmadan ortalanır.
+- Ortak eggArt/supplyArt ve petArt üzerinden envanter, kasa, drop, kuluçka, evcil hayvan listesi ve savaş refakatçisi güncellendi. Mevcut yuva ölçüleri ve evrim çerçeveleri, 40 seviye, süre, drop oranları, güçler ve kayıtlar korunur. Her evrimde aynı temel pet çizimi kullanılır; ayrı evrim görselleri üretilmedi.
+- JS sözdizimi ve 24 pet/yumurta/seviye eşlemesi testleri geçti. Fiziksel iPhone ve canlı Pages görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Kadim Örs sonuç yuvasında enerji (2026122318)
 - Kullanıcı onayıyla 2 saniyelik yükseltme enerjisi, parıltı ve kıvılcım yalnız sağdaki soru işaretli sonuç yuvasına taşındı. Sol item/parşömen/Kutsama Taşı sabit; soru işareti altın renkte hafifçe titreşir. Başarı/yanma efektleri, süre, işlem kilidi, maliyetler ve motor aynı.
 - JS sözdizimi, şarjın yalnız sonuç yuvasında olması, malzeme kilidi, başarı ve yanma şablonları, iki saniye ve DOM koruması testleri geçti. Fiziksel iPhone ve canlı Pages görünümü henüz doğrulanmadı.
