@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Mystica taş kalite dengesi (2026122311)
+- Kullanıcı onayıyla taş kırma kalite ihtimalleri Sıradan/Gelişmiş/Nadir/Destansı/Efsanevi sırasıyla: Kuvars 100/0/0/0/0, Zümrüt 85/15/0/0/0, Safir 50/45/5/0/0, Ametist 10/60/28/2/0, Yakut 0/20/65/14/1, Kadim Altın 0/0/65/30/5. Her taş garanti 1 adet +0 ekipman, mevcut 5 saniye ve sınıf kuralları korunur.
+- Maden taş çıkma ağırlıkları, sandık oranları, canavar dropları değişmedi. Mystica ekranı oranları doğrudan motordan hesaplar. Önceden belirlenmiş bekleyen ödüllere dokunulmadı.
+- JS sözdizimi, 600 deterministik taş kırma çekilişi, tüketim ve diğer taş özellikleri/sandık değişmezliği testleri geçti. Fiziksel iPhone ve canlı Pages dağıtımı doğrulanmadı.
+
 ## 23 Aralık 2026 — Günlük Etkinlikler (2026122310)
 - Menü → Etkinlikler: Türkiye saati 12–14 Canavar İstilası (Sv10+, 10 dalga, 5 dk), 18–20 Kadim Hazine Odası (Sv20+, 9 sandıktan 3 ücretsiz seçim), 21–23 Karanlığın Efendisi (Sv30+, 5 dk boss). Her biri günde 1 giriş, 00.00 yenileme; VIP ekstra hak yok. Savaş etkinliği farm/maden/pet eğitimiyle çakışmaz; hazine normal farmı durdurmaz. Girişte hak düşer, savaş başladıktan sonra 5 dk hakkı korunur. Hazine pencere sonunda kapanır.
 - İlk denge: istila dalga başına seviye×30 altın ve ×20 XP, 5+ dalgada ekipman, 10 dalgada Yeşil Kutu; boss zaferinde seviye×250 altın ve ×150 XP + Kadim Etkinlik Sandığı (Mystica, %45/%45/%10 son üç kalite). Hazine seçimi kalıcı önceden karıştırılmış 9 ödül; altın, parşömen, maden, kutu, nadir seviye uyumlu ekipman. Ödüller çanta doluysa bekler. Savaş gücü seviyeye göre ilk taslak, mevcut ekipman/HP/otomatik pot ve kritik geçerli. Özel etkinlik görselleri henüz yok; mevcut zindan canavarı ve kutu görseli kullanılır.
