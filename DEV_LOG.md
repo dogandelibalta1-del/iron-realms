@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Dünya para kutusu ortak ölçü (2026122408, 01:27)
+- Kullanıcı isteğiyle çark görünen Dünya ekranına özel para kutusu küçültme kuralları kaldırıldı. Kutu genişliği, yazı boyutu, iç boşluk, para ikonları ve artı düğmesi tüm menülerle aynı ortak kuralları kullanır. Dünya ekranında yer açmak için yalnız logo biraz küçültüldü. Çark ve para sırası, tam bakiye sığdırma ve ekonomi korundu.
+- Altı özel kuralın kaldırılması, ortak ölçü ve başlık sırası statik kontrolleri başarılı; gerçek cihaz ve canlı Pages henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Çark ve para kutusunun yeri (2026122407, 01:25)
 - Kullanıcı isteğiyle ortak başlıkta sıralama logo → Kader Çarkı → altın/elmas kutusu olarak değiştirildi. Çark yalnız Dünya ekranında görünür; diğer menülerde para kutusu sağda kalır. Görsel boyutlar, bakiye sığdırma, tıklama işlevleri ve oyun kayıtları değişmedi.
 - HTML sıra ve eylem kontrolleri başarılı; canlı Pages ve iPhone henüz doğrulanmadı.
