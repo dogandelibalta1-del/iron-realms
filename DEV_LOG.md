@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Premium canavar kartları (2026122312)
+- Kullanıcının isteğiyle kart boyutları, portre ölçüleri ve mevcut yerleşim korunarak 6 bölge + zindan canavar listelerinin görsel dili iyileştirildi. Mevcut bölge görsellerinin düşük yoğunlukta kullanıldığı arka plan, bölgeye özel sis/ışık tonu, ince metal köşe işlemesi, portre çerçevesi, seviye/XP/altın renk ayrımı ve dairesel ok. Elit mor, boss kırmızı-altın; aktif farm yeşil çerçeve/etiketi korunur. Yeni görsel dosyası oluşturulmadı; mevcut varlıklar kullanıldı.
+- Motor, canavar değerleri, ödüller ve oyuncu kayıtları değişmedi. JS sözdizimi, tüm bölgelerin kart şablonları, doğru istatistikler ve aktif/pasif farm kontrolleri geçti. Fiziksel iPhone ve canlı Pages görünümü doğrulanmadı.
+
 ## 23 Aralık 2026 — Mystica taş kalite dengesi (2026122311)
 - Kullanıcı onayıyla taş kırma kalite ihtimalleri Sıradan/Gelişmiş/Nadir/Destansı/Efsanevi sırasıyla: Kuvars 100/0/0/0/0, Zümrüt 85/15/0/0/0, Safir 50/45/5/0/0, Ametist 10/60/28/2/0, Yakut 0/20/65/14/1, Kadim Altın 0/0/65/30/5. Her taş garanti 1 adet +0 ekipman, mevcut 5 saniye ve sınıf kuralları korunur.
 - Maden taş çıkma ağırlıkları, sandık oranları, canavar dropları değişmedi. Mystica ekranı oranları doğrudan motordan hesaplar. Önceden belirlenmiş bekleyen ödüllere dokunulmadı.
