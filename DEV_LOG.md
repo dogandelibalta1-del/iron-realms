@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Gold Bar fiyatı ve VIP listesi (2026122404)
+- Kullanıcının isteğiyle Gold Bar fiyatı 3.000 elmas olarak kesinleştirildi. VIP İtemler ürün listesine eklendi; mevcut Elmas Mağazası kısayolu da korundu. Her iki sekmede aynı ürün, fiyat ve onay akışı geçerli. VIP Paket içeriği, 100.000.000 altın NPC satış değeri ve ayrı yuva kuralı değişmedi.
+- JS sözdizimi ve 7 birim/statik kontrol başarılı. Canlı Pages ve gerçek iPhone henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Gold Bar (2026122403)
 - Kullanıcı isteğiyle Gold Bar eklendi: Elmas Mağazası sekmesinde satılır, NPC Market → Eşya sat bölümünde her biri tam 100.000.000 altın karşılığında tüketilir. Elmas fiyatı kullanıcı tarafından belirtilmediğinden geçici olarak 1.000 elmas seçildi. Her külçe ayrı envanter/kasa yuvası kaplar, süresizdir, kasaya aktarılabilir. Normal marketten satın alınamaz; VIP pakete ve drop tablolarına dahil edilmedi. Altın külçesi için ortak SVG ikon ve detay/alış/satış ekranları eklendi.
 - Satın alma/satış kaydı başarısızsa işlem geri alınır; bakiye, kapasite ve güvenli sayı sınırları kontrol edilir. Mevcut kayıtlar korunur. Gerçek para alımı hâlâ kapalı; ekonomi yerel prototiptir. JS sözdizimi ve 22 birim/statik kontrol geçti. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.

@@ -318,7 +318,7 @@ function advancePets(s,now){const i=s.incubation;if(i?.end&&now>=i.end){i.cycles
  const f=s.petFarm;if(!f)return;const p=(s.pets||[]).find(p=>p.uid===f.uid);if(!p||s.farm||s.mining){stopPetFarm(s);return}
  const end=Math.min(now,f.end);let n=0;while(f.next<=end&&p.level<petMaxLevel&&n++<120){f.next+=petTick;p.xp+=petXpPerTick;f.gained+=petXpPerTick;while(p.level<petMaxLevel&&p.xp>=petXpNeed(p.level)){p.xp-=petXpNeed(p.level);p.level++}if(p.level===petMaxLevel){p.xp=0;break}}
  if(p.level>=petMaxLevel||now>=f.end)stopPetFarm(s,p.level>=petMaxLevel?'Evcil hayvan 40. seviyeye ulaştı.':'2 saatlik evcil hayvan eğitimi tamamlandı.');}
-const goldBarKey='goldBar',goldBarPrice=1000,goldBarValue=100000000;
+const goldBarKey='goldBar',goldBarPrice=3000,goldBarValue=100000000;
 supplyNames[goldBarKey]='Gold Bar';
 const merchantBuyKeys=[...merchantKeys,pickaxeKey];
 const bagLimit=40,vaultLimit=400,supplyKeys=[...mythicParts.map(p=>p.key),...merchantKeys,...pickaxeKeys,...oreKeys,...chestKeys,dungeonKey,...eggKeys,talismanKey,wisdomKey,fortuneKey,wingKey,bagKey,hourglassKey,blessingKey,goldBarKey];
