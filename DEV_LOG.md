@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Atölye temalı adet ve onay pencereleri (2026122338)
+- Kullanıcının ekran görüntülerindeki beyaz sistem prompt/confirm yerine oyun içi koyu metal zemin, altın çerçeve, eşya görseli ve altın onay düğmeli iki modal eklendi. Adet alanı, artı/eksi ve maksimum seçimi; üretim onayında %10 başarı, 50 parça ve silah tüketimi, kayıp uyarısı. Vazgeç tüketim yapmaz; onayda stok ve işlem koşulları yeniden kontrol edilir. Modal periyodik render dışında tutulur; farm, oran, 2 saniye efekt ve kayıt formatı değişmedi. Atölye yardımındaki eski 100 seviye bilgisi de düzeltildi. Diğer menülerdeki sistem pencereleri bu değişiklik kapsamında değil.
+- JS sözdizimi ve 17 statik/mock doğrulama geçti; gerçek iPhone klavye, görünüm ve Pages henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Mitik silahlarda seviye şartı kaldırıldı (2026122337, 20:15)
 - Kullanıcının isteğiyle Sonsuzluk Kılıcı, Mitik Kıyamet Yayı ve Ebediyet Asası artık 1. seviyeden itibaren kuşanılabilir. Motor ve envanter düğmesindeki 100 seviye engeli kaldırıldı, eşya detayları ve katalogda seviye şartı olmadığı gösterilir. Sınıf uyumu, 720 saldırı, kalite, üretim ve diğer eşyaların kuralları korunur. Mevcut kayıtlar değişmeden çalışır.
 - JS sözdizimi ve 78 doğrulama geçti: üç silah, üç sınıf, dört seviye, kuşanma yuvası, katalog ve üretim korunumu. Canlı Pages ve fiziksel iPhone henüz doğrulanmadı.
