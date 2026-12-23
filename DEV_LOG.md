@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 23 Aralık 2026 — Kadim Atölye adet seçimi ve farm uyarısı (2026122336)
+- Parça seçiminde adet sorulur; 1 ile eldeki miktar ve 10'a kalan ihtiyaç arasındaki tam sayı kabul edilir, varsayılan eksik miktardır. Parçalar kademeli tamamlanabilir, seçilen adet yuvada küçük n/10 rozetiyle görünür. Çantadan yalnız seçilen miktar görsel olarak ayrılır; yuvaya dokununca iade edilir, gerçek tüketim yalnız üretimde olur.
+- Beş parça 10'ar adet ve +0 başlangıç silahı seçilince Birleştir düğmesi aktif farm sırasında da tıklanabilir. Mevcut motor engeli korunur; tıklamada durdurma uyarısı verilir, üretim başlamaz ve malzeme harcanmaz. %10 ve 2 saniye efekt değişmedi.
+- JS sözdizimi, iptal/geçersiz adet, kademeli seçim, stok sınırı, iade, beş aktif işlemde buton/uyarı ve motor tüketim engeli testleri geçti. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
+
 ## 23 Aralık 2026 — Admin Mitik üretim test stoğu (2026122335)
 - Kullanıcı isteğiyle yalnızca etkinleştirilmiş yerel admin kasasına tek seferlik stok tamamlama eklendi: 5 Mitik parçanın her biri en az 400 adet, Paslı Kılıç +0 toplam en az 10 adet. Mevcut yüksek stoklar korunur. Normal hesaplara ve etkinleştirilmemiş admin hesabına uygulanmaz.
 - Mevcut kasa tamamlama yolu üzerinden kayıt yüklenirken veya Eksik itemleri tamamla düğmesiyle çalışır. adminMythicTestStockV1 işareti tekrar dağıtımı önler; tüketim sonrası otomatik 400/10'a yenilenmez. Kapasite ön kontrolü, benzersiz UID, diğer stoklar ve kayıt korunur.
