@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — İki sütunlu sade Menü (2026122416)
+- Kullanıcı isteğiyle Menü sayfasındaki 11 bölüm mevcut sıra ve görselleriyle iki sütunlu kompakt kartlara dönüştürüldü. Alt açıklamalar, geçici kuluçka/eğitim durum metinleri ve sağ ok kaldırıldı; sadece ikon ve bölüm adı kalır. Son tek kart solda kalır. Uzun adlar gerektiğinde iki satıra geçer. Alt gezinme çubuğu ve bölüm işlevleri değişmedi.
+- ui-v4.js, theme-v2/premium.css ve index.html güncellendi; JS sözdizimi ve 37 mock/statik kontrol başarılı. Gerçek iPhone görünümü ve canlı Pages henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Ayrı etkinlik sayfaları ve canavar görseli (2026122415)
 - Canavar İstilası, Kadim Hazine Odası ve Karanlığın Efendisi artık kendi etkinlik sayfasına açılır. Listeye geri dönüldüğünde aktif etkinliğin devam düğmesi mevcut durumu yeniden açar; günlük hak harcanmaz. Dünya/Maden aktif savaş kısayolu tüm savaş etkinliklerini açar. Savaşta HP, süre ve potlar yerinde güncellenir; dalga değişiminde ilgili canavar yenilenir. Hazine seçimleri ve sonuçları ayrı ekrandadır; ödül teslimi mevcut etkinlik listesinde kalır.
 - Savaş görseli kare, en çok 340 px, mutlak konumlu ve object-fit:contain; %8 iç boşluk ile kaynak görsel kesilmeden ortalanır. Kapak görseli arka plan olarak kalır. Motor, süreler, ödüller ve kayıtlar değişmedi.

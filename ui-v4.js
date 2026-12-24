@@ -777,7 +777,7 @@ function themeWorkshopFx(){
  themeMotion(resultSlot,[{borderColor:'#ffad79',boxShadow:'inset 0 0 22px #b02a27,0 0 20px #f13b2788'},{borderColor:'#8c5550',boxShadow:'inset 0 0 0 #0000,0 0 0 #0000'}],{duration:650,easing:'ease-out'});
  clearTimeout(mythicBurnTimer);mythicBurnTimer=setTimeout(()=>{if(mythicResult===out){mythicResult=null;if(tab==='workshop')render()}},680);
 }
-function menu(){return `<div class="row"><h2 class="title">Menü</h2><small>${otherNav.length} bölüm</small></div><div class="other-menu-list">${otherNav.map(([k,n,index,desc])=>{const status=k==='incubation'&&s.incubation?(s.incubation.end?'Kalan: '+clock(s.incubation.end-Date.now()):s.incubation.cycles===G.petCycles?'Yumurta açılmaya hazır':'Kuluçka devam etmeye hazır'):k==='pets'&&s.petFarm?'Eğitim: '+clock(s.petFarm.end-Date.now()):desc;return `<button type="button" class="other-menu-card" data-act="tab:${k}">${navArt(index)}<span class="grow"><b>${n}</b><small>${status}</small></span><span class="menu-chevron" aria-hidden="true">›</span></button>`}).join('')}</div>`}
+function menu(){return `<div class="row"><h2 class="title">Menü</h2><small>${otherNav.length} bölüm</small></div><div class="other-menu-list">${otherNav.map(([k,n,index])=>`<button type="button" class="other-menu-card" data-act="tab:${k}">${navArt(index)}<b>${esc(n)}</b></button>`).join('')}</div>`}
 
 // Keep the scrolling DOM node alive while background farm ticks update the game.
 function refreshPremiumInfo(){
