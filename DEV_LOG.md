@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Ayrı etkinlik sayfaları ve canavar görseli (2026122415)
+- Canavar İstilası, Kadim Hazine Odası ve Karanlığın Efendisi artık kendi etkinlik sayfasına açılır. Listeye geri dönüldüğünde aktif etkinliğin devam düğmesi mevcut durumu yeniden açar; günlük hak harcanmaz. Dünya/Maden aktif savaş kısayolu tüm savaş etkinliklerini açar. Savaşta HP, süre ve potlar yerinde güncellenir; dalga değişiminde ilgili canavar yenilenir. Hazine seçimleri ve sonuçları ayrı ekrandadır; ödül teslimi mevcut etkinlik listesinde kalır.
+- Savaş görseli kare, en çok 340 px, mutlak konumlu ve object-fit:contain; %8 iç boşluk ile kaynak görsel kesilmeden ortalanır. Kapak görseli arka plan olarak kalır. Motor, süreler, ödüller ve kayıtlar değişmedi.
+- JS sözdizimi ve 17 mock/statik kontrol başarılı. Gerçek iPhone görünümü ve canlı Pages henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Ortak altın para görseli (2026122414)
 - Kullanıcının seçtiği ikinci tek altın görseli şeffaf 256×256 WebP (16.868 bayt) olarak icons-hd/gold-coin.webp dosyasına eklendi. Başlık bakiyesi, NPC market ürün fiyatları, alış/satış/onay/bakiye/toplu satış, Kadim Örs maliyeti, canavar ödülleri/farm raporu, Mystica, etkinlik ödülleri, eski çark ödülleri ve Gold Bar satış değeri aynı görseli kullanır. Metin açıklamaları ve native onay/uyarılar metin kalabilir. Pazar henüz bağlı değil; ortak başlıkta yeni ikon görünür, gelecekteki ilanlar ortak goldAmount işlevini kullanabilir. Elmas, Gold Bar ve VIP Paket görselleri ve ekonomi değişmedi.
 - Kaynak ve Git blob SHA eşleşti, JS sözdizimi ve 34 hedefli değiştirme ile ortak tutar biçimi kontrol edildi. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
