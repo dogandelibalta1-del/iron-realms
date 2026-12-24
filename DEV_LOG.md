@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Ortak altın para görseli (2026122414)
+- Kullanıcının seçtiği ikinci tek altın görseli şeffaf 256×256 WebP (16.868 bayt) olarak icons-hd/gold-coin.webp dosyasına eklendi. Başlık bakiyesi, NPC market ürün fiyatları, alış/satış/onay/bakiye/toplu satış, Kadim Örs maliyeti, canavar ödülleri/farm raporu, Mystica, etkinlik ödülleri, eski çark ödülleri ve Gold Bar satış değeri aynı görseli kullanır. Metin açıklamaları ve native onay/uyarılar metin kalabilir. Pazar henüz bağlı değil; ortak başlıkta yeni ikon görünür, gelecekteki ilanlar ortak goldAmount işlevini kullanabilir. Elmas, Gold Bar ve VIP Paket görselleri ve ekonomi değişmedi.
+- Kaynak ve Git blob SHA eşleşti, JS sözdizimi ve 34 hedefli değiştirme ile ortak tutar biçimi kontrol edildi. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Gold Bar ve VIP Paket görselleri (2026122413, 13:09)
 - Kullanıcının onayladığı üçlü ikon görselinden yalnız Gold Bar ve VIP Paket kırpılarak iki ayrı 256×256 WebP varlığı oluşturuldu (icons-hd/gold-bar.webp, icons-hd/vip-package.webp; toplam 47.006 bayt). Altın para görseline dokunulmadı. Eski SVG simgeleri ortak görsel işlevlerinde değiştirildi; mağaza, detay, envanter/kasa ve satışta ilgili ortak görseller kullanılır. Ekonomi ve kayıtlar değişmedi.
 - İki Git blob SHA değeri kaynak dosyayla eşleşti. JS sözdizimi, görsel bağlantıları ve CSS statik kontrol edildi. Canlı Pages ve gerçek iPhone henüz doğrulanmadı.
