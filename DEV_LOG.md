@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Çark sabit tek ürünler (2026122411)
+- Kullanıcı onayıyla 8 sabit ödül (her biri 1 adet): Yaşam Nektarı %30, Nadir Geliştirme Parşömeni %23, Safir Taşı %18, Kırmızı Kutu %12, Yeşil Kutu %8, Mavi Kutu %5, Kutsama Taşı %3, Gizemli Zindan Anahtarı %1. Altın ve seviye/rastgele tür bağımlılığı yeni çekilişlerden kaldırıldı. 5 saniye, günlük 1 ücretsiz hak, mevcut teslim sistemi korunur.
+- Çarkta adet yazıları kaldırıldı; büyük ortalanmış ikonlar ve tıklanabilir ürün bilgisi/oranları eklendi. Sonuç kartı yeni ödülün oranını gösterir. Sürüm işaretiyle eski çekilişlerin gerçek ödülü ve günlük kullanım hakkı korunur, yeni dilimde yanlış kazanan gösterilmez.
+- JS sözdizimi ve 87 motor/statik/mock kontrol başarılı. Gerçek cihaz ve canlı Pages henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Premium Kader Çarkı dönüşü (2026122410)
 - Kullanıcı isteğiyle çark görünümü ve animasyonu yenilendi. Tüm dilimler tek 320×320 SVG koordinat sisteminde; merkez, ödül konumları ve sabit işaretçi aynı eksende. 7 tura yakın dönüş, 5 saniyelik yumuşak hızlanma/yavaşlama, tam dilim merkezinde duruş ve senkron ters ikon dönüşü. Kazanan dilim/işaretçi parlıyor, gerçek kazanılan ödül görseli ve teslim kartı gösteriliyor. Eski renkli CSS çark ve ilgili animasyonlar kaldırıldı. Bekleyen çekiliş kayıt zamanı ile animasyon devam eder; bitiş için yerel zamanlayıcı, hareket azaltma desteği mevcut. Ses/titreşim eklenmedi.
 - Motor, ödül ağırlıkları, günlük hak, 5 saniyelik süre, envanter ve ödül teslimi değişmedi. JS sözdizimi ve 69 statik/mock kontrol başarılı (8 dilim, merkez, açı, animasyon süresi, sonuç ve ödül görseli). Gerçek iPhone animasyonu ve canlı Pages henüz doğrulanmadı.
