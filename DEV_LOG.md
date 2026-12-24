@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Gold Bar ve VIP Paket görselleri (2026122413, 13:09)
+- Kullanıcının onayladığı üçlü ikon görselinden yalnız Gold Bar ve VIP Paket kırpılarak iki ayrı 256×256 WebP varlığı oluşturuldu (icons-hd/gold-bar.webp, icons-hd/vip-package.webp; toplam 47.006 bayt). Altın para görseline dokunulmadı. Eski SVG simgeleri ortak görsel işlevlerinde değiştirildi; mağaza, detay, envanter/kasa ve satışta ilgili ortak görseller kullanılır. Ekonomi ve kayıtlar değişmedi.
+- İki Git blob SHA değeri kaynak dosyayla eşleşti. JS sözdizimi, görsel bağlantıları ve CSS statik kontrol edildi. Canlı Pages ve gerçek iPhone henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Çark ürün görselleri küçültme (2026122412)
 - Kullanıcı isteğiyle yalnız çark dilimlerindeki ürün görselleri yaklaşık %18–19 küçültüldü (üst sınır 64 → 52 px, yuva içi oran %100 → %82). İkonlar merkezde, dokunma alanları aynı boyutta kalır. Çark çapı, dönüş, ödül oranları ve diğer ekranlar değişmedi.
 - CSS kapsamı, dokunma alanları ve animasyon kuralları statik olarak kontrol edildi. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
