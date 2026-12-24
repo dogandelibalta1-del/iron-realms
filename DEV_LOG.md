@@ -2,6 +2,9 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Farm durum metni (2026122418)
+- Kullanıcı isteğiyle canavar listesi ve savaş ekranındaki “Bu canavarda farm yapılıyor” etiketi ortak “Farm Yapılıyor” metnine kısaltıldı. Yeşil durum işareti, konum ve farm işlevleri korunur. JS sözdizimi ve iki etiket kontrolü başarılı; canlı Pages ve iPhone görünümü henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Kadim Atölye özel ikonu (2026122417)
 - Kullanıcının onayladığı sade çekiç ve örs görseli şeffaf 256×256 WebP (17.492 bayt) olarak icons-hd/workshop.webp dosyasına eklendi. Menüde yalnız Kadim Atölye yeni ikonu kullanır; Kadim Örs ve diğer bölümler korunur.
 - Görselin Git blob SHA değeri kaynakla eşleşti. JS sözdizimi, menü bağlantısı ve eski ikonların korunması kontrol edildi. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
