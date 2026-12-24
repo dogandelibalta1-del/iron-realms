@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Takılara özel +3 yükseltme (2026122409)
+- Kullanıcı onayıyla yüzük, küpe, kolye ve kemer maksimum +3. Normal başarı oranları %50/%25/%10; Kutsama Taşı ile %62,5/%31,25/%12,5. Takıların pozitif temel ATK/DEF/HP değerleri +1'de %30, +2'de %60, +3'te %100 artar; en yakın tam sayıya yuvarlanır. Başarısızlıkta eşya yanar. Parşömen ve altın maliyet formülü, test modu, silah/zırh +10 oranları ve güç artışları korunur.
+- Eski envanter/kasa takıları +3 üzerinde ise +3'e indirilir; eşya kimliği, kuşanma ve kayıt korunur. Bekleyen örs sonucu uyarlanır. Kadim Örs seçim, sürükleme, düğme, canlı oran ve yardım tablosu ile Kutsama Taşı bilgisi güncellendi.
+- JS sözdizimi ve 303 birim/statik kontrol başarılı. Canlı Pages ve iPhone henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Dünya para kutusu ortak ölçü (2026122408, 01:27)
 - Kullanıcı isteğiyle çark görünen Dünya ekranına özel para kutusu küçültme kuralları kaldırıldı. Kutu genişliği, yazı boyutu, iç boşluk, para ikonları ve artı düğmesi tüm menülerle aynı ortak kuralları kullanır. Dünya ekranında yer açmak için yalnız logo biraz küçültüldü. Çark ve para sırası, tam bakiye sığdırma ve ekonomi korundu.
 - Altı özel kuralın kaldırılması, ortak ölçü ve başlık sırası statik kontrolleri başarılı; gerçek cihaz ve canlı Pages henüz doğrulanmadı.
