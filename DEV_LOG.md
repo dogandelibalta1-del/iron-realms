@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Çark Kutsama Taşı arka planı (2026122419)
+- Kullanıcı isteğiyle yalnız Kader Çarkı içindeki Kutsama Taşı görselinde orijinal mor kristalin dış hatlarına uygun CSS maske uygulandı. Siyah zemin ve altın çerçeve görünmez; mevcut sprite, diğer ürünler, mağaza ve envanter görselleri korunur. Çark dilimi, ödül bilgisi ve sonuç kartı ortak maskeli görseli kullanır. Yeni görsel dosyası gerekmedi.
+- Kaynak sprite incelendi, JS sözdizimi, ürün seçimi ve maske kapsamı kontrol edildi. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Farm durum metni (2026122418)
 - Kullanıcı isteğiyle canavar listesi ve savaş ekranındaki “Bu canavarda farm yapılıyor” etiketi ortak “Farm Yapılıyor” metnine kısaltıldı. Yeşil durum işareti, konum ve farm işlevleri korunur. JS sözdizimi ve iki etiket kontrolü başarılı; canlı Pages ve iPhone görünümü henüz doğrulanmadı.
 
