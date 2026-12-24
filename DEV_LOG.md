@@ -2,6 +2,11 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Çantadan kalıcı eşya silme (2026122420)
+- Kullanıcı onayıyla yalnız Envanter/Eşyalarım bölümünde tekli kırmızı Sil düğmesi, yığınlarda adet girişi ve toplu seçim/silme eklendi. Adet ve ürün adlarını gösteren tarayıcı onayı zorunlu; altın veya ödül verilmez. Toplu seçim tüm çanta sayfalarını kapsar, seçili yığınların tamamı silinir. Kasa ve market işlevleri korunur.
+- Kuşanılan ekipman/kazma, aktif VIP kopyası ve önceki kararla Gold Bar korunur. Aktif VIP'nin kullanılmamış kopyaları, Kutsama Taşı ve kullanılmamış süreli tüketilebilir ürünler silinebilir. Aktif Yedek Çanta/Kadim Kum Saati süreleri değişmez. Motor bütün istekleri önce doğrular; UI taslak kayıt kullanır ve kayıt başarısızlığında geri alır. Mevcut kayıt biçimi değişmedi.
+- JS sözdizimi ve 38 motor/statik kontrol başarılı. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Çark Kutsama Taşı arka planı (2026122419)
 - Kullanıcı isteğiyle yalnız Kader Çarkı içindeki Kutsama Taşı görselinde orijinal mor kristalin dış hatlarına uygun CSS maske uygulandı. Siyah zemin ve altın çerçeve görünmez; mevcut sprite, diğer ürünler, mağaza ve envanter görselleri korunur. Çark dilimi, ödül bilgisi ve sonuç kartı ortak maskeli görseli kullanır. Yeni görsel dosyası gerekmedi.
 - Kaynak sprite incelendi, JS sözdizimi, ürün seçimi ve maske kapsamı kontrol edildi. Canlı Pages ve gerçek iPhone görünümü henüz doğrulanmadı.
