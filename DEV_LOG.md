@@ -2,6 +2,10 @@
 
 Bu dosya yeni sohbetlerde proje hafızasıdır. Tarihler Türkiye saati (UTC+3). Git commit geçmişi tüm kod değişikliklerinin otomatik kaydıdır; aşağıda kullanıcı kararları, işlevsel değişiklikler, testler ve sıradaki işler ayrıca tutulur. Yeni kayıtları en üste ekle; eski kayıtları silme.
 
+## 24 Aralık 2026 — Çark ürün görselleri küçültme (2026122412)
+- Kullanıcı isteğiyle yalnız çark dilimlerindeki ürün görselleri yaklaşık %18–19 küçültüldü (üst sınır 64 → 52 px, yuva içi oran %100 → %82). İkonlar merkezde, dokunma alanları aynı boyutta kalır. Çark çapı, dönüş, ödül oranları ve diğer ekranlar değişmedi.
+- CSS kapsamı, dokunma alanları ve animasyon kuralları statik olarak kontrol edildi. Canlı Pages ve iPhone görünümü henüz doğrulanmadı.
+
 ## 24 Aralık 2026 — Çark sabit tek ürünler (2026122411)
 - Kullanıcı onayıyla 8 sabit ödül (her biri 1 adet): Yaşam Nektarı %30, Nadir Geliştirme Parşömeni %23, Safir Taşı %18, Kırmızı Kutu %12, Yeşil Kutu %8, Mavi Kutu %5, Kutsama Taşı %3, Gizemli Zindan Anahtarı %1. Altın ve seviye/rastgele tür bağımlılığı yeni çekilişlerden kaldırıldı. 5 saniye, günlük 1 ücretsiz hak, mevcut teslim sistemi korunur.
 - Çarkta adet yazıları kaldırıldı; büyük ortalanmış ikonlar ve tıklanabilir ürün bilgisi/oranları eklendi. Sonuç kartı yeni ödülün oranını gösterir. Sürüm işaretiyle eski çekilişlerin gerçek ödülü ve günlük kullanım hakkı korunur, yeni dilimde yanlış kazanan gösterilmez.
